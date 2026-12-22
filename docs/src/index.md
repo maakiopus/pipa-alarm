@@ -1,9 +1,8 @@
 # Xiaomi Pad 6 (Pipa) **A**rch**L**inux **ARM**
 
-This wiki documents the installation and operation of Linux on the Xiaomi Pad 6
-(codename `pipa`), with an emphasis on **pipa-alarm**, a
-[pacman](https://man.archlinux.org/man/pacman.8) repository of Arch Linux ARM
-packages maintained by [maakiopus](https://github.com/maakiopus).
+This wiki documents the installation and operation of Arch Linux ARM
+(ALARM) on the Xiaomi Pad 6 (codename `pipa`), using the **pipa-alarm**
+package repository and its prebuilt images.
 
 The project publishes two kinds of artifacts:
 
