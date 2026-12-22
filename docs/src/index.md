@@ -1,4 +1,4 @@
-# Xiaomi Pad 6 (Pipa) ArchLinux **ARM**
+# Xiaomi Pad 6 (Pipa) **A**rch**L**inux **ARM**
 
 This wiki documents the installation and operation of Linux on the Xiaomi Pad 6
 (codename `pipa`), with an emphasis on **pipa-alarm**, a
