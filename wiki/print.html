@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "searchindex-68ecb483.js";
+            window.path_to_searchindex_js = "searchindex-5d69527d.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-1e3b8fcb.js"></script>
@@ -712,10 +712,9 @@ audio stack</li>
 and firmware, and changes over time. The camera and audio notes below reflect
 the current packages in
 <a href="https://github.com/maakiopus/PKGBUILDs-pipa">PKGBUILDs-pipa</a>.</p>
-<p>The Notes column lists the kernel driver and its build type from the current
-pipa kernel configuration: <code>=y</code> is built into the kernel, <code>=m</code> is a loadable
-module. SM8250 SoC support is upstream in the mainline kernel. Pipa-specific
-pieces, such as the device tree, panel driver and sensor glue, live in the
+<p>The Notes column lists the kernel driver behind each subsystem. SM8250 SoC
+support is upstream in the mainline kernel. Pipa-specific pieces, such as the
+device tree, panel driver and sensor glue, live in the
 <a href="https://github.com/pipa-mainline/linux">pipa-mainline</a> tree.</p>
 <h2 id="summary"><a class="header" href="#summary">Summary</a></h2>
 <div class="table-wrapper">
@@ -724,26 +723,26 @@ pieces, such as the device tree, panel driver and sensor glue, live in the
 <tr><th>Subsystem</th><th>Status</th><th>Notes</th></tr>
 </thead>
 <tbody>
-<tr><td>Display</td><td>Working</td><td><code>drm_msm</code> built-in (<code>CONFIG_DRM_MSM=y</code>, MDSS/DPU/DSI 7nm PHY) drives the dual-DSI panel; panel driver <code>DRM_PANEL_NOVATEK_NT36532_PIPA=y</code></td></tr>
+<tr><td>Display</td><td>Working</td><td><code>drm_msm</code> (MDSS/DPU/DSI 7nm PHY) drives the dual-DSI panel; Novatek NT36532 panel driver</td></tr>
 <tr><td>Brightness</td><td>Working</td><td>panel backlight through the DRM stack</td></tr>
-<tr><td>Touchscreen and pen</td><td>Working</td><td><code>nt36523-spi</code> built-in (<code>CONFIG_TOUCHSCREEN_NT36523_SPI=y</code>); the pen uses the same controller</td></tr>
-<tr><td>GPU</td><td>Working</td><td>Adreno 650 through <code>drm_msm</code>/Freedreno (<code>CONFIG_DRM_MSM=y</code>)</td></tr>
+<tr><td>Touchscreen and pen</td><td>Working</td><td><code>nt36523-spi</code>; the pen uses the same controller</td></tr>
+<tr><td>GPU</td><td>Working</td><td>Adreno 650 through <code>drm_msm</code>/Freedreno</td></tr>
 <tr><td>Hardware video decode</td><td>Working</td><td>Venus firmware with the <code>qcom-va-driver</code> userspace driver</td></tr>
-<tr><td>USB host/client</td><td>Working</td><td><code>dwc3-qcom</code> plus QMP and QUSB2 PHYs, built-in</td></tr>
-<tr><td>DP alt mode</td><td>Partial</td><td><code>DRM_MSM_DP=y</code> with the QMP combo PHY; output is flaky</td></tr>
-<tr><td>UFS</td><td>Working</td><td><code>ufs_qcom</code> with the QMP UFS PHY, built-in</td></tr>
-<tr><td>Charging</td><td>Working</td><td><code>pmic_glink</code> and the <code>qcom_smb5</code> charger, built-in</td></tr>
+<tr><td>USB host/client</td><td>Working</td><td><code>dwc3-qcom</code> plus QMP and QUSB2 PHYs</td></tr>
+<tr><td>DP alt mode</td><td>Partial</td><td>msm DP driver with the QMP combo PHY; output is flaky</td></tr>
+<tr><td>UFS</td><td>Working</td><td><code>ufs_qcom</code> with the QMP UFS PHY</td></tr>
+<tr><td>Charging</td><td>Working</td><td><code>pmic_glink</code> and the <code>qcom_smb5</code> charger</td></tr>
 <tr><td>Fast charging</td><td>Working</td><td>approximately 10 W observed</td></tr>
-<tr><td>Battery status</td><td>Working</td><td><code>qcom_battmgr</code> and the fuel gauge, built-in</td></tr>
-<tr><td>Suspend/sleep</td><td>Working</td><td><code>CONFIG_SUSPEND=y</code>, s2idle</td></tr>
-<tr><td>Wi-Fi</td><td>Working</td><td><code>ath11k_pci</code>/<code>ath11k</code> modules (<code>CONFIG_ATH11K_PCI=m</code>); QCA6391 firmware from the pipa firmware packages</td></tr>
-<tr><td>Bluetooth</td><td>Working</td><td><code>btqca</code> and <code>hci_uart</code> modules (<code>CONFIG_BT_QCA=m</code>, <code>CONFIG_BT_HCIUART=m</code>); service must be enabled</td></tr>
-<tr><td>Speakers</td><td>Working</td><td>SM8250 sound card (<code>CONFIG_SND_SOC_SM8250=y</code>) with LPASS/QDSP6 built-in and codec/amplifier modules; UCM plus PipeWire DSP chain</td></tr>
+<tr><td>Battery status</td><td>Working</td><td><code>qcom_battmgr</code> and the fuel gauge</td></tr>
+<tr><td>Suspend/sleep</td><td>Working</td><td>s2idle</td></tr>
+<tr><td>Wi-Fi</td><td>Working</td><td><code>ath11k_pci</code>/<code>ath11k</code>; QCA6391 firmware from the pipa firmware packages</td></tr>
+<tr><td>Bluetooth</td><td>Working</td><td><code>btqca</code> and <code>hci_uart</code>; service must be enabled</td></tr>
+<tr><td>Speakers</td><td>Working</td><td>SM8250 sound card with LPASS/QDSP6 and codec/amplifier drivers; UCM plus PipeWire DSP chain</td></tr>
 <tr><td>Microphone</td><td>Working</td><td>top-side microphones through the same sound card</td></tr>
-<tr><td>Rear camera</td><td>Working</td><td><code>qcom_camss</code> and <code>i2c_qcom_cci</code> modules, <code>ov13b10</code> sensor module, libcamera softISP, CN3927 VCM autofocus; usable, limited quality</td></tr>
-<tr><td>Front camera</td><td>Working</td><td><code>hi846</code> sensor module through the same CAMSS path; usable, limited quality</td></tr>
+<tr><td>Rear camera</td><td>Working</td><td><code>qcom_camss</code> and <code>i2c_qcom_cci</code>, <code>ov13b10</code> sensor, libcamera softISP, CN3927 VCM autofocus; usable, limited quality</td></tr>
+<tr><td>Front camera</td><td>Working</td><td><code>hi846</code> sensor through the same CAMSS path; usable, limited quality</td></tr>
 <tr><td>Camera flash</td><td>Working</td><td>PMIC <code>white:flash</code> LED, udev rule sets group access</td></tr>
-<tr><td>Accelerometer</td><td>Working</td><td>SSC sensors through ADSP (<code>qcom_q6v5_adsp</code> module) and <code>iio-sensor-proxy</code></td></tr>
+<tr><td>Accelerometer</td><td>Working</td><td>SSC sensors through ADSP (<code>qcom_q6v5_adsp</code>) and <code>iio-sensor-proxy</code></td></tr>
 <tr><td>Ambient light</td><td>Working</td><td>same sensor stack</td></tr>
 <tr><td>Hall sensor</td><td>Working</td><td>magnetic cover detection</td></tr>
 <tr><td>Xiaomi keyboard</td><td>Working</td><td>USB HID; NFC does not work</td></tr>
@@ -772,10 +771,9 @@ width).</p>
 <p>The microphone captures two channels at 44.1 kHz from the top-side microphones.</p>
 <h2 id="camera"><a class="header" href="#camera">Camera</a></h2>
 <p>Both sensors run through libcamera’s software ISP (softISP) on the GPU. The
-kernel side is the Qualcomm CAMSS and CCI pair (<code>CONFIG_VIDEO_QCOM_CAMSS=m</code>,
-<code>CONFIG_I2C_QCOM_CCI=m</code>) with the OV13B10 and HI846 sensor drivers as modules.
-The <code>libcamera</code> package carries the softISP autofocus patch, GPU statistics,
-and defect pixel correction, which is enabled by default.</p>
+kernel side is the Qualcomm CAMSS and CCI pair with the OV13B10 and HI846
+sensor drivers. The <code>libcamera</code> package carries the softISP autofocus patch,
+GPU statistics, and defect pixel correction, which is enabled by default.</p>
 <p><code>pipa-camera</code> installs per-sensor tuning files under
 <code>/usr/share/libcamera/ipa/softisp/</code> (<code>ov13b10.yaml</code>, <code>hi846.yaml</code>) and the udev
 rule for camera permissions. The rear sensor has a calibrated polynomial

@@ -7,36 +7,35 @@ and firmware, and changes over time. The camera and audio notes below reflect
 the current packages in
 [PKGBUILDs-pipa](https://github.com/maakiopus/PKGBUILDs-pipa).
 
-The Notes column lists the kernel driver and its build type from the current
-pipa kernel configuration: `=y` is built into the kernel, `=m` is a loadable
-module. SM8250 SoC support is upstream in the mainline kernel. Pipa-specific
-pieces, such as the device tree, panel driver and sensor glue, live in the
+The Notes column lists the kernel driver behind each subsystem. SM8250 SoC
+support is upstream in the mainline kernel. Pipa-specific pieces, such as the
+device tree, panel driver and sensor glue, live in the
 [pipa-mainline](https://github.com/pipa-mainline/linux) tree.
 
 ## Summary
 
 | Subsystem | Status | Notes |
 | --------- | ------ | ----- |
-| Display | Working | `drm_msm` built-in (`CONFIG_DRM_MSM=y`, MDSS/DPU/DSI 7nm PHY) drives the dual-DSI panel; panel driver `DRM_PANEL_NOVATEK_NT36532_PIPA=y` |
+| Display | Working | `drm_msm` (MDSS/DPU/DSI 7nm PHY) drives the dual-DSI panel; Novatek NT36532 panel driver |
 | Brightness | Working | panel backlight through the DRM stack |
-| Touchscreen and pen | Working | `nt36523-spi` built-in (`CONFIG_TOUCHSCREEN_NT36523_SPI=y`); the pen uses the same controller |
-| GPU | Working | Adreno 650 through `drm_msm`/Freedreno (`CONFIG_DRM_MSM=y`) |
+| Touchscreen and pen | Working | `nt36523-spi`; the pen uses the same controller |
+| GPU | Working | Adreno 650 through `drm_msm`/Freedreno |
 | Hardware video decode | Working | Venus firmware with the `qcom-va-driver` userspace driver |
-| USB host/client | Working | `dwc3-qcom` plus QMP and QUSB2 PHYs, built-in |
-| DP alt mode | Partial | `DRM_MSM_DP=y` with the QMP combo PHY; output is flaky |
-| UFS | Working | `ufs_qcom` with the QMP UFS PHY, built-in |
-| Charging | Working | `pmic_glink` and the `qcom_smb5` charger, built-in |
+| USB host/client | Working | `dwc3-qcom` plus QMP and QUSB2 PHYs |
+| DP alt mode | Partial | msm DP driver with the QMP combo PHY; output is flaky |
+| UFS | Working | `ufs_qcom` with the QMP UFS PHY |
+| Charging | Working | `pmic_glink` and the `qcom_smb5` charger |
 | Fast charging | Working | approximately 10 W observed |
-| Battery status | Working | `qcom_battmgr` and the fuel gauge, built-in |
-| Suspend/sleep | Working | `CONFIG_SUSPEND=y`, s2idle |
-| Wi-Fi | Working | `ath11k_pci`/`ath11k` modules (`CONFIG_ATH11K_PCI=m`); QCA6391 firmware from the pipa firmware packages |
-| Bluetooth | Working | `btqca` and `hci_uart` modules (`CONFIG_BT_QCA=m`, `CONFIG_BT_HCIUART=m`); service must be enabled |
-| Speakers | Working | SM8250 sound card (`CONFIG_SND_SOC_SM8250=y`) with LPASS/QDSP6 built-in and codec/amplifier modules; UCM plus PipeWire DSP chain |
+| Battery status | Working | `qcom_battmgr` and the fuel gauge |
+| Suspend/sleep | Working | s2idle |
+| Wi-Fi | Working | `ath11k_pci`/`ath11k`; QCA6391 firmware from the pipa firmware packages |
+| Bluetooth | Working | `btqca` and `hci_uart`; service must be enabled |
+| Speakers | Working | SM8250 sound card with LPASS/QDSP6 and codec/amplifier drivers; UCM plus PipeWire DSP chain |
 | Microphone | Working | top-side microphones through the same sound card |
-| Rear camera | Working | `qcom_camss` and `i2c_qcom_cci` modules, `ov13b10` sensor module, libcamera softISP, CN3927 VCM autofocus; usable, limited quality |
-| Front camera | Working | `hi846` sensor module through the same CAMSS path; usable, limited quality |
+| Rear camera | Working | `qcom_camss` and `i2c_qcom_cci`, `ov13b10` sensor, libcamera softISP, CN3927 VCM autofocus; usable, limited quality |
+| Front camera | Working | `hi846` sensor through the same CAMSS path; usable, limited quality |
 | Camera flash | Working | PMIC `white:flash` LED, udev rule sets group access |
-| Accelerometer | Working | SSC sensors through ADSP (`qcom_q6v5_adsp` module) and `iio-sensor-proxy` |
+| Accelerometer | Working | SSC sensors through ADSP (`qcom_q6v5_adsp`) and `iio-sensor-proxy` |
 | Ambient light | Working | same sensor stack |
 | Hall sensor | Working | magnetic cover detection |
 | Xiaomi keyboard | Working | USB HID; NFC does not work |
@@ -68,10 +67,9 @@ The microphone captures two channels at 44.1 kHz from the top-side microphones.
 ## Camera
 
 Both sensors run through libcamera's software ISP (softISP) on the GPU. The
-kernel side is the Qualcomm CAMSS and CCI pair (`CONFIG_VIDEO_QCOM_CAMSS=m`,
-`CONFIG_I2C_QCOM_CCI=m`) with the OV13B10 and HI846 sensor drivers as modules.
-The `libcamera` package carries the softISP autofocus patch, GPU statistics,
-and defect pixel correction, which is enabled by default.
+kernel side is the Qualcomm CAMSS and CCI pair with the OV13B10 and HI846
+sensor drivers. The `libcamera` package carries the softISP autofocus patch,
+GPU statistics, and defect pixel correction, which is enabled by default.
 
 `pipa-camera` installs per-sensor tuning files under
 `/usr/share/libcamera/ipa/softisp/` (`ov13b10.yaml`, `hi846.yaml`) and the udev
