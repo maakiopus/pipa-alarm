@@ -27,6 +27,8 @@ A loader from another device, even one with the same SoC, fails authentication.
 
 Possible sources:
 
+- [Xiaomi Pad 6 AOSP group post](https://t.me/mipad6/137728):
+  `prog_ufs_firehose_sm8250_ddr_5.elf` (722.9 KB, tagged `#patched_firehose`)
 - The stock EDL/service firmware for pipa, for the device region. Fastboot ROMs
   do not always contain a loader.
 - The pipa Telegram groups ([pipa mainline](https://t.me/pipa_mainline),
