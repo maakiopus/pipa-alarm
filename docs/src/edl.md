@@ -20,6 +20,10 @@ reliable. The screen stays black in EDL; confirm the mode on the computer:
 lsusb | grep 05c6:9008
 ```
 
+If the device is completely dead, EDL can be forced with the mainboard test
+points, which requires opening the tablet. See
+[this post](https://t.me/mipad6/139392) in the AOSP group.
+
 ## Firehose loader
 
 The firehose loader (`prog_firehose_*.elf`) is signed for the device's PK hash.

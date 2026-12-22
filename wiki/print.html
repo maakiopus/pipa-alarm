@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "searchindex-840c70f4.js";
+            window.path_to_searchindex_js = "searchindex-3fa62991.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-6e80d0ff.js"></script>
@@ -974,6 +974,9 @@ connected over USB. If fastboot still works, <code>fastboot oem edl</code> is mo
 reliable. The screen stays black in EDL; confirm the mode on the computer:</p>
 <pre><code class="language-bash">lsusb | grep 05c6:9008
 </code></pre>
+<p>If the device is completely dead, EDL can be forced with the mainboard test
+points, which requires opening the tablet. See
+<a href="https://t.me/mipad6/139392">this post</a> in the AOSP group.</p>
 <h2 id="firehose-loader"><a class="header" href="#firehose-loader">Firehose loader</a></h2>
 <p>The firehose loader (<code>prog_firehose_*.elf</code>) is signed for the device’s PK hash.
 A loader from another device, even one with the same SoC, fails authentication.</p>
