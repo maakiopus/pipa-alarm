@@ -2,43 +2,19 @@
 
 > **Related articles:** [Installation guide](install.md), [Package repository](packages.md), [Tips and tricks](tips.md)
 
-> **Note:** The published images lock the `root` and `alarm` accounts. There is
-> no default password. An account must be provisioned before booting.
-
-## Provision an account
-
-The password has to be set in the image file on the computer, before it is
-flashed.
-
-On a Linux machine:
-
-```bash
-zstd -d rootfs.img.zst
-sudo mkdir -p /mnt/pipa
-sudo mount -o loop rootfs.img /mnt/pipa
-openssl passwd -6
-# type the password twice, copy the printed hash
-sudo sed -i 's|^root:!:|root:<hash>:|' /mnt/pipa/etc/shadow
-sudo umount /mnt/pipa
-```
-
-Then flash `rootfs.img`.
-
-Alternatively, add an SSH key:
-
-```bash
-sudo mkdir -p /mnt/pipa/root/.ssh
-echo 'ssh-ed25519 AAAA... you@host' | sudo tee /mnt/pipa/root/.ssh/authorized_keys
-sudo chmod 700 /mnt/pipa/root/.ssh
-sudo chmod 600 /mnt/pipa/root/.ssh/authorized_keys
-```
-
-`sshd` is enabled in the image, but SSH still requires a working network.
+> **Note:** The image boots with a default root account: user `root`, password
+> `root`. Change it right after the first login.
 
 ## Log in
 
 Connect a USB keyboard (or the Xiaomi keyboard) and boot. A getty is started on
-`tty1`. Log in as `root`.
+`tty1`. Log in as `root` with the password `root`, then change it:
+
+```bash
+passwd
+```
+
+The `alarm` account is locked.
 
 ## Grow the root filesystem
 
@@ -51,10 +27,7 @@ df -h /
 
 ## Network
 
-Use `nmtui` from NetworkManager for network configuration. `dhcpcd` is the
-alternative for a first connection.
-
-### nmtui
+NetworkManager is preinstalled. Use `nmtui` for network configuration:
 
 ```bash
 systemctl enable --now NetworkManager
@@ -65,13 +38,10 @@ In `nmtui`, choose **Activate a connection** to join Wi-Fi or bring up
 Ethernet. **Edit a connection** manages saved profiles. `nmcli` is the
 scriptable equivalent, and `iwd` (`iwctl`) is a lighter alternative.
 
-If NetworkManager is not installed yet, run
-`pacman -S networkmanager wpa_supplicant` after the first connection.
-
 ### dhcpcd
 
-The image includes `dhcpcd`. Connect a USB-C Ethernet adapter or use USB
-tethering from an Android phone:
+`dhcpcd` is included as an alternative. Connect a USB-C Ethernet adapter or use
+USB tethering from an Android phone:
 
 ```bash
 dhcpcd
@@ -79,10 +49,6 @@ ping -c1 1.1.1.1
 ```
 
 Stop `dhcpcd` before starting NetworkManager: `systemctl disable --now dhcpcd`.
-
-> **Note:** A Wi-Fi-only device cannot get online before a Wi-Fi manager is
-> installed: the image contains neither `iwd` nor `wpa_supplicant`. Use an
-> adapter or tethering for the first connection.
 
 ## Time
 
@@ -145,5 +111,6 @@ the kernel changes.
 - Force a slot: write `a` or `b` into `/boot/.autoflash`
 - Check the active slot: `sudo qbootctl -a`
 
-In a dual-boot configuration, slot A is Android and slot B is Linux. Forcing
-`a` writes the Linux boot image over Android's, so do it deliberately.
+The recommended dual-boot layout is Android on slot A and Linux on slot B. In
+that layout, forcing `a` writes the Linux boot image over Android's, so do it
+deliberately. Other layouts are possible; check which slot Android uses first.

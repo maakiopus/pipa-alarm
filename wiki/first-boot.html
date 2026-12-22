@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "searchindex-3fa62991.js";
+            window.path_to_searchindex_js = "searchindex-bf8f531f.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-6e80d0ff.js"></script>
@@ -186,61 +186,35 @@
 <p><strong>Related articles:</strong> <a href="install.html">Installation guide</a>, <a href="packages.html">Package repository</a>, <a href="tips.html">Tips and tricks</a></p>
 </blockquote>
 <blockquote>
-<p><strong>Note:</strong> The published images lock the <code>root</code> and <code>alarm</code> accounts. There is
-no default password. An account must be provisioned before booting.</p>
+<p><strong>Note:</strong> The image boots with a default root account: user <code>root</code>, password
+<code>root</code>. Change it right after the first login.</p>
 </blockquote>
-<h2 id="provision-an-account"><a class="header" href="#provision-an-account">Provision an account</a></h2>
-<p>The password has to be set in the image file on the computer, before it is
-flashed.</p>
-<p>On a Linux machine:</p>
-<pre><code class="language-bash">zstd -d rootfs.img.zst
-sudo mkdir -p /mnt/pipa
-sudo mount -o loop rootfs.img /mnt/pipa
-openssl passwd -6
-# type the password twice, copy the printed hash
-sudo sed -i 's|^root:!:|root:&lt;hash&gt;:|' /mnt/pipa/etc/shadow
-sudo umount /mnt/pipa
-</code></pre>
-<p>Then flash <code>rootfs.img</code>.</p>
-<p>Alternatively, add an SSH key:</p>
-<pre><code class="language-bash">sudo mkdir -p /mnt/pipa/root/.ssh
-echo 'ssh-ed25519 AAAA... you@host' | sudo tee /mnt/pipa/root/.ssh/authorized_keys
-sudo chmod 700 /mnt/pipa/root/.ssh
-sudo chmod 600 /mnt/pipa/root/.ssh/authorized_keys
-</code></pre>
-<p><code>sshd</code> is enabled in the image, but SSH still requires a working network.</p>
 <h2 id="log-in"><a class="header" href="#log-in">Log in</a></h2>
 <p>Connect a USB keyboard (or the Xiaomi keyboard) and boot. A getty is started on
-<code>tty1</code>. Log in as <code>root</code>.</p>
+<code>tty1</code>. Log in as <code>root</code> with the password <code>root</code>, then change it:</p>
+<pre><code class="language-bash">passwd
+</code></pre>
+<p>The <code>alarm</code> account is locked.</p>
 <h2 id="grow-the-root-filesystem"><a class="header" href="#grow-the-root-filesystem">Grow the root filesystem</a></h2>
 <p>The image is smaller than the partition. Resize it once:</p>
 <pre><code class="language-bash">resize2fs /dev/disk/by-label/arch_rootfs
 df -h /
 </code></pre>
 <h2 id="network"><a class="header" href="#network">Network</a></h2>
-<p>Use <code>nmtui</code> from NetworkManager for network configuration. <code>dhcpcd</code> is the
-alternative for a first connection.</p>
-<h3 id="nmtui"><a class="header" href="#nmtui">nmtui</a></h3>
+<p>NetworkManager is preinstalled. Use <code>nmtui</code> for network configuration:</p>
 <pre><code class="language-bash">systemctl enable --now NetworkManager
 nmtui
 </code></pre>
 <p>In <code>nmtui</code>, choose <strong>Activate a connection</strong> to join Wi-Fi or bring up
 Ethernet. <strong>Edit a connection</strong> manages saved profiles. <code>nmcli</code> is the
 scriptable equivalent, and <code>iwd</code> (<code>iwctl</code>) is a lighter alternative.</p>
-<p>If NetworkManager is not installed yet, run
-<code>pacman -S networkmanager wpa_supplicant</code> after the first connection.</p>
 <h3 id="dhcpcd"><a class="header" href="#dhcpcd">dhcpcd</a></h3>
-<p>The image includes <code>dhcpcd</code>. Connect a USB-C Ethernet adapter or use USB
-tethering from an Android phone:</p>
+<p><code>dhcpcd</code> is included as an alternative. Connect a USB-C Ethernet adapter or use
+USB tethering from an Android phone:</p>
 <pre><code class="language-bash">dhcpcd
 ping -c1 1.1.1.1
 </code></pre>
 <p>Stop <code>dhcpcd</code> before starting NetworkManager: <code>systemctl disable --now dhcpcd</code>.</p>
-<blockquote>
-<p><strong>Note:</strong> A Wi-Fi-only device cannot get online before a Wi-Fi manager is
-installed: the image contains neither <code>iwd</code> nor <code>wpa_supplicant</code>. Use an
-adapter or tethering for the first connection.</p>
-</blockquote>
 <h2 id="time"><a class="header" href="#time">Time</a></h2>
 <p>pipa’s RTC is not writable, so the image uses <code>swclock-offset</code>. After the first
 network connection, wait approximately 15 seconds for NTP to set the clock.</p>
@@ -283,8 +257,9 @@ with <code>sudo /usr/bin/flashkernel.sh</code>.</li>
 <li>Force a slot: write <code>a</code> or <code>b</code> into <code>/boot/.autoflash</code></li>
 <li>Check the active slot: <code>sudo qbootctl -a</code></li>
 </ul>
-<p>In a dual-boot configuration, slot A is Android and slot B is Linux. Forcing
-<code>a</code> writes the Linux boot image over Android’s, so do it deliberately.</p>
+<p>The recommended dual-boot layout is Android on slot A and Linux on slot B. In
+that layout, forcing <code>a</code> writes the Linux boot image over Android’s, so do it
+deliberately. Other layouts are possible; check which slot Android uses first.</p>
 
                     </main>
 

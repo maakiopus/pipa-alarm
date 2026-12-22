@@ -2,8 +2,9 @@
 
 > **Related articles:** [Installation guide](install.md), [Troubleshooting](troubleshooting.md)
 
-This page describes a dual-boot configuration in which Android resides on
-slot A and Linux on slot B. Either system can be selected at boot.
+This guide uses the recommended layout: Android on slot A and Linux on slot B.
+Either system can be selected at boot. If your slots are swapped, adjust the
+slot letters in the commands below.
 
 > **Warning:** Repartitioning erases all data on the device. Back up first. If a
 > command fails, stop and ask in

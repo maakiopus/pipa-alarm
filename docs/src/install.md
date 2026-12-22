@@ -55,13 +55,10 @@ If fastboot rejects `dtbo`, use `fastboot erase dtbo_ab`.
 single-boot installation.
 
 > **Note:** The first boot takes several minutes. It ends at a console, not a
-> desktop.
+> desktop. Log in as `root` with the default password `root`, then change it.
+> See [First boot](first-boot.md).
 
 > **Warning:** `fastboot flash userdata` erases Android and all of its data.
-
-> **Note:** The first boot ends at a console, not a desktop. The image has no
-> default password and cannot be logged into until an account has been
-> provisioned. Read [First boot](first-boot.md) before flashing.
 
 ## Contents of the image
 
