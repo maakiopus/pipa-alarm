@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "searchindex-7c30856f.js";
+            window.path_to_searchindex_js = "searchindex-f511dc1d.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-6e80d0ff.js"></script>
@@ -435,7 +435,8 @@ happens.</p>
 <li>Xiaomi Pad 6 with an unlocked bootloader</li>
 <li>Computer with <code>adb</code> and <code>fastboot</code></li>
 <li>USB-C data cable</li>
-<li>TWRP image for pipa and aarch64 <code>parted</code> (see <a href="#downloads">Downloads</a>)</li>
+<li>TWRP image for pipa (<a href="https://t.me/pipa_mainline/27559">rmux’s build</a>) and
+aarch64 <code>parted</code> (<a href="https://t.me/pipa_mainline/27563">binary</a>)</li>
 <li>The pipa-alarm <code>boot.img</code> and <code>rootfs.img</code></li>
 <li>The stock fastboot ROM for the device region, in case recovery is needed</li>
 </ul>
@@ -583,6 +584,11 @@ table for the main LUN (<code>sda</code>).</li>
 <p>This also restores the stock partition table, which is required before
 re-locking the bootloader.</p>
 <h2 id="recovering-a-corrupted-gpt-after-switching-slots"><a class="header" href="#recovering-a-corrupted-gpt-after-switching-slots">Recovering a corrupted GPT after switching slots</a></h2>
+<blockquote>
+<p><strong>Note:</strong> This is fixed in the latest qbootctl. If it still happens, a
+<a href="https://t.me/pipa_mainline/19784">community post</a> documents a fix, in
+addition to the GPT restore below.</p>
+</blockquote>
 <p><code>qbootctl</code> can corrupt the GPT and leave the device in a fastboot loop. It can
 usually be repaired without EDL:</p>
 <ol>
