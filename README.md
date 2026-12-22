@@ -2,6 +2,9 @@
 
 Pacman repository of Arch Linux ARM packages for the Xiaomi Pad 6 (pipa).
 
+**Documentation:** installation guides, hardware status and troubleshooting are
+in the [wiki](https://maakiopus.github.io/pipa-alarm/wiki/).
+
 ## Installation
 
 Add this section to `/etc/pacman.conf`:
@@ -17,8 +20,3 @@ Then refresh:
 ```bash
 sudo pacman -Syu
 ```
-
-## Wiki
-
-Install guides, hardware status and troubleshooting:
-<https://maakiopus.github.io/pipa-alarm/wiki/>
