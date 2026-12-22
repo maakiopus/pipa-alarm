@@ -7,6 +7,21 @@ and firmware, and changes over time. The camera and audio notes below reflect
 the current packages in
 [PKGBUILDs-pipa](https://github.com/maakiopus/PKGBUILDs-pipa).
 
+## Device
+
+| Specification | Value |
+| ------------- | ----- |
+| SoC | Qualcomm Snapdragon 870 (SM8250-AC) |
+| CPU | Octa-core Kryo 585: 1x3.2 GHz, 3x2.42 GHz, 4x1.80 GHz |
+| GPU | Adreno 650 |
+| Display | 11.0 inch IPS LCD, 1800x2880, 144 Hz |
+| Memory | 6 or 8 GB |
+| Storage | 128 or 256 GB |
+| Original software | Android 13 (MIUI 14) |
+
+Specifications from the [Nura wiki](https://wiki.nura.eco/wiki/Xiaomi_Pad_6_(xiaomi-pipa))
+(the renamed postmarketOS wiki) and its archived upstream page.
+
 The Notes column lists the kernel driver behind each subsystem. SM8250 SoC
 support is upstream in the mainline kernel. Pipa-specific pieces, such as the
 device tree, panel driver and sensor glue, live in the
@@ -38,7 +53,7 @@ device tree, panel driver and sensor glue, live in the
 | Accelerometer | Working | SSC sensors through ADSP (`qcom_q6v5_adsp`) and `iio-sensor-proxy` |
 | Ambient light | Working | same sensor stack |
 | Hall sensor | Working | magnetic cover detection |
-| Xiaomi keyboard | Working | USB HID; NFC does not work |
+| Xiaomi keyboard | Working | USB HID; NFC does not work (the tablet has none, the keyboard case may) |
 | Xiaomi pen | Working | through the touch controller, including charging |
 | Sensors after suspend | Working | `pipa-sensors-suspend.service` stops the bridge; `pipa-sensors-resume.service` restarts it and `iio-sensor-proxy` |
 

@@ -37,10 +37,10 @@
             const path_to_root = "";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "searchindex-5d69527d.js";
+            window.path_to_searchindex_js = "searchindex-a397ba9f.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-1e3b8fcb.js"></script>
+        <script src="toc-6e80d0ff.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -306,6 +306,12 @@ device region. This provides a current bootloader and modem firmware.</p>
 <blockquote>
 <p><strong>Warning:</strong> Do not run <code>flash_all_lock.sh</code>. It re-locks the bootloader.</p>
 </blockquote>
+<h2 id="boot-modes"><a class="header" href="#boot-modes">Boot modes</a></h2>
+<ul>
+<li><strong>Fastboot</strong>: hold <strong>Volume Down + Power</strong>.</li>
+<li><strong>Recovery</strong>: hold <strong>Volume Up + Power</strong>.</li>
+<li><strong>EDL</strong>: see <a href="#edl-recovery">EDL recovery</a>.</li>
+</ul>
 <h2 id="terminology"><a class="header" href="#terminology">Terminology</a></h2>
 <ul>
 <li><strong>Slot a / slot b</strong>: the bootloader keeps two copies of boot-critical
@@ -712,6 +718,25 @@ audio stack</li>
 and firmware, and changes over time. The camera and audio notes below reflect
 the current packages in
 <a href="https://github.com/maakiopus/PKGBUILDs-pipa">PKGBUILDs-pipa</a>.</p>
+<h2 id="device"><a class="header" href="#device">Device</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Specification</th><th>Value</th></tr>
+</thead>
+<tbody>
+<tr><td>SoC</td><td>Qualcomm Snapdragon 870 (SM8250-AC)</td></tr>
+<tr><td>CPU</td><td>Octa-core Kryo 585: 1x3.2 GHz, 3x2.42 GHz, 4x1.80 GHz</td></tr>
+<tr><td>GPU</td><td>Adreno 650</td></tr>
+<tr><td>Display</td><td>11.0 inch IPS LCD, 1800x2880, 144 Hz</td></tr>
+<tr><td>Memory</td><td>6 or 8 GB</td></tr>
+<tr><td>Storage</td><td>128 or 256 GB</td></tr>
+<tr><td>Original software</td><td>Android 13 (MIUI 14)</td></tr>
+</tbody>
+</table>
+</div>
+<p>Specifications from the <a href="https://wiki.nura.eco/wiki/Xiaomi_Pad_6_(xiaomi-pipa)">Nura wiki</a>
+(the renamed postmarketOS wiki) and its archived upstream page.</p>
 <p>The Notes column lists the kernel driver behind each subsystem. SM8250 SoC
 support is upstream in the mainline kernel. Pipa-specific pieces, such as the
 device tree, panel driver and sensor glue, live in the
@@ -745,7 +770,7 @@ device tree, panel driver and sensor glue, live in the
 <tr><td>Accelerometer</td><td>Working</td><td>SSC sensors through ADSP (<code>qcom_q6v5_adsp</code>) and <code>iio-sensor-proxy</code></td></tr>
 <tr><td>Ambient light</td><td>Working</td><td>same sensor stack</td></tr>
 <tr><td>Hall sensor</td><td>Working</td><td>magnetic cover detection</td></tr>
-<tr><td>Xiaomi keyboard</td><td>Working</td><td>USB HID; NFC does not work</td></tr>
+<tr><td>Xiaomi keyboard</td><td>Working</td><td>USB HID; NFC does not work (the tablet has none, the keyboard case may)</td></tr>
 <tr><td>Xiaomi pen</td><td>Working</td><td>through the touch controller, including charging</td></tr>
 <tr><td>Sensors after suspend</td><td>Working</td><td><code>pipa-sensors-suspend.service</code> stops the bridge; <code>pipa-sensors-resume.service</code> restarts it and <code>iio-sensor-proxy</code></td></tr>
 </tbody>
@@ -893,9 +918,7 @@ fastboot -w
 </code></pre>
 <p>Then flash the stock ROM with <code>flash_all.sh</code> and boot Android once before
 retrying Linux.</p>
-<p>If this fails, use EDL with
-<a href="https://github.com/bkerler/edl">bkerler/edl</a>. The pipa firehose loader is
-device-specific, and EDL may require an authorized Xiaomi service account.</p>
+<p>If this fails, see <a href="#edl-recovery">EDL recovery</a>.</p>
 <h2 id="camera-does-not-work-or-the-preview-is-white"><a class="header" href="#camera-does-not-work-or-the-preview-is-white">Camera does not work or the preview is white</a></h2>
 <ul>
 <li>Verify that the user is in the <code>video</code> group, then log in again.</li>
@@ -909,6 +932,64 @@ Reinstall <code>pipa-camera</code> so the udev rules are applied, then reboot.</
 <p>Ask in <a href="https://t.me/pipa_mainline">pipa mainline</a> or
 <a href="https://t.me/xiaomi_pipa">xiaomi_pipa</a>. Include the model number, what was
 flashed, the exact command that failed, and the error text.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="edl-recovery"><a class="header" href="#edl-recovery">EDL recovery</a></h1>
+<blockquote>
+<p><strong>Related articles:</strong> <a href="#troubleshooting">Troubleshooting</a>, <a href="#dual-boot">Dual boot</a>, <a href="#before-you-start">Before you start</a></p>
+</blockquote>
+<p>EDL (Emergency Download) is Qualcomm’s low-level USB mode, identified by USB ID
+<code>05c6:9008</code>. It runs before the bootloader and can write raw storage. It is the
+last resort when fastboot no longer works.</p>
+<blockquote>
+<p><strong>Warning:</strong> EDL writes raw partitions. A wrong loader, LUN or partition name
+can permanently destroy the device. Read the whole page before writing
+anything.</p>
+</blockquote>
+<h2 id="entering-edl"><a class="header" href="#entering-edl">Entering EDL</a></h2>
+<p>The usual Qualcomm combination is <strong>Volume Up + Volume Down + Power</strong> while
+connected over USB. If fastboot still works, <code>fastboot oem edl</code> is more
+reliable. The screen stays black in EDL; confirm the mode on the computer:</p>
+<pre><code class="language-bash">lsusb | grep 05c6:9008
+</code></pre>
+<h2 id="firehose-loader"><a class="header" href="#firehose-loader">Firehose loader</a></h2>
+<p>The firehose loader (<code>prog_firehose_*.elf</code>) is signed for the device’s PK hash.
+A loader from another device, even one with the same SoC, fails authentication.</p>
+<p>Possible sources:</p>
+<ul>
+<li>The stock EDL/service firmware for pipa, for the device region. Fastboot ROMs
+do not always contain a loader.</li>
+<li>The pipa Telegram groups (<a href="https://t.me/pipa_mainline">pipa mainline</a>,
+<a href="https://t.me/xiaomi_pipa">xiaomi_pipa</a>). They are the usual place for community loaders, but they
+are not publicly searchable.</li>
+<li>Do not use “universal” loaders from random download sites.</li>
+</ul>
+<h2 id="tools"><a class="header" href="#tools">Tools</a></h2>
+<ul>
+<li><a href="https://github.com/bkerler/edl">bkerler/edl</a>: Python, Linux/macOS/Windows</li>
+<li><a href="https://github.com/strongtz/edl-ng">edl-ng</a>: newer alternative</li>
+<li>Windows: MiFlash with the EDL ROM. The
+<a href="https://xdaforums.com/t/patched-miflash-for-poco-f3-edl-flash-no-internet-required.4723044/">patched MiFlash</a>
+and Renate’s EDL.exe are the no-authorization routes described in the
+<a href="https://xdaforums.com/t/complete-edl-access-thanks-to-renate.4729287/">EDL access thread</a>,
+which lists the Xiaomi Pad 6 as a supported device.</li>
+</ul>
+<h2 id="basic-flow"><a class="header" href="#basic-flow">Basic flow</a></h2>
+<p>Read the partition table first:</p>
+<pre><code class="language-bash">edl printgpt --memory=ufs
+</code></pre>
+<p>Dump the LUNs before writing anything:</p>
+<pre><code class="language-bash">edl rl dumps --memory=ufs --skip=userdata --genxml
+</code></pre>
+<p>Restoring is done with the stock EDL firmware, either through MiFlash
+(<code>rawprogram*.xml</code>, <code>patch*.xml</code>) or:</p>
+<pre><code class="language-bash">edl qfil rawprogram0.xml patch0.xml images/
+</code></pre>
+<p>Then leave EDL:</p>
+<pre><code class="language-bash">edl reset
+</code></pre>
+<p>Use the exact rawprogram and patch files that belong to your device and region.</p>
+<h2 id="getting-help-1"><a class="header" href="#getting-help-1">Getting help</a></h2>
+<p>Your mileage may vary. Good luck.</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="tips-and-tricks"><a class="header" href="#tips-and-tricks">Tips and tricks</a></h1>
 <blockquote>
@@ -1086,7 +1167,7 @@ COPR repos and packages</li>
 <li><a href="https://postmarketos.org/">postmarketOS</a> and
 <a href="https://gitlab.postmarketos.org/postmarketOS/pmaports">pmaports</a></li>
 </ul>
-<h2 id="tools"><a class="header" href="#tools">Tools</a></h2>
+<h2 id="tools-1"><a class="header" href="#tools-1">Tools</a></h2>
 <ul>
 <li><a href="https://github.com/rust-lang/mdBook">mdBook</a>, which renders this wiki</li>
 </ul>

@@ -118,9 +118,7 @@ fastboot -w
 Then flash the stock ROM with `flash_all.sh` and boot Android once before
 retrying Linux.
 
-If this fails, use EDL with
-[bkerler/edl](https://github.com/bkerler/edl). The pipa firehose loader is
-device-specific, and EDL may require an authorized Xiaomi service account.
+If this fails, see [EDL recovery](edl.md).
 
 ## Camera does not work or the preview is white
 

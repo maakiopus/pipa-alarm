@@ -8,6 +8,7 @@
 - [Package repository](packages.md)
 - [Hardware support](hardware.md)
 - [Troubleshooting](troubleshooting.md)
+- [EDL recovery](edl.md)
 - [Tips and tricks](tips.md)
 - [Other distributions](other-distros.md)
 - [Credits](credits.md)

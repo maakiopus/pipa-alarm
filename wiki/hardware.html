@@ -36,10 +36,10 @@
             const path_to_root = "";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "searchindex-5d69527d.js";
+            window.path_to_searchindex_js = "searchindex-a397ba9f.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-1e3b8fcb.js"></script>
+        <script src="toc-6e80d0ff.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -189,6 +189,25 @@
 and firmware, and changes over time. The camera and audio notes below reflect
 the current packages in
 <a href="https://github.com/maakiopus/PKGBUILDs-pipa">PKGBUILDs-pipa</a>.</p>
+<h2 id="device"><a class="header" href="#device">Device</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Specification</th><th>Value</th></tr>
+</thead>
+<tbody>
+<tr><td>SoC</td><td>Qualcomm Snapdragon 870 (SM8250-AC)</td></tr>
+<tr><td>CPU</td><td>Octa-core Kryo 585: 1x3.2 GHz, 3x2.42 GHz, 4x1.80 GHz</td></tr>
+<tr><td>GPU</td><td>Adreno 650</td></tr>
+<tr><td>Display</td><td>11.0 inch IPS LCD, 1800x2880, 144 Hz</td></tr>
+<tr><td>Memory</td><td>6 or 8 GB</td></tr>
+<tr><td>Storage</td><td>128 or 256 GB</td></tr>
+<tr><td>Original software</td><td>Android 13 (MIUI 14)</td></tr>
+</tbody>
+</table>
+</div>
+<p>Specifications from the <a href="https://wiki.nura.eco/wiki/Xiaomi_Pad_6_(xiaomi-pipa)">Nura wiki</a>
+(the renamed postmarketOS wiki) and its archived upstream page.</p>
 <p>The Notes column lists the kernel driver behind each subsystem. SM8250 SoC
 support is upstream in the mainline kernel. Pipa-specific pieces, such as the
 device tree, panel driver and sensor glue, live in the
@@ -222,7 +241,7 @@ device tree, panel driver and sensor glue, live in the
 <tr><td>Accelerometer</td><td>Working</td><td>SSC sensors through ADSP (<code>qcom_q6v5_adsp</code>) and <code>iio-sensor-proxy</code></td></tr>
 <tr><td>Ambient light</td><td>Working</td><td>same sensor stack</td></tr>
 <tr><td>Hall sensor</td><td>Working</td><td>magnetic cover detection</td></tr>
-<tr><td>Xiaomi keyboard</td><td>Working</td><td>USB HID; NFC does not work</td></tr>
+<tr><td>Xiaomi keyboard</td><td>Working</td><td>USB HID; NFC does not work (the tablet has none, the keyboard case may)</td></tr>
 <tr><td>Xiaomi pen</td><td>Working</td><td>through the touch controller, including charging</td></tr>
 <tr><td>Sensors after suspend</td><td>Working</td><td><code>pipa-sensors-suspend.service</code> stops the bridge; <code>pipa-sensors-resume.service</code> restarts it and <code>iio-sensor-proxy</code></td></tr>
 </tbody>

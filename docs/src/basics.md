@@ -77,6 +77,12 @@ device region. This provides a current bootloader and modem firmware.
 
 > **Warning:** Do not run `flash_all_lock.sh`. It re-locks the bootloader.
 
+## Boot modes
+
+- **Fastboot**: hold **Volume Down + Power**.
+- **Recovery**: hold **Volume Up + Power**.
+- **EDL**: see [EDL recovery](edl.md).
+
 ## Terminology
 
 - **Slot a / slot b**: the bootloader keeps two copies of boot-critical
