@@ -26,6 +26,7 @@ people below. If you find an error, it is probably mine, not theirs.
 - [maverickjb](https://github.com/maverickjb)
 - [rmuxnet](https://github.com/rmuxnet)
 - nixxiz and nikroks from the pipa Telegram groups
+- Bluebunny, Cvbnm90i, Damillora and Xelef2000 from the Nura wiki contributor list
 - the [postmarketOS team](https://postmarketos.org)
 - other contributors to [pipa-mainline/linux](https://github.com/pipa-mainline/linux) and [pipaDB/linux](https://github.com/pipaDB/linux)
 
@@ -38,7 +39,8 @@ people below. If you find an error, it is probably mine, not theirs.
 - [Neo10e](https://github.com/Neo10e) for the
   [ARMtix for Xiaomi Pad 6 guide](https://github.com/Neo10e/armtix-xiaomi-pipa).
   First boot, partitioning, sensor and zram notes come from it.
-- The [postmarketOS wiki page for pipa](https://wiki.postmarketos.org/wiki/Xiaomi_Pad_6_(xiaomi-pipa))
+- The [Nura wiki page for pipa](https://wiki.nura.eco/wiki/Xiaomi_Pad_6_(xiaomi-pipa))
+  (formerly the postmarketOS wiki)
 - The [Arch Wiki](https://wiki.archlinux.org/) and
   [Artix Wiki](https://wiki.artixlinux.org/)
 - [bkerler's edl](https://github.com/bkerler/edl) for the Qualcomm EDL tools

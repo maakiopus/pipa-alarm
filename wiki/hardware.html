@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "searchindex-a397ba9f.js";
+            window.path_to_searchindex_js = "searchindex-92b991da.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-6e80d0ff.js"></script>
@@ -201,7 +201,7 @@ the current packages in
 <tr><td>GPU</td><td>Adreno 650</td></tr>
 <tr><td>Display</td><td>11.0 inch IPS LCD, 1800x2880, 144 Hz</td></tr>
 <tr><td>Memory</td><td>6 or 8 GB</td></tr>
-<tr><td>Storage</td><td>128 or 256 GB</td></tr>
+<tr><td>Storage</td><td>128 or 256 GB (UFS 3.1)</td></tr>
 <tr><td>Original software</td><td>Android 13 (MIUI 14)</td></tr>
 </tbody>
 </table>
@@ -220,7 +220,7 @@ device tree, panel driver and sensor glue, live in the
 </thead>
 <tbody>
 <tr><td>Display</td><td>Working</td><td><code>drm_msm</code> (MDSS/DPU/DSI 7nm PHY) drives the dual-DSI panel; Novatek NT36532 panel driver</td></tr>
-<tr><td>Brightness</td><td>Working</td><td>panel backlight through the DRM stack</td></tr>
+<tr><td>Brightness</td><td>Working</td><td>Kinetic KTZ8866 backlight driver</td></tr>
 <tr><td>Touchscreen and pen</td><td>Working</td><td><code>nt36523-spi</code>; the pen uses the same controller</td></tr>
 <tr><td>GPU</td><td>Working</td><td>Adreno 650 through <code>drm_msm</code>/Freedreno</td></tr>
 <tr><td>Hardware video decode</td><td>Working</td><td>Venus firmware with the <code>qcom-va-driver</code> userspace driver</td></tr>
@@ -228,13 +228,13 @@ device tree, panel driver and sensor glue, live in the
 <tr><td>DP alt mode</td><td>Partial</td><td>msm DP driver with the QMP combo PHY; output is flaky</td></tr>
 <tr><td>UFS</td><td>Working</td><td><code>ufs_qcom</code> with the QMP UFS PHY</td></tr>
 <tr><td>Charging</td><td>Working</td><td><code>pmic_glink</code> and the <code>qcom_smb5</code> charger</td></tr>
-<tr><td>Fast charging</td><td>Working</td><td>approximately 10 W observed</td></tr>
+<tr><td>Fast charging</td><td>Working</td><td>approximately 10 W observed; bq2597x fast-charge controller</td></tr>
 <tr><td>Battery status</td><td>Working</td><td><code>qcom_battmgr</code> and the fuel gauge</td></tr>
 <tr><td>Suspend/sleep</td><td>Working</td><td>s2idle</td></tr>
-<tr><td>Wi-Fi</td><td>Working</td><td><code>ath11k_pci</code>/<code>ath11k</code>; QCA6391 firmware from the pipa firmware packages</td></tr>
+<tr><td>Wi-Fi</td><td>Working</td><td><code>ath11k_pci</code>/<code>ath11k</code>; QCA6390-family firmware from the pipa firmware packages</td></tr>
 <tr><td>Bluetooth</td><td>Working</td><td><code>btqca</code> and <code>hci_uart</code>; service must be enabled</td></tr>
-<tr><td>Speakers</td><td>Working</td><td>SM8250 sound card with LPASS/QDSP6 and codec/amplifier drivers; UCM plus PipeWire DSP chain</td></tr>
-<tr><td>Microphone</td><td>Working</td><td>top-side microphones through the same sound card</td></tr>
+<tr><td>Speakers</td><td>Working</td><td>SM8250 sound card with LPASS/QDSP6, WCD938x codec and AW88261 amplifiers; UCM plus PipeWire DSP chain</td></tr>
+<tr><td>Microphone</td><td>Working</td><td>top-side microphones through the WCD938x codec</td></tr>
 <tr><td>Rear camera</td><td>Working</td><td><code>qcom_camss</code> and <code>i2c_qcom_cci</code>, <code>ov13b10</code> sensor, libcamera softISP, CN3927 VCM autofocus; usable, limited quality</td></tr>
 <tr><td>Front camera</td><td>Working</td><td><code>hi846</code> sensor through the same CAMSS path; usable, limited quality</td></tr>
 <tr><td>Camera flash</td><td>Working</td><td>PMIC <code>white:flash</code> LED, udev rule sets group access</td></tr>
@@ -247,6 +247,16 @@ device tree, panel driver and sensor glue, live in the
 </tbody>
 </table>
 </div>
+<h2 id="display"><a class="header" href="#display">Display</a></h2>
+<p>pipa ships with one of two panels, CSOT or Tianma. The variant is visible in the kernel command line:</p>
+<pre><code class="language-bash">grep -o 'msm_drm[^ ]*' /proc/cmdline
+</code></pre>
+<ul>
+<li>CSOT: <code>qcom,mdss_dsi_m82_42_02_0b_dual_dphy_video</code></li>
+<li>Tianma: <code>qcom,mdss_dsi_m82_36_02_0a_dual_dphy_video</code></li>
+</ul>
+<p>Both panel firmware files are included in the image (<code>nt36532_csot.bin</code>,
+<code>nt36532_tianma.bin</code>). The backlight is a Kinetic KTZ8866.</p>
 <h2 id="audio"><a class="header" href="#audio">Audio</a></h2>
 <p>The codec drives four speaker channels (<code>FL</code>, <code>FR</code>, <code>RL</code>, <code>RR</code>) over TDM at
 48 kHz, 16-bit. The ALSA UCM profile exposes them as a four-channel <code>Speaker</code>

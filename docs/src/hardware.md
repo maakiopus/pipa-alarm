@@ -16,7 +16,7 @@ the current packages in
 | GPU | Adreno 650 |
 | Display | 11.0 inch IPS LCD, 1800x2880, 144 Hz |
 | Memory | 6 or 8 GB |
-| Storage | 128 or 256 GB |
+| Storage | 128 or 256 GB (UFS 3.1) |
 | Original software | Android 13 (MIUI 14) |
 
 Specifications from the [Nura wiki](https://wiki.nura.eco/wiki/Xiaomi_Pad_6_(xiaomi-pipa))
@@ -32,7 +32,7 @@ device tree, panel driver and sensor glue, live in the
 | Subsystem | Status | Notes |
 | --------- | ------ | ----- |
 | Display | Working | `drm_msm` (MDSS/DPU/DSI 7nm PHY) drives the dual-DSI panel; Novatek NT36532 panel driver |
-| Brightness | Working | panel backlight through the DRM stack |
+| Brightness | Working | Kinetic KTZ8866 backlight driver |
 | Touchscreen and pen | Working | `nt36523-spi`; the pen uses the same controller |
 | GPU | Working | Adreno 650 through `drm_msm`/Freedreno |
 | Hardware video decode | Working | Venus firmware with the `qcom-va-driver` userspace driver |
@@ -40,13 +40,13 @@ device tree, panel driver and sensor glue, live in the
 | DP alt mode | Partial | msm DP driver with the QMP combo PHY; output is flaky |
 | UFS | Working | `ufs_qcom` with the QMP UFS PHY |
 | Charging | Working | `pmic_glink` and the `qcom_smb5` charger |
-| Fast charging | Working | approximately 10 W observed |
+| Fast charging | Working | approximately 10 W observed; bq2597x fast-charge controller |
 | Battery status | Working | `qcom_battmgr` and the fuel gauge |
 | Suspend/sleep | Working | s2idle |
-| Wi-Fi | Working | `ath11k_pci`/`ath11k`; QCA6391 firmware from the pipa firmware packages |
+| Wi-Fi | Working | `ath11k_pci`/`ath11k`; QCA6390-family firmware from the pipa firmware packages |
 | Bluetooth | Working | `btqca` and `hci_uart`; service must be enabled |
-| Speakers | Working | SM8250 sound card with LPASS/QDSP6 and codec/amplifier drivers; UCM plus PipeWire DSP chain |
-| Microphone | Working | top-side microphones through the same sound card |
+| Speakers | Working | SM8250 sound card with LPASS/QDSP6, WCD938x codec and AW88261 amplifiers; UCM plus PipeWire DSP chain |
+| Microphone | Working | top-side microphones through the WCD938x codec |
 | Rear camera | Working | `qcom_camss` and `i2c_qcom_cci`, `ov13b10` sensor, libcamera softISP, CN3927 VCM autofocus; usable, limited quality |
 | Front camera | Working | `hi846` sensor through the same CAMSS path; usable, limited quality |
 | Camera flash | Working | PMIC `white:flash` LED, udev rule sets group access |
@@ -56,6 +56,20 @@ device tree, panel driver and sensor glue, live in the
 | Xiaomi keyboard | Working | USB HID; NFC does not work (the tablet has none, the keyboard case may) |
 | Xiaomi pen | Working | through the touch controller, including charging |
 | Sensors after suspend | Working | `pipa-sensors-suspend.service` stops the bridge; `pipa-sensors-resume.service` restarts it and `iio-sensor-proxy` |
+
+## Display
+
+pipa ships with one of two panels, CSOT or Tianma. The variant is visible in the kernel command line:
+
+```bash
+grep -o 'msm_drm[^ ]*' /proc/cmdline
+```
+
+- CSOT: `qcom,mdss_dsi_m82_42_02_0b_dual_dphy_video`
+- Tianma: `qcom,mdss_dsi_m82_36_02_0a_dual_dphy_video`
+
+Both panel firmware files are included in the image (`nt36532_csot.bin`,
+`nt36532_tianma.bin`). The backlight is a Kinetic KTZ8866.
 
 ## Audio
 

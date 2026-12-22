@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "searchindex-a397ba9f.js";
+            window.path_to_searchindex_js = "searchindex-92b991da.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-6e80d0ff.js"></script>
@@ -265,7 +265,16 @@ fastboot -w
 </code></pre>
 <p>Then flash the stock ROM with <code>flash_all.sh</code> and boot Android once before
 retrying Linux.</p>
+<p>If <code>partition:4</code> alone does not recover it, flash the other boot-LUN GPTs from the ROM’s <code>images/</code> directory:</p>
+<pre><code class="language-bash">fastboot flash partition:1 gpt_both1.bin
+fastboot flash partition:2 gpt_both2.bin
+fastboot flash partition:3 gpt_both3.bin
+fastboot flash partition:5 gpt_both5.bin
+</code></pre>
+<p>Do not flash <code>gpt_both0.bin</code> unless you intend to restore the stock main LUN and accept the data loss.</p>
 <p>If this fails, see <a href="edl.html">EDL recovery</a>.</p>
+<h2 id="external-display-is-not-detected"><a class="header" href="#external-display-is-not-detected">External display is not detected</a></h2>
+<p>DP alt mode is flaky. Disconnect the monitor from its power supply before connecting the HDMI/DP cable, then reconnect power. This has been reported to make the monitor detectable.</p>
 <h2 id="camera-does-not-work-or-the-preview-is-white"><a class="header" href="#camera-does-not-work-or-the-preview-is-white">Camera does not work or the preview is white</a></h2>
 <ul>
 <li>Verify that the user is in the <code>video</code> group, then log in again.</li>

@@ -118,7 +118,22 @@ fastboot -w
 Then flash the stock ROM with `flash_all.sh` and boot Android once before
 retrying Linux.
 
+If `partition:4` alone does not recover it, flash the other boot-LUN GPTs from the ROM's `images/` directory:
+
+```bash
+fastboot flash partition:1 gpt_both1.bin
+fastboot flash partition:2 gpt_both2.bin
+fastboot flash partition:3 gpt_both3.bin
+fastboot flash partition:5 gpt_both5.bin
+```
+
+Do not flash `gpt_both0.bin` unless you intend to restore the stock main LUN and accept the data loss.
+
 If this fails, see [EDL recovery](edl.md).
+
+## External display is not detected
+
+DP alt mode is flaky. Disconnect the monitor from its power supply before connecting the HDMI/DP cable, then reconnect power. This has been reported to make the monitor detectable.
 
 ## Camera does not work or the preview is white
 

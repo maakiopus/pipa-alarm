@@ -14,7 +14,7 @@ rr1111's wiki and are indicative only.
 | [Pocketblue](https://github.com/pocketblue/pocketblue) | Fedora Atomic | Active | 5/5 | 4.5/5 | 5/5 | Yes | Immutable system with atomic updates, own wiki, simple flash script, UEFI and GRUB |
 | [Fedora by rr1111](https://github.com/rr1111/pipa-fedora-builder-43) | Fedora | Active | 4/5 | 5/5 | 4/5 | Yes | KDE Plasma, Plasma Mobile, GNOME or TTY flavors; defaults `user`/`147147` and `root`/`fedora`; dnf kernel updates write the active slot; includes `widevine-installer` |
 | [ARMtix by Neo10e](https://github.com/Neo10e/armtix-xiaomi-pipa) | Artix (Arch) | Active | 2/5 | 3/5 | ? | Yes | OpenRC, runit, s6 or dinit; default root password `armtix`; manual `resize2fs`, network and keyring setup; AURIS; `artix-archlinux-support` enables Arch/ALARM repositories |
-| [postmarketOS](https://wiki.postmarketos.org/wiki/Xiaomi_Pad_6_(xiaomi-pipa)) | Alpine | Active | 4/5 (systemd) | ? | 2/5 | pmbootstrap | Init system and desktop are selectable during installation; keyboard and pen support lags on newer kernels |
+| [Nura (postmarketOS)](https://wiki.nura.eco/wiki/Xiaomi_Pad_6_(xiaomi-pipa)) | Alpine | Active | 4/5 (systemd) | ? | 2/5 | pmbootstrap | Renamed from postmarketOS in 2026; init system and desktop are selectable; U-Boot as a secondary bootloader provides UEFI |
 | [pipa-alarm](https://github.com/maakiopus/pipa-alarm) | Arch Linux ARM | Semi-active | 3/5 | 3/5 | ? | Yes | This project |
 | [Fedora by PipaDB](https://github.com/PipaDB/fedora-xiaomi-pipa) | Fedora | Semi-active | ? | ? | ? | Yes | Older Fedora images |
 | [Void by userg0d](https://github.com/userg0d/void-linux-pipa) | Void | Semi-active | ? | ? | ? | Yes | |

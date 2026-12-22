@@ -61,6 +61,9 @@ tracks the current process.
 > **Note:** A China model running HyperOS 2 may need to be rolled back to
 > HyperOS 1 or MIUI with EDL before it can be unlocked.
 
+> **Tip:** If the tablet still runs MIUI 14 or HyperOS 1, unlock before updating
+> to HyperOS. Updating first can make the unlock much harder.
+
 > **Warning:** Unlocking the bootloader erases all data.
 
 ## Update the firmware
@@ -80,7 +83,7 @@ device region. This provides a current bootloader and modem firmware.
 ## Boot modes
 
 - **Fastboot**: hold **Volume Down + Power**.
-- **Recovery**: hold **Volume Up + Power**.
+- **Recovery**: hold **Volume Up + Power**. Android only; it stops working once Linux is installed.
 - **EDL**: see [EDL recovery](edl.md).
 
 ## Terminology
