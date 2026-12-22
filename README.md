@@ -17,3 +17,8 @@ Then refresh the package database:
 ```sh
 sudo pacman -Sy
 ```
+
+## Wiki
+
+Install guides, hardware status and troubleshooting:
+<https://maakiopus.github.io/pipa-alarm/wiki/>

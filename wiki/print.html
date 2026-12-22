@@ -1,0 +1,1000 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>pipa-alarm wiki</title>
+        <meta name="robots" content="noindex">
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="Linux on the Xiaomi Pad 6 (pipa)">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-e96d0476.css">
+        <link rel="stylesheet" href="css/chrome-d279d366.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="theme/pipa-6046e129.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-2924cb32.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-7057d7cb.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">pipa-alarm wiki</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/maakiopus/pipa-alarm" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="linux-on-the-xiaomi-pad-6"><a class="header" href="#linux-on-the-xiaomi-pad-6">Linux on the Xiaomi Pad 6</a></h1>
+<p>This wiki covers running Linux on the Xiaomi Pad 6 (codename <code>pipa</code>), with a
+focus on <strong>pipa-alarm</strong>, the Arch Linux ARM package repository maintained by
+<a href="https://github.com/maakiopus">maakiopus</a>.</p>
+<p>The project has two halves:</p>
+<ul>
+<li><strong>Packages</strong> at <a href="https://maakiopus.github.io/pipa-alarm/repo/">https://maakiopus.github.io/pipa-alarm/repo/</a> (pacman)</li>
+<li><strong>Images</strong> on the <a href="https://github.com/maakiopus/pipa-alarm/releases">releases page</a>:
+<code>boot.img</code>, <code>rootfs.img.zst</code>, and a combined <code>base.img.zst</code></li>
+</ul>
+<p>Nothing here is official. The port is community work, there is no warranty,
+and a skipped step can brick your tablet.</p>
+<h2 id="start-here"><a class="header" href="#start-here">Start here</a></h2>
+<ol>
+<li><a href="#before-you-start">Before you start</a>: what you need, what gets wiped</li>
+<li><a href="#install">Install</a>: flash pipa-alarm</li>
+<li><a href="#first-boot">First boot</a>: log in, resize, network, updates</li>
+<li><a href="#dual-boot">Dual boot</a>: keep Android next to Linux</li>
+<li><a href="#package-repository">Package repository</a>: the pacman repo</li>
+<li><a href="#hardware-status">Hardware status</a></li>
+<li><a href="#troubleshooting">Troubleshooting</a></li>
+<li><a href="#tips-and-tricks">Tips and tricks</a></li>
+<li><a href="#other-distros-on-pipa">Other distros on pipa</a></li>
+<li><a href="#credits">Credits</a></li>
+</ol>
+<h2 id="chat"><a class="header" href="#chat">Chat</a></h2>
+<ul>
+<li>pipa mainline: <a href="https://t.me/pipa_mainline">https://t.me/pipa_mainline</a></li>
+<li>general pipa: <a href="https://t.me/xiaomi_pipa">https://t.me/xiaomi_pipa</a></li>
+</ul>
+<h2 id="editing-this-wiki"><a class="header" href="#editing-this-wiki">Editing this wiki</a></h2>
+<p>The source lives in <code>docs/</code> in the
+<a href="https://github.com/maakiopus/pipa-alarm">pipa-alarm repository</a>.
+Build it with <code>mdbook build docs</code> or <code>docs/build.sh</code>; the output goes to
+<code>wiki/</code>.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="before-you-start"><a class="header" href="#before-you-start">Before you start</a></h1>
+<p>You do not need to be a kernel developer. You do need to be comfortable with a
+shell, <code>fastboot</code>, and the idea that every byte on the tablet can be erased. If
+that is not you yet, read the links in <a href="#other-distros-on-pipa">Other distros</a> first
+and come back.</p>
+<h2 id="what-you-need"><a class="header" href="#what-you-need">What you need</a></h2>
+<ul>
+<li>Xiaomi Pad 6 (<code>pipa</code>), bootloader unlocked</li>
+<li>A Linux or macOS computer. Windows works sometimes; fastboot on Windows
+fails in creative ways</li>
+<li><a href="https://developer.android.com/tools/releases/platform-tools">Android platform-tools</a>
+(<code>adb</code>, <code>fastboot</code>)</li>
+<li>A USB-C cable that carries data. Many cables only charge</li>
+<li>A USB keyboard, or the Xiaomi Pad 6 keyboard, for the first boot</li>
+<li>The latest HyperOS fastboot firmware for your exact model</li>
+<li><code>boot.img</code>, <code>rootfs.img.zst</code> and <code>SHA256SUMS</code> from the
+<a href="https://github.com/maakiopus/pipa-alarm/releases">latest release</a></li>
+</ul>
+<h2 id="which-model-do-you-have"><a class="header" href="#which-model-do-you-have">Which model do you have?</a></h2>
+<p>Check the model number on the back.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Region</th><th>Model number</th></tr>
+</thead>
+<tbody>
+<tr><td>Global/EEA</td><td><code>23043RP34G</code></td></tr>
+<tr><td>China</td><td><code>23043RP34C</code></td></tr>
+<tr><td>India</td><td><code>23043RP34I</code></td></tr>
+</tbody>
+</table>
+</div>
+<p>Never flash firmware from another region. China and Global images are not
+interchangeable, and crossing them can hard-brick the tablet.</p>
+<h2 id="back-up-first"><a class="header" href="#back-up-first">Back up first</a></h2>
+<p>Unlocking the bootloader wipes the tablet, and flashing Linux wipes it again.
+Copy photos, keys and app data somewhere else before touching anything.</p>
+<h2 id="unlocking-the-bootloader"><a class="header" href="#unlocking-the-bootloader">Unlocking the bootloader</a></h2>
+<p>This is the worst part of the process, and it is out of scope here. You need a
+Windows machine (or a VM with very reliable USB passthrough), the Mi Unlock
+tool, and patience with Xiaomi’s waiting period. The
+<a href="https://github.com/zenfyrdev/bootloader-unlock-wall-of-shame/blob/main/brands/xiaomi/README.md">Bootloader Unlock Wall of Shame</a>
+tracks the current process.</p>
+<p>Two things worth knowing:</p>
+<ul>
+<li>On a China model running HyperOS 2, you may have to roll back to
+HyperOS 1/MIUI with EDL before you can unlock.</li>
+<li>Unlocking wipes the tablet.</li>
+</ul>
+<h2 id="flash-the-latest-firmware-first"><a class="header" href="#flash-the-latest-firmware-first">Flash the latest firmware first</a></h2>
+<p>Before Linux, flash the newest official HyperOS fastboot ROM for your region.
+That gives you a current bootloader and modem firmware. Get it from
+<a href="https://xmfirmwareupdater.com/archive/miui/pipa">xmfirmwareupdater</a> or
+<a href="https://miuirom.org/tablets/xiaomi-pad-6">miuirom.org</a>, extract it, put the
+tablet in fastboot, and run <code>./flash_all.sh</code> (<code>flash_all.bat</code> on Windows).</p>
+<p>Do <strong>not</strong> run <code>flash_all_lock.sh</code>. It re-locks the bootloader.</p>
+<h2 id="words-you-will-see"><a class="header" href="#words-you-will-see">Words you will see</a></h2>
+<ul>
+<li><strong>slot a / slot b</strong>: the bootloader keeps two copies of boot-critical
+partitions. Android normally lives on one slot; Linux can live on the other.</li>
+<li><strong><code>boot_ab</code> / <code>boot_b</code></strong>: the boot partition shared by both slots, or slot B
+only.</li>
+<li><strong><code>dtbo</code></strong>: device tree overlay partition. Linux images usually want it
+empty.</li>
+<li><strong><code>userdata</code></strong>: the big data partition. Flashing a rootfs here erases Android.</li>
+<li><strong><code>super</code></strong>: dynamic partition that holds system/vendor images.</li>
+<li><strong><code>qbootctl</code></strong>: Linux tool to read and set the active slot.</li>
+</ul>
+<h2 id="the-one-rule"><a class="header" href="#the-one-rule">The one rule</a></h2>
+<p>If something goes wrong, do not reboot. Ask in the
+<a href="https://t.me/pipa_mainline">pipa mainline</a> group first. A tablet stuck in
+fastboot is usually recoverable. One rebooted after a bad partition write often
+is not.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="install"><a class="header" href="#install">Install</a></h1>
+<h2 id="1-download-the-images"><a class="header" href="#1-download-the-images">1. Download the images</a></h2>
+<p>Take <code>boot.img</code>, <code>rootfs.img.zst</code>, <code>SHA256SUMS</code> and optionally <code>base.img.zst</code>
+from the <a href="https://github.com/maakiopus/pipa-alarm/releases">latest base release</a>.</p>
+<p>Verify them, then decompress:</p>
+<pre><code class="language-bash">sha256sum -c SHA256SUMS
+zstd -d rootfs.img.zst
+</code></pre>
+<p><code>base.img.zst</code> is a combined GPT image (boot + rootfs). It is for tools that
+want a disk image. Never flash it over a running device.</p>
+<h2 id="2-pick-single-or-dual-boot"><a class="header" href="#2-pick-single-or-dual-boot">2. Pick single or dual boot</a></h2>
+<ul>
+<li><strong>Single boot</strong>: Linux replaces Android. Simplest option, and the right one
+for a tablet that is dedicated to Linux.</li>
+<li><strong>Dual boot</strong>: Android stays on slot A, Linux goes to slot B. More steps, see
+<a href="#dual-boot">Dual boot</a>.</li>
+</ul>
+<h2 id="3-boot-into-fastboot"><a class="header" href="#3-boot-into-fastboot">3. Boot into fastboot</a></h2>
+<p>Power off. Hold <strong>Volume Down + Power</strong> until the fastboot screen appears, then
+check the cable:</p>
+<pre><code class="language-bash">fastboot devices
+</code></pre>
+<p>No output means a driver, cable or port problem. Fix that before continuing.</p>
+<h2 id="4-flash-single-boot"><a class="header" href="#4-flash-single-boot">4. Flash (single boot)</a></h2>
+<pre><code class="language-bash">fastboot flash boot_ab boot.img
+fastboot flash userdata rootfs.img
+fastboot erase dtbo
+fastboot reboot
+</code></pre>
+<p>If fastboot rejects <code>dtbo</code>, use <code>fastboot erase dtbo_ab</code>.</p>
+<p>First boot takes a while. You will land on a console, not a desktop, and you
+cannot log in until you have set a password. Read <a href="#first-boot">First boot</a>
+before you flash.</p>
+<h2 id="what-is-in-the-image"><a class="header" href="#what-is-in-the-image">What is in the image</a></h2>
+<p>Arch Linux ARM plus the pipa packages from this repository: kernel, firmware,
+device configuration, audio, camera and sensor stack. It is a base system.
+Bring your own desktop.</p>
+<h2 id="if-it-does-not-boot"><a class="header" href="#if-it-does-not-boot">If it does not boot</a></h2>
+<ul>
+<li>Did you flash <code>rootfs.img</code> and not the <code>.zst</code>?</li>
+<li>Did you erase <code>dtbo</code>?</li>
+<li>Re-flash <code>boot.img</code> to the slot you actually boot from (<code>boot_ab</code> for single
+boot, <code>boot_b</code> for the Android/Linux split).</li>
+<li>Windows fastboot errors such as <code>std::bad_alloc</code>: update platform-tools, run
+from a short path like <code>C:\platform-tools</code>, and try Linux, WSL or a live USB.</li>
+<li>Still stuck? <a href="#troubleshooting">Troubleshooting</a> has the unbrick steps.</li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="dual-boot"><a class="header" href="#dual-boot">Dual boot</a></h1>
+<p>Keep Android on slot A and Linux on slot B. You can switch between them from
+either side.</p>
+<blockquote>
+<p><strong>Warning:</strong> everything on the tablet gets erased during repartitioning. Back
+up first. If a command fails, stop and ask in
+<a href="https://t.me/pipa_mainline">pipa mainline</a>. Do not reboot “to see what
+happens”.</p>
+</blockquote>
+<h2 id="what-you-need-1"><a class="header" href="#what-you-need-1">What you need</a></h2>
+<ul>
+<li>Unlocked Xiaomi Pad 6</li>
+<li>Computer with <code>adb</code> and <code>fastboot</code></li>
+<li>USB-C data cable</li>
+<li>A TWRP image that boots on pipa, for example
+<a href="https://t.me/pipa_mainline/27559">this one</a></li>
+<li><code>parted</code> for aarch64, for example <a href="https://t.me/pipa_mainline/27563">this build</a></li>
+<li>The pipa-alarm <code>boot.img</code> and <code>rootfs.img</code></li>
+<li>The stock fastboot ROM for your region, in case you need to start over</li>
+</ul>
+<h2 id="how-slots-work"><a class="header" href="#how-slots-work">How slots work</a></h2>
+<ul>
+<li>Slot A: Android</li>
+<li>Slot B: Linux</li>
+</ul>
+<p>Switching slots:</p>
+<ul>
+<li>From Android (root): the <a href="https://github.com/capntrips/BootControl">Boot Control</a>
+app</li>
+<li>From Linux: <code>sudo qbootctl -s a</code> (or <code>b</code>)</li>
+<li>From fastboot on another machine: <code>fastboot set_active a</code> (safest, but needs a
+second device)</li>
+<li>GUI: <a href="https://github.com/khairul169/qbootctrl-gui">QbootControl</a></li>
+</ul>
+<p>Turn off Android OTA updates. Android will happily write an update to the
+inactive slot, which is where Linux lives.</p>
+<h2 id="1-prepare-android"><a class="header" href="#1-prepare-android">1. Prepare Android</a></h2>
+<ol>
+<li>Enable USB debugging.</li>
+<li>Reboot to bootloader: <strong>Volume Down + Power</strong>.</li>
+<li>Check the device: <code>fastboot devices</code>.</li>
+</ol>
+<h2 id="2-repartition"><a class="header" href="#2-repartition">2. Repartition</a></h2>
+<h3 id="boot-twrp-temporarily"><a class="header" href="#boot-twrp-temporarily">Boot TWRP temporarily</a></h3>
+<pre><code class="language-bash">fastboot boot boot-rmux.img
+</code></pre>
+<p>Use the actual name of your TWRP file.</p>
+<h3 id="push-parted"><a class="header" href="#push-parted">Push parted</a></h3>
+<pre><code class="language-bash">adb push parted /tmp/parted
+adb shell
+</code></pre>
+<p>Inside the shell:</p>
+<pre><code class="language-bash">chmod +x /tmp/parted
+/tmp/parted /dev/block/sda
+</code></pre>
+<p>You should get a <code>(parted)</code> prompt.</p>
+<h3 id="inspect-the-layout"><a class="header" href="#inspect-the-layout">Inspect the layout</a></h3>
+<pre><code class="language-text">print
+</code></pre>
+<p>Look for the partition named <code>userdata</code>. On a stock pipa it is usually the last
+one, often number 34, and it ends near the total disk size.</p>
+<p>Example:</p>
+<pre><code class="language-text">Number  Start   End     Size    File system  Name      Flags
+...
+34      11.1GB  253GB   242GB             userdata
+</code></pre>
+<p>If <code>userdata</code> ends much earlier than the disk size, the tablet was
+repartitioned before. Stop and double-check before changing anything.</p>
+<h3 id="delete-and-recreate"><a class="header" href="#delete-and-recreate">Delete and recreate</a></h3>
+<p>This example assumes <code>userdata</code> is partition 34.</p>
+<pre><code class="language-text">rm 34
+</code></pre>
+<p>Answer <code>yes</code> to the in-use warning, then <code>ignore</code> when parted says it could not
+tell the kernel about the change. Read the warning first and make sure you are
+deleting the right partition.</p>
+<p>Now create two partitions. Pick a split point, used twice: as the end of
+Android’s <code>userdata</code> and the start of Linux.</p>
+<ul>
+<li><code>173GB</code> leaves Linux about 80GB</li>
+<li><code>153GB</code> leaves Linux about 100GB</li>
+</ul>
+<pre><code class="language-text">mkpart userdata ext4 11.1GB 153GB
+mkpart linux ext4 153GB 253GB
+</code></pre>
+<p>Run these one at a time and check the numbers before pressing Enter. Overlapping
+partitions can erase Android or make the tablet unbootable.</p>
+<p>Result:</p>
+<pre><code class="language-text">Number  Start   End     Size    File system  Name
+34      11.1GB  153GB   142GB   ext4
+35      153GB   253GB   100GB   ext4
+</code></pre>
+<h3 id="name-them"><a class="header" href="#name-them">Name them</a></h3>
+<pre><code class="language-text">name 34 userdata
+name 35 linux
+</code></pre>
+<p>The names matter: fastboot finds partitions by name.</p>
+<h3 id="finish"><a class="header" href="#finish">Finish</a></h3>
+<pre><code class="language-text">quit
+exit
+adb reboot
+</code></pre>
+<p>Boot Android once to confirm the new layout still works before flashing Linux.</p>
+<h2 id="3-install-linux"><a class="header" href="#3-install-linux">3. Install Linux</a></h2>
+<p>Power off, then <strong>Volume Down + Power</strong>.</p>
+<pre><code class="language-bash">fastboot flash boot_b boot.img
+fastboot flash linux rootfs.img
+fastboot erase dtbo_b
+fastboot reboot
+</code></pre>
+<p><code>linux</code> is the partition name from above. If you named it something else, use
+that name.</p>
+<p>After the reboot the tablet should boot Linux. Check <a href="#first-boot">First boot</a>
+for the login, filesystem resize and network steps.</p>
+<h2 id="4-restore-android-or-remove-linux"><a class="header" href="#4-restore-android-or-remove-linux">4. Restore Android or remove Linux</a></h2>
+<p>If you want your stock layout back:</p>
+<ol>
+<li>Download and extract the fastboot ROM.</li>
+<li>Go to its <code>images/</code> folder. It contains <code>gpt_both0.bin</code>.</li>
+<li>Restore the GPT:</li>
+</ol>
+<pre><code class="language-bash">fastboot flash partition:0 gpt_both0.bin
+</code></pre>
+<ol start="4">
+<li>Wipe userdata so Android does not bootloop on encryption:</li>
+</ol>
+<pre><code class="language-bash">fastboot -w
+</code></pre>
+<ol start="5">
+<li>Run <code>flash_all.sh</code> (<code>flash_all.bat</code> on Windows) from the ROM folder.</li>
+</ol>
+<p>That also gives you a clean path to re-locking the bootloader, which needs a
+stock partition table anyway.</p>
+<h2 id="if-switching-slots-bricks-it"><a class="header" href="#if-switching-slots-bricks-it">If switching slots bricks it</a></h2>
+<p><code>qbootctl</code> (and the GUI) can corrupt the GPT table and leave the tablet in a
+fastboot loop. You can usually fix it without EDL:</p>
+<ol>
+<li>Get the fastboot stock ROM and extract it.</li>
+<li>In <code>images/</code>, find <code>gpt_both4.bin</code>.</li>
+<li>In fastboot: <code>fastboot flash partition:4 gpt_both4.bin</code></li>
+</ol>
+<p>For deeper recovery, see rmuxnet’s
+<a href="https://github.com/PipaDB/Info/blob/main/edl.md">EDL guide</a>.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="first-boot"><a class="header" href="#first-boot">First boot</a></h1>
+<h2 id="there-is-no-default-password"><a class="header" href="#there-is-no-default-password">There is no default password</a></h2>
+<p>The published images lock the <code>root</code> and <code>alarm</code> accounts on purpose. You have
+to provision one before you can log in, and the only place to do that is the
+image file on your computer.</p>
+<p>On a Linux machine:</p>
+<pre><code class="language-bash">zstd -d rootfs.img.zst
+sudo mkdir -p /mnt/pipa
+sudo mount -o loop rootfs.img /mnt/pipa
+openssl passwd -6
+# type the password twice, copy the hash it prints
+sudo sed -i 's|^root:!:|root:&lt;hash&gt;:|' /mnt/pipa/etc/shadow
+sudo umount /mnt/pipa
+</code></pre>
+<p>Then flash <code>rootfs.img</code>.</p>
+<p>If you prefer SSH, add a key instead:</p>
+<pre><code class="language-bash">sudo mkdir -p /mnt/pipa/root/.ssh
+echo 'ssh-ed25519 AAAA... you@host' | sudo tee /mnt/pipa/root/.ssh/authorized_keys
+sudo chmod 700 /mnt/pipa/root/.ssh
+sudo chmod 600 /mnt/pipa/root/.ssh/authorized_keys
+</code></pre>
+<p><code>sshd</code> is enabled in the image, but you still need a working network.</p>
+<h2 id="log-in"><a class="header" href="#log-in">Log in</a></h2>
+<p>Plug in a USB keyboard (or the Xiaomi keyboard) and boot. You get a getty on
+<code>tty1</code>. Log in as <code>root</code>.</p>
+<h2 id="grow-the-filesystem"><a class="header" href="#grow-the-filesystem">Grow the filesystem</a></h2>
+<p>The image is small. Your partition is not. Do this once:</p>
+<pre><code class="language-bash">resize2fs /dev/disk/by-label/arch_rootfs
+df -h /
+</code></pre>
+<h2 id="network"><a class="header" href="#network">Network</a></h2>
+<p>The image ships <code>dhcpcd</code>, not a Wi-Fi manager. The easiest way online:</p>
+<ul>
+<li>a USB-C Ethernet adapter, or</li>
+<li>USB tethering from an Android phone</li>
+</ul>
+<pre><code class="language-bash">dhcpcd
+ping -c1 1.1.1.1
+</code></pre>
+<p>Then install Wi-Fi tools:</p>
+<pre><code class="language-bash">pacman -Sy iwd
+systemctl enable --now iwd
+iwctl
+</code></pre>
+<p><code>pacman -Sy</code> alone is a partial upgrade. Run a full <code>pacman -Syu</code> right after
+(see below) before installing anything else. <code>wpa_supplicant</code> or NetworkManager
+also work.</p>
+<h2 id="time"><a class="header" href="#time">Time</a></h2>
+<p>pipa’s RTC is not writable, so the image uses <code>swclock-offset</code>. After the first
+network connection, wait about 15 seconds for NTP to set the clock, or set it
+by hand. pacman refuses to work with an obviously wrong date.</p>
+<h2 id="keyring-and-update"><a class="header" href="#keyring-and-update">Keyring and update</a></h2>
+<pre><code class="language-bash">pacman-key --init
+pacman-key --populate archlinuxarm
+pacman -Syu
+</code></pre>
+<p>If the pipa-alarm repository is not in <code>/etc/pacman.conf</code>, add it first. See
+<a href="#package-repository">Package repository</a>.</p>
+<h2 id="create-your-user"><a class="header" href="#create-your-user">Create your user</a></h2>
+<pre><code class="language-bash">useradd -m -G wheel,video,render,input,audio -s /bin/bash yourname
+passwd yourname
+pacman -S sudo
+visudo   # uncomment: %wheel ALL=(ALL:ALL) ALL
+</code></pre>
+<h2 id="desktop"><a class="header" href="#desktop">Desktop</a></h2>
+<p>The image is a console system. Install what you want, for example:</p>
+<pre><code class="language-bash">pacman -S plasma-meta sddm
+# or
+pacman -S gnome gnome-extra gdm
+</code></pre>
+<p>On a tablet, rotation, the on-screen keyboard and touch-friendly scaling matter.
+See <a href="#tips-and-tricks">Tips and tricks</a>.</p>
+<h2 id="kernel-updates"><a class="header" href="#kernel-updates">Kernel updates</a></h2>
+<p><code>pipa-kernel-hooks</code> rebuilds <code>boot.img</code> and flashes it to the active slot when
+the kernel changes.</p>
+<ul>
+<li>Default: the hook tells you and does nothing. Flash manually with
+<code>sudo /usr/bin/flashkernel.sh</code>.</li>
+<li>Automatic: <code>sudo touch /boot/.autoflash</code></li>
+<li>Force a slot: write <code>a</code> or <code>b</code> into <code>/boot/.autoflash</code></li>
+<li>Check the active slot: <code>qbootctl -a</code></li>
+</ul>
+<p>In dual boot, confirm it writes to the Linux slot and not Android.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="package-repository"><a class="header" href="#package-repository">Package repository</a></h1>
+<p>The repository: <a href="https://maakiopus.github.io/pipa-alarm/repo/">https://maakiopus.github.io/pipa-alarm/repo/</a></p>
+<p>Add this to <code>/etc/pacman.conf</code>:</p>
+<pre><code class="language-ini">[pipa-alarm]
+SigLevel = Optional
+Server = https://maakiopus.github.io/pipa-alarm/repo/
+</code></pre>
+<p>Then refresh:</p>
+<pre><code class="language-bash">sudo pacman -Sy
+</code></pre>
+<p>The README uses <code>SigLevel = Optional</code>. Treat the repo like any third-party
+source: it can change your system.</p>
+<h2 id="what-is-in-it"><a class="header" href="#what-is-in-it">What is in it</a></h2>
+<ul>
+<li><code>linux-pipa</code>, <code>linux-pipa-dev</code>, <code>linux-pipa-headers</code>: kernels and headers</li>
+<li><code>linux-firmware-pipa-*</code>: pipa firmware for adreno, adsp, cdsp, awinic,
+nuvolta, novatek, hexagonfs, slpi and venus</li>
+<li><code>device-xiaomi-pipa</code>: device configuration (ALSA UCM, wireplumber, udev
+rules, sensor services)</li>
+<li><code>pipa-kernel-hooks</code>: pacman hook and <code>flashkernel.sh</code></li>
+<li><code>mkbootimg-pipa</code>, <code>qbootctl</code>: boot image and slot tools</li>
+<li><code>bootmac</code>: Wi-Fi MAC address handling</li>
+<li><code>swclock-offset</code>: software clock, since pipa’s RTC is not writable</li>
+<li><code>hexagonrpcd</code>, <code>iio-sensor-proxy</code>: sensor/DSP stack</li>
+<li>audio: <code>pipewire</code> and its subpackages, <code>alsa-card-profiles</code>,
+<code>gst-plugin-pipewire</code></li>
+<li>camera: <code>libcamera</code>, <code>pipa-camera</code>, <code>pipa-camera-app</code>,
+<code>pipewire-libcamera</code></li>
+<li><code>pipa-orientation</code>, <code>pipa-speakersafetyd</code></li>
+<li><code>qcom-va-driver</code>: hardware video decode</li>
+<li><code>bankstown</code></li>
+<li><code>widevine</code>, <code>box64</code>, <code>mangohud-git</code>, <code>llvm-mingw</code></li>
+</ul>
+<p>Something missing or stale? Open an issue on
+<a href="https://github.com/maakiopus/pipa-alarm">pipa-alarm</a> or send a PR to
+<a href="https://github.com/maakiopus/PKGBUILDs-pipa">PKGBUILDs-pipa</a>.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="hardware-status"><a class="header" href="#hardware-status">Hardware status</a></h1>
+<p>Snapshot of what works on pipa with recent kernels. The exact status depends on
+your kernel, firmware and distro, and it changes often. Check the release notes
+of whatever you install.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Feature</th><th>Status</th><th>Notes</th></tr>
+</thead>
+<tbody>
+<tr><td>Display</td><td>works</td><td>dual DSI panel</td></tr>
+<tr><td>Brightness</td><td>works</td><td></td></tr>
+<tr><td>Touchscreen</td><td>works</td><td></td></tr>
+<tr><td>GPU</td><td>works</td><td>Freedreno/Adreno</td></tr>
+<tr><td>USB host/client</td><td>works</td><td></td></tr>
+<tr><td>DP alt mode</td><td>works</td><td>video output</td></tr>
+<tr><td>UFS</td><td>works</td><td></td></tr>
+<tr><td>Charging</td><td>works</td><td></td></tr>
+<tr><td>Fast charging</td><td>works</td><td>around 10 W observed</td></tr>
+<tr><td>Battery status</td><td>works</td><td></td></tr>
+<tr><td>Wi-Fi</td><td>works</td><td></td></tr>
+<tr><td>Bluetooth</td><td>works</td><td>service must be enabled</td></tr>
+<tr><td>Speakers</td><td>works</td><td></td></tr>
+<tr><td>Microphone</td><td>works</td><td></td></tr>
+<tr><td>Suspend/sleep</td><td>works</td><td></td></tr>
+<tr><td>Hall sensor</td><td>works</td><td>magnetic cover detection</td></tr>
+<tr><td>Xiaomi keyboard</td><td>works</td><td>NFC does not</td></tr>
+<tr><td>Xiaomi pen</td><td>works</td><td>including charging</td></tr>
+<tr><td>Camera flash</td><td>works</td><td></td></tr>
+<tr><td>Back camera</td><td>partial</td><td>poor quality</td></tr>
+<tr><td>Front camera</td><td>does not work</td><td></td></tr>
+<tr><td>Accelerometer</td><td>works</td><td></td></tr>
+<tr><td>Ambient light</td><td>works</td><td></td></tr>
+<tr><td>Sensors after suspend</td><td>partial</td><td>can take time to come back, sometimes need a service restart</td></tr>
+</tbody>
+</table>
+</div>
+<p>Legend: works, partial, does not work.</p>
+<p>Sources: <a href="https://rr1111.github.io/pipa-linux-wiki">rr1111’s pipa-linux-wiki</a>,
+the <a href="https://github.com/Neo10e/armtix-xiaomi-pipa">ARMtix guide</a> and the
+<a href="https://wiki.postmarketos.org/wiki/Xiaomi_Pad_6_(xiaomi-pipa)">postmarketOS wiki</a>.
+Take it with a grain of salt, and test on your own device.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="troubleshooting"><a class="header" href="#troubleshooting">Troubleshooting</a></h1>
+<p>Fix the simple thing first: boot a current kernel, update your packages, and
+check <code>dmesg</code>.</p>
+<h2 id="sensors-stop-working-after-suspend"><a class="header" href="#sensors-stop-working-after-suspend">Sensors stop working after suspend</a></h2>
+<p>The sensor bridge gets confused around suspend/resume. pipa-alarm ships
+<code>pipa-sensor-restart</code> as a system-sleep hook, which handles this. If it still
+breaks, restart the services in this order:</p>
+<pre><code class="language-bash">sudo systemctl restart iio-sensor-proxy
+sudo systemctl restart hexagonrpcd-sdsp
+sudo systemctl restart iio-sensor-proxy
+</code></pre>
+<p>Watch the values change:</p>
+<pre><code class="language-bash">monitor-sensors
+</code></pre>
+<h2 id="audio-does-not-work"><a class="header" href="#audio-does-not-work">Audio does not work</a></h2>
+<ul>
+<li>Check that <code>pipewire</code> and <code>wireplumber</code> are running for your user.</li>
+<li><code>pipa-speakersafetyd</code> protects the speakers. Do not disable it to “get more
+volume”.</li>
+<li>Check the ALSA UCM profile: the device config package ships
+<code>Xiaomi Pad 6.conf</code>.</li>
+<li><code>alsamixer</code> and <code>pavucontrol</code> show what is actually routed.</li>
+</ul>
+<h2 id="bluetooth-does-not-work"><a class="header" href="#bluetooth-does-not-work">Bluetooth does not work</a></h2>
+<p>Make sure <code>bluez</code>, <code>bluez-utils</code> and <code>bootmac</code> are installed and <code>bluetooth</code>
+is enabled:</p>
+<pre><code class="language-bash">sudo systemctl enable --now bluetooth
+bluetoothctl
+</code></pre>
+<p>A <code>bluez</code> update has broken Bluetooth on pipa before. Rolling back to an older
+version can help.</p>
+<h2 id="netflixspotify-and-other-drm-services-fail"><a class="header" href="#netflixspotify-and-other-drm-services-fail">Netflix/Spotify and other DRM services fail</a></h2>
+<p>The Widevine CDM is missing for ARM64 Linux. Install it with
+<a href="https://github.com/AsahiLinux/widevine-installer">Asahi Linux’ widevine-installer</a>
+or the <code>widevine</code> package from this repo. It only works for Firefox and
+Chromium-based browsers installed as system packages, not Flatpaks.</p>
+<h2 id="gnome-night-light-does-nothing"><a class="header" href="#gnome-night-light-does-nothing">GNOME Night Light does nothing</a></h2>
+<p>There is no color profile for the panel, so the night light has nothing to
+shift. This is a known GNOME limitation on pipa, not a broken setting.</p>
+<h2 id="performance-feels-bad-no-power-profiles"><a class="header" href="#performance-feels-bad-no-power-profiles">Performance feels bad, no power profiles</a></h2>
+<p>Install <code>tuned</code> and <code>tuned-ppd</code>.</p>
+<h2 id="gtklibadwaita-apps-glitch-on-new-kernels"><a class="header" href="#gtklibadwaita-apps-glitch-on-new-kernels">GTK/libadwaita apps glitch on new kernels</a></h2>
+<p>Known GTK/GSK issue on kernels newer than 6.19. Force the legacy renderer:</p>
+<pre><code class="language-bash">echo "GSK_RENDERER=gl" | sudo tee -a /etc/environment
+</code></pre>
+<p>See the <a href="https://wiki.postmarketos.org/wiki/Xiaomi_Pad_6_(xiaomi-pipa)#GTK_apps_flicker">postmarketOS wiki</a>.</p>
+<h2 id="docker-complains-about-iptables"><a class="header" href="#docker-complains-about-iptables">Docker complains about iptables</a></h2>
+<p>Mostly on Fedora:</p>
+<pre><code class="language-bash">sudo alternatives --set iptables /usr/bin/iptables-nft
+sudo systemctl restart docker
+</code></pre>
+<h2 id="fastboot-crashes-on-windows"><a class="header" href="#fastboot-crashes-on-windows">Fastboot crashes on Windows</a></h2>
+<p><code>libc++abi: terminating due to uncaught exception ... std::bad_alloc</code> is a
+known platform-tools problem on Windows.</p>
+<ul>
+<li>Use the latest <a href="https://developer.android.com/tools/releases/platform-tools">platform-tools</a>
+from a short path like <code>C:\platform-tools</code></li>
+<li>Open the terminal as administrator</li>
+<li>Try WSL, a Linux VM, or a Linux live USB</li>
+<li>Or use a tool like Uotan Toolbox or web fastboot</li>
+</ul>
+<h2 id="the-tablet-is-stuck-in-fastboot"><a class="header" href="#the-tablet-is-stuck-in-fastboot">The tablet is stuck in fastboot</a></h2>
+<p>You can usually recover without EDL.</p>
+<ol>
+<li>Download the fastboot stock ROM for pipa.</li>
+<li>Extract it and open <code>images/</code>.</li>
+<li>Find <code>gpt_both4.bin</code> for a broken GPT, or <code>gpt_both0.bin</code> to go back to the stock table.</li>
+<li>In fastboot:</li>
+</ol>
+<pre><code class="language-bash">fastboot flash partition:4 gpt_both4.bin
+</code></pre>
+<p>or, for a full GPT restore:</p>
+<pre><code class="language-bash">fastboot flash partition:0 gpt_both0.bin
+fastboot -w
+</code></pre>
+<p>Then flash the stock ROM with <code>flash_all.sh</code> and boot Android once before
+trying Linux again.</p>
+<p>If that fails, try EDL. See rmuxnet’s
+<a href="https://github.com/PipaDB/Info/blob/main/edl.md">EDL guide</a>.</p>
+<h2 id="nothing-helps"><a class="header" href="#nothing-helps">Nothing helps</a></h2>
+<p>Ask in <a href="https://t.me/pipa_mainline">pipa mainline</a> or
+<a href="https://t.me/xiaomi_pipa">xiaomi_pipa</a>. Include the model number, what you
+flashed, the exact command that failed, and the error text.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="tips-and-tricks"><a class="header" href="#tips-and-tricks">Tips and tricks</a></h1>
+<h2 id="zram-instead-of-swapping-to-ufs"><a class="header" href="#zram-instead-of-swapping-to-ufs">zram instead of swapping to UFS</a></h2>
+<p>Compressed RAM swap is faster than the internal storage and saves its write
+cycles. Useful on a 6 or 8 GB tablet.</p>
+<p>On pipa-alarm (systemd), use <code>zram-generator</code>:</p>
+<pre><code class="language-bash">sudo pacman -S zram-generator
+</code></pre>
+<p><code>/etc/systemd/zram-generator.conf</code>:</p>
+<pre><code class="language-ini">[zram0]
+zram-size = ram / 2
+compression-algorithm = zstd
+</code></pre>
+<p>Then <code>sudo systemctl daemon-reload &amp;&amp; sudo systemctl start systemd-zram-setup@zram0</code>.
+Check with <code>zramctl</code>.</p>
+<p>On ARMtix (OpenRC, runit, s6, dinit) the guide uses <code>zramen</code> instead. See the
+<a href="https://github.com/Neo10e/armtix-xiaomi-pipa/blob/main/guide/tips-and-tricks.md">ARMtix guide</a>.</p>
+<h2 id="desktop-rotation-and-touch"><a class="header" href="#desktop-rotation-and-touch">Desktop rotation and touch</a></h2>
+<p>KDE Plasma: apply rotation to the login screen in Settings, Login Screen, Apply
+Plasma Settings.</p>
+<p>GNOME extensions that make a tablet usable:</p>
+<ul>
+<li><a href="https://github.com/shyzus/gnome-shell-extension-screen-autorotate">Screen Rotation</a>
+for auto-rotate or a manual toggle</li>
+<li><a href="https://github.com/Vishram1123/gjs-osk">GJS OSK</a> for a usable on-screen
+keyboard (remove it if your Enter key gets stuck)</li>
+<li><a href="https://github.com/mityax/gnome-extension-touchup">TouchUP</a> for touch-friendly
+shell elements</li>
+</ul>
+<h2 id="power-and-session"><a class="header" href="#power-and-session">Power and session</a></h2>
+<p><code>loginctl</code> handles sessions and power without root:</p>
+<pre><code class="language-bash">loginctl suspend
+loginctl reboot
+loginctl poweroff
+</code></pre>
+<p>Keep user services alive after logout:</p>
+<pre><code class="language-bash">loginctl enable-linger $USER
+</code></pre>
+<p>Add your user to the <code>power</code> group if power commands are refused.</p>
+<h2 id="run-a-script-on-suspend"><a class="header" href="#run-a-script-on-suspend">Run a script on suspend</a></h2>
+<p>Put an executable script in <code>/usr/lib/systemd/system-sleep/</code>:</p>
+<pre><code class="language-sh">#!/bin/sh
+case $1/$2 in
+  pre/*)  echo "Going to $2..." ;;
+  post/*) echo "Waking up from $2..." ;;
+esac
+</code></pre>
+<h2 id="widevine-for-firefoxchromium"><a class="header" href="#widevine-for-firefoxchromium">Widevine for Firefox/Chromium</a></h2>
+<p>Run <code>widevine-installer</code> from the <code>widevine</code> package. It only affects browsers
+installed as system packages.</p>
+<h2 id="dual-boot-slot-switching"><a class="header" href="#dual-boot-slot-switching">Dual boot slot switching</a></h2>
+<ul>
+<li>Linux to Android: <code>sudo qbootctl -s a</code></li>
+<li>Android to Linux: <a href="https://github.com/capntrips/BootControl">Boot Control</a>
+app (root) or <code>fastboot set_active b</code> from another machine</li>
+<li>Check: <code>qbootctl -a</code></li>
+</ul>
+<p>Switching slots with <code>qbootctl</code> has bricked devices before. Double-check the
+slot before pressing Enter, and keep the stock ROM around.</p>
+<h2 id="x86-software"><a class="header" href="#x86-software">x86 software</a></h2>
+<p><code>box64</code> and <code>mangohud-git</code> are in the repo. Steam on aarch64 is a separate rabbit
+hole; see the Fedora wiki and community chats.</p>
+<h2 id="more"><a class="header" href="#more">More</a></h2>
+<p><a href="https://rr1111.github.io/pipa-linux-wiki">rr1111’s pipa-linux-wiki</a> has more
+general pipa tips, and the
+<a href="https://wiki.archlinux.org/">Arch Wiki</a> covers anything Arch-specific.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="other-distros-on-pipa"><a class="header" href="#other-distros-on-pipa">Other distros on pipa</a></h1>
+<p>Linux on pipa is not one project. Several distros have ports, each with its own
+kernel, images and quirks. This page is a map, mostly gathered from
+<a href="https://rr1111.github.io/pipa-linux-wiki">rr1111’s pipa-linux-wiki</a> and the
+<a href="https://github.com/Neo10e/armtix-xiaomi-pipa">ARMtix guide</a>. Check the projects
+yourself, things go stale fast.</p>
+<h2 id="actively-maintained"><a class="header" href="#actively-maintained">Actively maintained</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Project</th><th>Base</th><th>Notes</th></tr>
+</thead>
+<tbody>
+<tr><td><a href="https://github.com/pocketblue/pocketblue">Pocketblue</a></td><td>Fedora Atomic</td><td>Immutable, atomic updates, own wiki, easy flash script, UEFI + GRUB</td></tr>
+<tr><td><a href="https://github.com/rr1111/pipa-fedora-builder-43">Fedora by rr1111</a></td><td>Fedora</td><td>Regular Fedora, many flavors, COPR packages</td></tr>
+<tr><td><a href="https://github.com/Neo10e/armtix-xiaomi-pipa">ARMtix by Neo10e</a></td><td>Artix (Arch)</td><td>OpenRC, runit, s6 or dinit. No systemd</td></tr>
+<tr><td><a href="https://wiki.postmarketos.org/wiki/Xiaomi_Pad_6_(xiaomi-pipa)">postmarketOS</a></td><td>Alpine</td><td>Flexible install with <code>pmbootstrap</code>, own wiki</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="semi-active-or-stale"><a class="header" href="#semi-active-or-stale">Semi-active or stale</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Project</th><th>Notes</th></tr>
+</thead>
+<tbody>
+<tr><td><a href="https://github.com/maakiopus/pipa-alarm">pipa-alarm</a></td><td>This project, Arch Linux ARM</td></tr>
+<tr><td><a href="https://github.com/PipaDB/fedora-xiaomi-pipa">Fedora by PipaDB</a></td><td>Older Fedora images</td></tr>
+<tr><td><a href="https://github.com/userg0d/void-linux-pipa">Void by userg0d</a></td><td>Void Linux</td></tr>
+<tr><td><a href="https://github.com/pipa-mainline/void-pipa">Void by adomerle</a></td><td>Original Void port, stale</td></tr>
+<tr><td><a href="https://github.com/timoxa0/pipa-fedora-builder">Fedora by timoxa0</a></td><td>Original Fedora builder, stale</td></tr>
+<tr><td><a href="https://github.com/TheMojoMan/xiaomi-pipa">Ubuntu/Fedora by TheMojoMan</a></td><td>Older images and scripts</td></tr>
+</tbody>
+</table>
+</div>
+<p>Others you may see mentioned:
+<a href="https://github.com/aymanrgab/ultramarine-pipa">Ultramarine</a>,
+<a href="https://github.com/aymanrgab/endeavouros-pipa">EndeavourOS</a>,
+<a href="https://github.com/thespider2/pipa-pkgs">pipa-pkgs</a> (multi-distro package
+repository).</p>
+<h2 id="rough-comparison"><a class="header" href="#rough-comparison">Rough comparison</a></h2>
+<p>From rr1111’s wiki, based on personal experience and research. Take it with a
+grain of salt.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Distro</th><th>Beginner friendly</th><th>Packages</th><th>Stability</th><th>Prebuilt images</th></tr>
+</thead>
+<tbody>
+<tr><td>Pocketblue</td><td>5/5</td><td>4.5/5</td><td>5/5</td><td>yes</td></tr>
+<tr><td>Fedora</td><td>4/5</td><td>5/5</td><td>4/5</td><td>yes</td></tr>
+<tr><td>ARMtix</td><td>2/5</td><td>3/5</td><td>?</td><td>yes</td></tr>
+<tr><td>pipa-alarm</td><td>3/5</td><td>3/5</td><td>?</td><td>yes</td></tr>
+<tr><td>postmarketOS</td><td>4/5 (systemd)</td><td>?</td><td>2/5</td><td>via pmbootstrap</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="distro-specific-notes"><a class="header" href="#distro-specific-notes">Distro-specific notes</a></h2>
+<h3 id="fedora"><a class="header" href="#fedora">Fedora</a></h3>
+<ul>
+<li>Kernel updates come through <code>dnf</code>, and the updated boot image is flashed to
+the active slot.</li>
+<li>Default credentials in the rr1111 images are <code>user</code>/<code>147147</code> and
+<code>root</code>/<code>fedora</code>. Change them.</li>
+<li>Flavors: KDE Plasma, KDE Plasma Mobile, GNOME, TTY. The TTY image has a
+<code>niri-install</code> script.</li>
+<li><code>widevine-installer</code> is included.</li>
+</ul>
+<h3 id="armtix"><a class="header" href="#armtix">ARMtix</a></h3>
+<ul>
+<li>No systemd. Pick OpenRC, runit, s6 or dinit.</li>
+<li>Images are plain rootfs images. You set everything up yourself: <code>resize2fs</code>,
+network, keyring.</li>
+<li>Default root password is <code>armtix</code>. Change it.</li>
+<li>Kernel updates go through pacman. <code>touch /boot/.autoflash</code> enables automatic
+flashing, <code>/usr/bin/flashkernel.sh</code> does it manually.</li>
+<li><code>artix-archlinux-support</code> enables Arch/ALARM repos. Mixing repos is risky.</li>
+<li>AURIS is Artix’s repo of init scripts, the equivalent of the AUR for
+service files.</li>
+</ul>
+<h3 id="postmarketos"><a class="header" href="#postmarketos">postmarketOS</a></h3>
+<ul>
+<li>Install with <code>pmbootstrap</code>; you choose init and desktop.</li>
+<li>Sometimes unstable. Keyboard and pen support has lagged on newer kernels.</li>
+</ul>
+<h2 id="chats"><a class="header" href="#chats">Chats</a></h2>
+<ul>
+<li><a href="https://t.me/pipa_mainline">https://t.me/pipa_mainline</a></li>
+<li><a href="https://t.me/xiaomi_pipa">https://t.me/xiaomi_pipa</a></li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="credits"><a class="header" href="#credits">Credits</a></h1>
+<p>This wiki is a rewrite, not original research. The information comes from the
+people below. If you find an error, it is probably mine, not theirs.</p>
+<h2 id="pipa-alarm"><a class="header" href="#pipa-alarm">pipa-alarm</a></h2>
+<ul>
+<li><a href="https://github.com/maakiopus">maakiopus</a>: repository, packages, images,
+kernel packaging</li>
+<li>Everyone who filed issues, sent patches or tested images</li>
+</ul>
+<h2 id="kernel-and-hardware-port"><a class="header" href="#kernel-and-hardware-port">Kernel and hardware port</a></h2>
+<p>From <a href="https://rr1111.github.io/pipa-linux-wiki/kernel/">rr1111’s kernel credit list</a>,
+which points to <a href="https://github.com/TheMojoMan/xiaomi-pipa">TheMojoMan/xiaomi-pipa</a>.
+In no particular order:</p>
+<ul>
+<li><a href="https://github.com/adomerle">adomerle</a></li>
+<li><a href="https://github.com/vipaoL">vipaoL</a></li>
+<li><a href="https://github.com/luka177">luka177</a></li>
+<li><a href="https://github.com/domin746826">Dominik Sitarski</a></li>
+<li><a href="https://github.com/JIaxyga">Danila Tikhonov</a></li>
+<li><a href="https://github.com/tjstyle">Teguh Sobirin</a></li>
+<li><a href="https://github.com/lujianhua">lujianhua</a></li>
+<li><a href="https://github.com/map220v">map220v</a></li>
+<li><a href="https://github.com/maverickjb">maverickjb</a></li>
+<li><a href="https://github.com/rmuxnet">rmuxnet</a></li>
+<li>nixxiz and nikroks from the pipa Telegram groups</li>
+<li>the <a href="https://postmarketos.org">postmarketOS team</a></li>
+</ul>
+<h2 id="documentation-sources"><a class="header" href="#documentation-sources">Documentation sources</a></h2>
+<ul>
+<li><a href="https://github.com/rr1111">rr1111</a> and contributors (including
+<a href="https://github.com/deniganda">deniganda</a>) for the
+<a href="https://github.com/rr1111/pipa-linux-wiki">Linux on Pipa Wiki</a>. The basics,
+multiboot, troubleshooting and hardware notes are adapted from it.</li>
+<li><a href="https://github.com/Neo10e">Neo10e</a> for the
+<a href="https://github.com/Neo10e/armtix-xiaomi-pipa">ARMtix for Xiaomi Pad 6 guide</a>.
+First boot, partitioning, sensor and zram notes come from it.</li>
+<li>The <a href="https://wiki.postmarketos.org/wiki/Xiaomi_Pad_6_(xiaomi-pipa)">postmarketOS wiki page for pipa</a></li>
+<li>The <a href="https://wiki.archlinux.org/">Arch Wiki</a> and
+<a href="https://wiki.artixlinux.org/">Artix Wiki</a></li>
+<li>The <a href="https://github.com/PipaDB/Info/blob/main/edl.md">PipaDB EDL guide</a> by
+rmuxnet</li>
+<li>Serba Serbi Tekno’s dual boot video, which the multiboot guide builds on</li>
+</ul>
+<h2 id="distro-projects"><a class="header" href="#distro-projects">Distro projects</a></h2>
+<ul>
+<li><a href="https://github.com/rr1111/pipa-fedora-builder-43">Fedora builder</a> by rr1111,
+forked from <a href="https://github.com/timoxa0/pipa-fedora-builder">timoxa0’s pipa-fedora-builder</a>,
+which came from <a href="https://github.com/nik012003/nabu-fedora-builder">nik012003’s nabu-fedora-builder</a></li>
+<li><a href="https://github.com/pocketblue">Pocketblue</a> for the Fedora Atomic images,
+COPR repos and packages</li>
+<li><a href="https://github.com/PipaDB">PipaDB</a> for Fedora images and kernel work</li>
+<li><a href="https://armtixlinux.org/">ARMtix</a> and the
+<a href="https://artixlinux.org/">Artix Linux</a> team</li>
+<li><a href="https://archlinuxarm.org/">Arch Linux ARM</a></li>
+<li><a href="https://postmarketos.org/">postmarketOS</a> and
+<a href="https://gitlab.postmarketos.org/postmarketOS/pmaports">pmaports</a></li>
+</ul>
+<h2 id="tools"><a class="header" href="#tools">Tools</a></h2>
+<ul>
+<li><a href="https://github.com/rust-lang/mdBook">mdBook</a>, which renders this wiki</li>
+</ul>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-09f2665d.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+        <script>
+        window.addEventListener('load', function() {
+            window.setTimeout(window.print, 100);
+        });
+        </script>
+
+
+    </div>
+    </body>
+</html>

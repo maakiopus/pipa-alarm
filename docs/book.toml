@@ -1,0 +1,18 @@
+[book]
+title = "pipa-alarm wiki"
+authors = ["pipa-alarm contributors"]
+description = "Linux on the Xiaomi Pad 6 (pipa)"
+language = "en"
+src = "src"
+
+[build]
+build-dir = "../wiki"
+
+[output.html]
+site-url = "/pipa-alarm/wiki/"
+git-repository-url = "https://github.com/maakiopus/pipa-alarm"
+edit-url-template = "https://github.com/maakiopus/pipa-alarm/edit/main/docs/{path}"
+additional-css = ["theme/pipa.css"]
+default-theme = "light"
+preferred-dark-theme = "navy"
+no-section-label = true
