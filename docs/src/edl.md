@@ -40,7 +40,9 @@ Possible sources:
 
 - [bkerler/edl](https://github.com/bkerler/edl): Python, Linux/macOS/Windows
 - [edl-ng](https://github.com/strongtz/edl-ng): newer alternative
-- Windows: MiFlash with the EDL ROM. The
+- Windows: MiFlash with the EDL ROM. A copy of
+  [MiFlash 2017.04.25](https://t.me/mipad6/138549) (45.9 MB zip) is posted in
+  the Xiaomi Pad 6 AOSP group. The
   [patched MiFlash](https://xdaforums.com/t/patched-miflash-for-poco-f3-edl-flash-no-internet-required.4723044/)
   and Renate's EDL.exe are the no-authorization routes described in the
   [EDL access thread](https://xdaforums.com/t/complete-edl-access-thanks-to-renate.4729287/),
