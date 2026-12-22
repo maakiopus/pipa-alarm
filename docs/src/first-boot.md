@@ -51,38 +51,38 @@ df -h /
 
 ## Network
 
-The image includes `dhcpcd` but no Wi-Fi manager. The simplest way to get
-online is:
+Use `nmtui` from NetworkManager for network configuration. `dhcpcd` is the
+alternative for a first connection.
 
-- a USB-C Ethernet adapter, or
-- USB tethering from an Android phone
+### nmtui
+
+```bash
+systemctl enable --now NetworkManager
+nmtui
+```
+
+In `nmtui`, choose **Activate a connection** to join Wi-Fi or bring up
+Ethernet. **Edit a connection** manages saved profiles. `nmcli` is the
+scriptable equivalent, and `iwd` (`iwctl`) is a lighter alternative.
+
+If NetworkManager is not installed yet, run
+`pacman -S networkmanager wpa_supplicant` after the first connection.
+
+### dhcpcd
+
+The image includes `dhcpcd`. Connect a USB-C Ethernet adapter or use USB
+tethering from an Android phone:
 
 ```bash
 dhcpcd
 ping -c1 1.1.1.1
 ```
 
-Complete the keyring and update steps below first.
+Stop `dhcpcd` before starting NetworkManager: `systemctl disable --now dhcpcd`.
 
 > **Note:** A Wi-Fi-only device cannot get online before a Wi-Fi manager is
 > installed: the image contains neither `iwd` nor `wpa_supplicant`. Use an
 > adapter or tethering for the first connection.
-
-### NetworkManager
-
-For a permanent setup, NetworkManager with the `nmtui` interface is the easiest
-option:
-
-```bash
-pacman -S networkmanager wpa_supplicant
-systemctl disable --now dhcpcd
-systemctl enable --now NetworkManager
-nmtui
-```
-
-`nmtui` provides menus for activating connections, joining Wi-Fi and editing
-profiles. `nmcli` is the scriptable equivalent. `iwd` is a lighter alternative
-(`iwctl`).
 
 ## Time
 
@@ -108,15 +108,8 @@ pacman-key --populate archlinuxarm
 pacman -Syu
 ```
 
-The base image already includes the pipa-alarm repository. Verify it:
-
-```bash
-grep -A2 '\[pipa-alarm\]' /etc/pacman.conf
-```
-
-The `Server` must be `https://maakiopus.github.io/pipa-alarm/repo/`. Older
-images may point at a local `file://` path; replace it as described in
-[Package repository](packages.md).
+The base image already includes the pipa-alarm repository in
+`/etc/pacman.conf`.
 
 ## Create a user
 

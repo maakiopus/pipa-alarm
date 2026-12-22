@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "searchindex-4c9963c8.js";
+            window.path_to_searchindex_js = "searchindex-c7543e75.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-1e3b8fcb.js"></script>
@@ -218,32 +218,29 @@ sudo chmod 600 /mnt/pipa/root/.ssh/authorized_keys
 df -h /
 </code></pre>
 <h2 id="network"><a class="header" href="#network">Network</a></h2>
-<p>The image includes <code>dhcpcd</code> but no Wi-Fi manager. The simplest way to get
-online is:</p>
-<ul>
-<li>a USB-C Ethernet adapter, or</li>
-<li>USB tethering from an Android phone</li>
-</ul>
+<p>Use <code>nmtui</code> from NetworkManager for network configuration. <code>dhcpcd</code> is the
+alternative for a first connection.</p>
+<h3 id="nmtui"><a class="header" href="#nmtui">nmtui</a></h3>
+<pre><code class="language-bash">systemctl enable --now NetworkManager
+nmtui
+</code></pre>
+<p>In <code>nmtui</code>, choose <strong>Activate a connection</strong> to join Wi-Fi or bring up
+Ethernet. <strong>Edit a connection</strong> manages saved profiles. <code>nmcli</code> is the
+scriptable equivalent, and <code>iwd</code> (<code>iwctl</code>) is a lighter alternative.</p>
+<p>If NetworkManager is not installed yet, run
+<code>pacman -S networkmanager wpa_supplicant</code> after the first connection.</p>
+<h3 id="dhcpcd"><a class="header" href="#dhcpcd">dhcpcd</a></h3>
+<p>The image includes <code>dhcpcd</code>. Connect a USB-C Ethernet adapter or use USB
+tethering from an Android phone:</p>
 <pre><code class="language-bash">dhcpcd
 ping -c1 1.1.1.1
 </code></pre>
-<p>Complete the keyring and update steps below first.</p>
+<p>Stop <code>dhcpcd</code> before starting NetworkManager: <code>systemctl disable --now dhcpcd</code>.</p>
 <blockquote>
 <p><strong>Note:</strong> A Wi-Fi-only device cannot get online before a Wi-Fi manager is
 installed: the image contains neither <code>iwd</code> nor <code>wpa_supplicant</code>. Use an
 adapter or tethering for the first connection.</p>
 </blockquote>
-<h3 id="networkmanager"><a class="header" href="#networkmanager">NetworkManager</a></h3>
-<p>For a permanent setup, NetworkManager with the <code>nmtui</code> interface is the easiest
-option:</p>
-<pre><code class="language-bash">pacman -S networkmanager wpa_supplicant
-systemctl disable --now dhcpcd
-systemctl enable --now NetworkManager
-nmtui
-</code></pre>
-<p><code>nmtui</code> provides menus for activating connections, joining Wi-Fi and editing
-profiles. <code>nmcli</code> is the scriptable equivalent. <code>iwd</code> is a lighter alternative
-(<code>iwctl</code>).</p>
 <h2 id="time"><a class="header" href="#time">Time</a></h2>
 <p>pipa’s RTC is not writable, so the image uses <code>swclock-offset</code>. After the first
 network connection, wait approximately 15 seconds for NTP to set the clock.</p>
@@ -259,12 +256,8 @@ obviously incorrect date.</p>
 pacman-key --populate archlinuxarm
 pacman -Syu
 </code></pre>
-<p>The base image already includes the pipa-alarm repository. Verify it:</p>
-<pre><code class="language-bash">grep -A2 '\[pipa-alarm\]' /etc/pacman.conf
-</code></pre>
-<p>The <code>Server</code> must be <code>https://maakiopus.github.io/pipa-alarm/repo/</code>. Older
-images may point at a local <code>file://</code> path; replace it as described in
-<a href="packages.html">Package repository</a>.</p>
+<p>The base image already includes the pipa-alarm repository in
+<code>/etc/pacman.conf</code>.</p>
 <h2 id="create-a-user"><a class="header" href="#create-a-user">Create a user</a></h2>
 <pre><code class="language-bash">useradd -m -G wheel,video,render,input,audio -s /bin/bash yourname
 passwd yourname
