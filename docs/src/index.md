@@ -14,6 +14,12 @@ The project publishes two kinds of artifacts:
 The material is community-maintained and provided without warranty. An
 incorrect step can render the device unbootable.
 
+> **Warning:** Your warranty is now void. I am not responsible for bricked
+> devices, dead SD cards, thermonuclear war, or you getting fired because the
+> alarm app failed. Do some research before flashing. YOU are choosing to make
+> these modifications, and if you point the finger at me for messing up your
+> device, I will laugh at you.
+
 ## Installation
 
 - [Before you start](basics.md)
