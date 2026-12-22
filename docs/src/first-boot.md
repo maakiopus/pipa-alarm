@@ -72,8 +72,18 @@ packages.
 ## Time
 
 pipa's RTC is not writable, so the image uses `swclock-offset`. After the first
-network connection, wait approximately 15 seconds for NTP to set the clock, or
-set it manually. pacman rejects an obviously incorrect date.
+network connection, wait approximately 15 seconds for NTP to set the clock.
+
+To set the clock manually:
+
+```bash
+sudo timedatectl set-ntp false
+sudo timedatectl set-time 'YYYY-MM-DD HH:MM:SS'
+sudo timedatectl set-ntp true
+```
+
+`timedatectl` shows the current time, time zone and NTP state. pacman rejects an
+obviously incorrect date.
 
 ## Keyring and update
 
@@ -83,8 +93,15 @@ pacman-key --populate archlinuxarm
 pacman -Syu
 ```
 
-If the pipa-alarm repository is not present in `/etc/pacman.conf`, add it first.
-See [Package repository](packages.md).
+The base image already includes the pipa-alarm repository. Verify it:
+
+```bash
+grep -A2 '\[pipa-alarm\]' /etc/pacman.conf
+```
+
+The `Server` must be `https://maakiopus.github.io/pipa-alarm/repo/`. Older
+images may point at a local `file://` path; replace it as described in
+[Package repository](packages.md).
 
 If Wi-Fi is needed, install `iwd` now that the database is up to date:
 

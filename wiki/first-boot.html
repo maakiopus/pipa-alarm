@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "searchindex-acb2f2e9.js";
+            window.path_to_searchindex_js = "searchindex-c3c90957.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-1e3b8fcb.js"></script>
@@ -236,15 +236,25 @@ neither <code>iwd</code> nor <code>wpa_supplicant</code>. Use an adapter or teth
 </blockquote>
 <h2 id="time"><a class="header" href="#time">Time</a></h2>
 <p>pipa’s RTC is not writable, so the image uses <code>swclock-offset</code>. After the first
-network connection, wait approximately 15 seconds for NTP to set the clock, or
-set it manually. pacman rejects an obviously incorrect date.</p>
+network connection, wait approximately 15 seconds for NTP to set the clock.</p>
+<p>To set the clock manually:</p>
+<pre><code class="language-bash">sudo timedatectl set-ntp false
+sudo timedatectl set-time 'YYYY-MM-DD HH:MM:SS'
+sudo timedatectl set-ntp true
+</code></pre>
+<p><code>timedatectl</code> shows the current time, time zone and NTP state. pacman rejects an
+obviously incorrect date.</p>
 <h2 id="keyring-and-update"><a class="header" href="#keyring-and-update">Keyring and update</a></h2>
 <pre><code class="language-bash">pacman-key --init
 pacman-key --populate archlinuxarm
 pacman -Syu
 </code></pre>
-<p>If the pipa-alarm repository is not present in <code>/etc/pacman.conf</code>, add it first.
-See <a href="packages.html">Package repository</a>.</p>
+<p>The base image already includes the pipa-alarm repository. Verify it:</p>
+<pre><code class="language-bash">grep -A2 '\[pipa-alarm\]' /etc/pacman.conf
+</code></pre>
+<p>The <code>Server</code> must be <code>https://maakiopus.github.io/pipa-alarm/repo/</code>. Older
+images may point at a local <code>file://</code> path; replace it as described in
+<a href="packages.html">Package repository</a>.</p>
 <p>If Wi-Fi is needed, install <code>iwd</code> now that the database is up to date:</p>
 <pre><code class="language-bash">pacman -S iwd
 systemctl enable --now iwd
