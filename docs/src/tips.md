@@ -99,6 +99,18 @@ Firefox and Chromium-based browsers. It does not work for Flatpak browsers.
 For newer builds, see [Pocknix](https://github.com/shuuri-labs/pocknix-os),
 which provides packages tuned to the SoC and Linux.
 
+To use its repositories, add this to `/etc/pacman.conf`:
+
+```ini
+[pocknix]
+SigLevel = Required DatabaseOptional
+Server = https://pocknix.shuuri.net/repo/v2/sm8250
+
+[pocknix-shared]
+SigLevel = Required DatabaseOptional
+Server = https://pocknix.shuuri.net/repo/v2/shared
+```
+
 ## Further reading
 
 [rr1111's pipa-linux-wiki](https://rr1111.github.io/pipa-linux-wiki) covers

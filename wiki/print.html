@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "searchindex-efc6c141.js";
+            window.path_to_searchindex_js = "searchindex-7c30856f.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-6e80d0ff.js"></script>
@@ -1113,6 +1113,15 @@ slot before confirming, and keep the stock ROM available.</p>
 <p><code>box64</code> and <code>mangohud-git</code> are available in this repository, but they are old.
 For newer builds, see <a href="https://github.com/shuuri-labs/pocknix-os">Pocknix</a>,
 which provides packages tuned to the SoC and Linux.</p>
+<p>To use its repositories, add this to <code>/etc/pacman.conf</code>:</p>
+<pre><code class="language-ini">[pocknix]
+SigLevel = Required DatabaseOptional
+Server = https://pocknix.shuuri.net/repo/v2/sm8250
+
+[pocknix-shared]
+SigLevel = Required DatabaseOptional
+Server = https://pocknix.shuuri.net/repo/v2/shared
+</code></pre>
 <h2 id="further-reading"><a class="header" href="#further-reading">Further reading</a></h2>
 <p><a href="https://rr1111.github.io/pipa-linux-wiki">rr1111’s pipa-linux-wiki</a> covers
 more general pipa topics. The <a href="https://wiki.archlinux.org/">Arch Wiki</a> covers
