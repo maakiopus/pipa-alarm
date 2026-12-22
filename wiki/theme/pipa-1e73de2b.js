@@ -1,6 +1,6 @@
-// Drop the coal and navy entries from the theme menu.
+// Drop the coal, navy and rust entries from the theme menu.
 function removeThemes() {
-    for (const id of ["mdbook-theme-coal", "mdbook-theme-navy"]) {
+    for (const id of ["mdbook-theme-coal", "mdbook-theme-navy", "mdbook-theme-rust"]) {
         const button = document.getElementById(id);
         if (button && button.parentElement) {
             button.parentElement.remove();
