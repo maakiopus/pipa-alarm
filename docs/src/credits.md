@@ -48,9 +48,9 @@ people below. If you find an error, it is probably mine, not theirs.
 
 ## Package work
 
-- [DragonEmperor9480](https://github.com/DragonEmperor9480) for the pipa Fedora
-  camera packages, which demonstrated the value of neighbour-based defect pixel
-  correction (ideas only, no code copied)
+- [DragonEmperor9480](https://github.com/DragonEmperor9480) for the V4L2 pixel
+  correction in their pipa Fedora camera packages, which inspired the current
+  libcamera defect pixel correction (ideas only, no code copied)
 - [LSP Plugins](https://lsp-plug.in/) for the LV2 DSP plugins used in the
   speaker chain
 - [Bankstown](https://chadmed.au/bankstown) by chadmed for the bass enhancer
