@@ -47,6 +47,9 @@ Possible sources:
   and Renate's EDL.exe are the no-authorization routes described in the
   [EDL access thread](https://xdaforums.com/t/complete-edl-access-thanks-to-renate.4729287/),
   which lists the Xiaomi Pad 6 as a supported device.
+- Windows drivers for the 9008 mode are posted in the same group:
+  [driver.zip](https://t.me/mipad6/24153) (16.7 MB) and
+  [MiUsbDriver.exe](https://t.me/mipad6/24152) (881.5 KB).
 
 ## Basic flow
 
