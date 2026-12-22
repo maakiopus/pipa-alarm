@@ -28,7 +28,7 @@
         <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
 
         <!-- Custom theme stylesheets -->
-        <link rel="stylesheet" href="theme/pipa-6046e129.css">
+        <link rel="stylesheet" href="theme/pipa-4d38bcc7.css">
 
 
         <!-- Provide site root and default themes to javascript -->
@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-2924cb32.js";
+            window.path_to_searchindex_js = "searchindex-5dda788d.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-7057d7cb.js"></script>
@@ -182,6 +182,9 @@
                 <div id="mdbook-content" class="content">
                     <main>
                         <h1 id="troubleshooting"><a class="header" href="#troubleshooting">Troubleshooting</a></h1>
+<blockquote>
+<p><strong>Related articles:</strong> <a href="hardware.html">Hardware status</a>, <a href="dualboot.html">Dual boot</a>, <a href="tips.html">Tips and tricks</a></p>
+</blockquote>
 <p>Fix the simple thing first: boot a current kernel, update your packages, and
 check <code>dmesg</code>.</p>
 <h2 id="sensors-stop-working-after-suspend"><a class="header" href="#sensors-stop-working-after-suspend">Sensors stop working after suspend</a></h2>
@@ -193,7 +196,7 @@ sudo systemctl restart hexagonrpcd-sdsp
 sudo systemctl restart iio-sensor-proxy
 </code></pre>
 <p>Watch the values change:</p>
-<pre><code class="language-bash">monitor-sensors
+<pre><code class="language-bash">monitor-sensor
 </code></pre>
 <h2 id="audio-does-not-work"><a class="header" href="#audio-does-not-work">Audio does not work</a></h2>
 <ul>
@@ -247,7 +250,7 @@ from a short path like <code>C:\platform-tools</code></li>
 <ol>
 <li>Download the fastboot stock ROM for pipa.</li>
 <li>Extract it and open <code>images/</code>.</li>
-<li>Find <code>gpt_both4.bin</code> for a broken GPT, or <code>gpt_both0.bin</code> to go back to the stock table.</li>
+<li>Find <code>gpt_both4.bin</code> for a broken boot-LUN GPT, or <code>gpt_both0.bin</code> to go back to the stock main-LUN table. They are different disks.</li>
 <li>In fastboot:</li>
 </ol>
 <pre><code class="language-bash">fastboot flash partition:4 gpt_both4.bin

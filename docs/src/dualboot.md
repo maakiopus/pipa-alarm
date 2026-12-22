@@ -1,5 +1,7 @@
 # Dual boot
 
+> **Related articles:** [Install](install.md), [Troubleshooting](troubleshooting.md)
+
 Keep Android on slot A and Linux on slot B. You can switch between them from
 either side.
 
@@ -32,6 +34,10 @@ Switching slots:
 - From fastboot on another machine: `fastboot set_active a` (safest, but needs a
   second device)
 - GUI: [QbootControl](https://github.com/khairul169/qbootctrl-gui)
+
+> **Warning:** `qbootctl` and the GUI have bricked devices by corrupting the
+> GPT. Prefer `fastboot set_active`, and keep the stock ROM on hand before
+> switching.
 
 Turn off Android OTA updates. Android will happily write an update to the
 inactive slot, which is where Linux lives.
@@ -149,11 +155,15 @@ Power off, then **Volume Down + Power**.
 fastboot flash boot_b boot.img
 fastboot flash linux rootfs.img
 fastboot erase dtbo_b
+fastboot set_active b
 fastboot reboot
 ```
 
 `linux` is the partition name from above. If you named it something else, use
 that name.
+
+`set_active b` is not optional. Flashing `boot_b` does not change which slot the
+bootloader boots, so without it the tablet goes back to Android.
 
 After the reboot the tablet should boot Linux. Check [First boot](first-boot.md)
 for the login, filesystem resize and network steps.
@@ -163,7 +173,7 @@ for the login, filesystem resize and network steps.
 If you want your stock layout back:
 
 1. Download and extract the fastboot ROM.
-2. Go to its `images/` folder. It contains `gpt_both0.bin`.
+2. Go to its `images/` folder. It contains `gpt_both0.bin`, the partition table for the main LUN (`sda`).
 3. Restore the GPT:
 
 ```bash
@@ -187,7 +197,7 @@ stock partition table anyway.
 fastboot loop. You can usually fix it without EDL:
 
 1. Get the fastboot stock ROM and extract it.
-2. In `images/`, find `gpt_both4.bin`.
+2. In `images/`, find `gpt_both4.bin`. That is the boot LUN's GPT, a different disk from `gpt_both0.bin`.
 3. In fastboot: `fastboot flash partition:4 gpt_both4.bin`
 
 For deeper recovery, see rmuxnet's

@@ -1,5 +1,7 @@
 # Credits
 
+> **Related articles:** [Other distros on pipa](other-distros.md)
+
 This wiki is a rewrite, not original research. The information comes from the
 people below. If you find an error, it is probably mine, not theirs.
 

@@ -28,7 +28,7 @@
         <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
 
         <!-- Custom theme stylesheets -->
-        <link rel="stylesheet" href="theme/pipa-6046e129.css">
+        <link rel="stylesheet" href="theme/pipa-4d38bcc7.css">
 
 
         <!-- Provide site root and default themes to javascript -->
@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-2924cb32.js";
+            window.path_to_searchindex_js = "searchindex-5dda788d.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-7057d7cb.js"></script>
@@ -182,15 +182,24 @@
                 <div id="mdbook-content" class="content">
                     <main>
                         <h1 id="install"><a class="header" href="#install">Install</a></h1>
+<blockquote>
+<p><strong>Related articles:</strong> <a href="basics.html">Before you start</a>, <a href="dualboot.html">Dual boot</a>, <a href="first-boot.html">First boot</a>, <a href="troubleshooting.html">Troubleshooting</a></p>
+</blockquote>
 <h2 id="1-download-the-images"><a class="header" href="#1-download-the-images">1. Download the images</a></h2>
 <p>Take <code>boot.img</code>, <code>rootfs.img.zst</code>, <code>SHA256SUMS</code> and optionally <code>base.img.zst</code>
 from the <a href="https://github.com/maakiopus/pipa-alarm/releases">latest base release</a>.</p>
 <p>Verify them, then decompress:</p>
-<pre><code class="language-bash">sha256sum -c SHA256SUMS
+<pre><code class="language-bash">sha256sum -c --ignore-missing SHA256SUMS
 zstd -d rootfs.img.zst
 </code></pre>
+<p><code>--ignore-missing</code> keeps the check passing when you skip the optional
+<code>base.img.zst</code>.</p>
 <p><code>base.img.zst</code> is a combined GPT image (boot + rootfs). It is for tools that
-want a disk image. Never flash it over a running device.</p>
+want a disk image.</p>
+<blockquote>
+<p><strong>Warning:</strong> Never flash <code>base.img</code> over a running device. Flash the boot and
+rootfs images to their own partitions.</p>
+</blockquote>
 <h2 id="2-pick-single-or-dual-boot"><a class="header" href="#2-pick-single-or-dual-boot">2. Pick single or dual boot</a></h2>
 <ul>
 <li><strong>Single boot</strong>: Linux replaces Android. Simplest option, and the right one
@@ -211,9 +220,13 @@ fastboot erase dtbo
 fastboot reboot
 </code></pre>
 <p>If fastboot rejects <code>dtbo</code>, use <code>fastboot erase dtbo_ab</code>.</p>
-<p>First boot takes a while. You will land on a console, not a desktop, and you
-cannot log in until you have set a password. Read <a href="first-boot.html">First boot</a>
-before you flash.</p>
+<p><code>boot_ab</code> writes both boot slots, so for a single-boot install the active slot
+does not matter.</p>
+<p>First boot takes a while. You will land on a console, not a desktop.</p>
+<blockquote>
+<p><strong>Note:</strong> You cannot log in until you have provisioned an account. Read
+<a href="first-boot.html">First boot</a> before you flash.</p>
+</blockquote>
 <h2 id="what-is-in-the-image"><a class="header" href="#what-is-in-the-image">What is in the image</a></h2>
 <p>Arch Linux ARM plus the pipa packages from this repository: kernel, firmware,
 device configuration, audio, camera and sensor stack. It is a base system.

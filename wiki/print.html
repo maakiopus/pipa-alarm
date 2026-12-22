@@ -29,7 +29,7 @@
         <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
 
         <!-- Custom theme stylesheets -->
-        <link rel="stylesheet" href="theme/pipa-6046e129.css">
+        <link rel="stylesheet" href="theme/pipa-4d38bcc7.css">
 
 
         <!-- Provide site root and default themes to javascript -->
@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-2924cb32.js";
+            window.path_to_searchindex_js = "searchindex-5dda788d.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-7057d7cb.js"></script>
@@ -216,6 +216,9 @@ Build it with <code>mdbook build docs</code> or <code>docs/build.sh</code>; the 
 <code>wiki/</code>.</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="before-you-start"><a class="header" href="#before-you-start">Before you start</a></h1>
+<blockquote>
+<p><strong>Related articles:</strong> <a href="#install">Install</a>, <a href="#other-distros-on-pipa">Other distros on pipa</a></p>
+</blockquote>
 <p>You do not need to be a kernel developer. You do need to be comfortable with a
 shell, <code>fastboot</code>, and the idea that every byte on the tablet can be erased. If
 that is not you yet, read the links in <a href="#other-distros-on-pipa">Other distros</a> first
@@ -275,8 +278,9 @@ tablet in fastboot, and run <code>./flash_all.sh</code> (<code>flash_all.bat</co
 <ul>
 <li><strong>slot a / slot b</strong>: the bootloader keeps two copies of boot-critical
 partitions. Android normally lives on one slot; Linux can live on the other.</li>
-<li><strong><code>boot_ab</code> / <code>boot_b</code></strong>: the boot partition shared by both slots, or slot B
-only.</li>
+<li><strong><code>boot_ab</code> / <code>boot_b</code></strong>: <code>boot_ab</code> is a fastboot target that writes both
+<code>boot_a</code> and <code>boot_b</code>. <code>boot_b</code> writes slot B only. The GPT itself has two
+separate boot partitions.</li>
 <li><strong><code>dtbo</code></strong>: device tree overlay partition. Linux images usually want it
 empty.</li>
 <li><strong><code>userdata</code></strong>: the big data partition. Flashing a rootfs here erases Android.</li>
@@ -290,15 +294,24 @@ fastboot is usually recoverable. One rebooted after a bad partition write often
 is not.</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="install"><a class="header" href="#install">Install</a></h1>
+<blockquote>
+<p><strong>Related articles:</strong> <a href="#before-you-start">Before you start</a>, <a href="#dual-boot">Dual boot</a>, <a href="#first-boot">First boot</a>, <a href="#troubleshooting">Troubleshooting</a></p>
+</blockquote>
 <h2 id="1-download-the-images"><a class="header" href="#1-download-the-images">1. Download the images</a></h2>
 <p>Take <code>boot.img</code>, <code>rootfs.img.zst</code>, <code>SHA256SUMS</code> and optionally <code>base.img.zst</code>
 from the <a href="https://github.com/maakiopus/pipa-alarm/releases">latest base release</a>.</p>
 <p>Verify them, then decompress:</p>
-<pre><code class="language-bash">sha256sum -c SHA256SUMS
+<pre><code class="language-bash">sha256sum -c --ignore-missing SHA256SUMS
 zstd -d rootfs.img.zst
 </code></pre>
+<p><code>--ignore-missing</code> keeps the check passing when you skip the optional
+<code>base.img.zst</code>.</p>
 <p><code>base.img.zst</code> is a combined GPT image (boot + rootfs). It is for tools that
-want a disk image. Never flash it over a running device.</p>
+want a disk image.</p>
+<blockquote>
+<p><strong>Warning:</strong> Never flash <code>base.img</code> over a running device. Flash the boot and
+rootfs images to their own partitions.</p>
+</blockquote>
 <h2 id="2-pick-single-or-dual-boot"><a class="header" href="#2-pick-single-or-dual-boot">2. Pick single or dual boot</a></h2>
 <ul>
 <li><strong>Single boot</strong>: Linux replaces Android. Simplest option, and the right one
@@ -319,9 +332,13 @@ fastboot erase dtbo
 fastboot reboot
 </code></pre>
 <p>If fastboot rejects <code>dtbo</code>, use <code>fastboot erase dtbo_ab</code>.</p>
-<p>First boot takes a while. You will land on a console, not a desktop, and you
-cannot log in until you have set a password. Read <a href="#first-boot">First boot</a>
-before you flash.</p>
+<p><code>boot_ab</code> writes both boot slots, so for a single-boot install the active slot
+does not matter.</p>
+<p>First boot takes a while. You will land on a console, not a desktop.</p>
+<blockquote>
+<p><strong>Note:</strong> You cannot log in until you have provisioned an account. Read
+<a href="#first-boot">First boot</a> before you flash.</p>
+</blockquote>
 <h2 id="what-is-in-the-image"><a class="header" href="#what-is-in-the-image">What is in the image</a></h2>
 <p>Arch Linux ARM plus the pipa packages from this repository: kernel, firmware,
 device configuration, audio, camera and sensor stack. It is a base system.
@@ -338,6 +355,9 @@ from a short path like <code>C:\platform-tools</code>, and try Linux, WSL or a l
 </ul>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="dual-boot"><a class="header" href="#dual-boot">Dual boot</a></h1>
+<blockquote>
+<p><strong>Related articles:</strong> <a href="#install">Install</a>, <a href="#troubleshooting">Troubleshooting</a></p>
+</blockquote>
 <p>Keep Android on slot A and Linux on slot B. You can switch between them from
 either side.</p>
 <blockquote>
@@ -371,6 +391,11 @@ app</li>
 second device)</li>
 <li>GUI: <a href="https://github.com/khairul169/qbootctrl-gui">QbootControl</a></li>
 </ul>
+<blockquote>
+<p><strong>Warning:</strong> <code>qbootctl</code> and the GUI have bricked devices by corrupting the
+GPT. Prefer <code>fastboot set_active</code>, and keep the stock ROM on hand before
+switching.</p>
+</blockquote>
 <p>Turn off Android OTA updates. Android will happily write an update to the
 inactive slot, which is where Linux lives.</p>
 <h2 id="1-prepare-android"><a class="header" href="#1-prepare-android">1. Prepare Android</a></h2>
@@ -444,17 +469,20 @@ adb reboot
 <pre><code class="language-bash">fastboot flash boot_b boot.img
 fastboot flash linux rootfs.img
 fastboot erase dtbo_b
+fastboot set_active b
 fastboot reboot
 </code></pre>
 <p><code>linux</code> is the partition name from above. If you named it something else, use
 that name.</p>
+<p><code>set_active b</code> is not optional. Flashing <code>boot_b</code> does not change which slot the
+bootloader boots, so without it the tablet goes back to Android.</p>
 <p>After the reboot the tablet should boot Linux. Check <a href="#first-boot">First boot</a>
 for the login, filesystem resize and network steps.</p>
 <h2 id="4-restore-android-or-remove-linux"><a class="header" href="#4-restore-android-or-remove-linux">4. Restore Android or remove Linux</a></h2>
 <p>If you want your stock layout back:</p>
 <ol>
 <li>Download and extract the fastboot ROM.</li>
-<li>Go to its <code>images/</code> folder. It contains <code>gpt_both0.bin</code>.</li>
+<li>Go to its <code>images/</code> folder. It contains <code>gpt_both0.bin</code>, the partition table for the main LUN (<code>sda</code>).</li>
 <li>Restore the GPT:</li>
 </ol>
 <pre><code class="language-bash">fastboot flash partition:0 gpt_both0.bin
@@ -474,17 +502,23 @@ stock partition table anyway.</p>
 fastboot loop. You can usually fix it without EDL:</p>
 <ol>
 <li>Get the fastboot stock ROM and extract it.</li>
-<li>In <code>images/</code>, find <code>gpt_both4.bin</code>.</li>
+<li>In <code>images/</code>, find <code>gpt_both4.bin</code>. That is the boot LUN’s GPT, a different disk from <code>gpt_both0.bin</code>.</li>
 <li>In fastboot: <code>fastboot flash partition:4 gpt_both4.bin</code></li>
 </ol>
 <p>For deeper recovery, see rmuxnet’s
 <a href="https://github.com/PipaDB/Info/blob/main/edl.md">EDL guide</a>.</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="first-boot"><a class="header" href="#first-boot">First boot</a></h1>
+<blockquote>
+<p><strong>Related articles:</strong> <a href="#install">Install</a>, <a href="#package-repository">Package repository</a>, <a href="#tips-and-tricks">Tips and tricks</a></p>
+</blockquote>
+<blockquote>
+<p><strong>Note:</strong> The published images lock the <code>root</code> and <code>alarm</code> accounts. There is
+no default password. Provision one before booting.</p>
+</blockquote>
 <h2 id="there-is-no-default-password"><a class="header" href="#there-is-no-default-password">There is no default password</a></h2>
-<p>The published images lock the <code>root</code> and <code>alarm</code> accounts on purpose. You have
-to provision one before you can log in, and the only place to do that is the
-image file on your computer.</p>
+<p>You have to set a password before you can log in, and the only place to do that
+is the image file on your computer.</p>
 <p>On a Linux machine:</p>
 <pre><code class="language-bash">zstd -d rootfs.img.zst
 sudo mkdir -p /mnt/pipa
@@ -519,14 +553,11 @@ df -h /
 <pre><code class="language-bash">dhcpcd
 ping -c1 1.1.1.1
 </code></pre>
-<p>Then install Wi-Fi tools:</p>
-<pre><code class="language-bash">pacman -Sy iwd
-systemctl enable --now iwd
-iwctl
-</code></pre>
-<p><code>pacman -Sy</code> alone is a partial upgrade. Run a full <code>pacman -Syu</code> right after
-(see below) before installing anything else. <code>wpa_supplicant</code> or NetworkManager
-also work.</p>
+<p>Once you are online, do the keyring and update steps below before installing
+anything else.</p>
+<p>If Wi-Fi is your only way online, you have to bootstrap it: <code>pacman -Sy iwd</code>,
+<code>systemctl enable --now iwd</code>, <code>iwctl</code>, then run a full <code>pacman -Syu</code>
+immediately. <code>wpa_supplicant</code> or NetworkManager also work.</p>
 <h2 id="time"><a class="header" href="#time">Time</a></h2>
 <p>pipa’s RTC is not writable, so the image uses <code>swclock-offset</code>. After the first
 network connection, wait about 15 seconds for NTP to set the clock, or set it
@@ -538,6 +569,11 @@ pacman -Syu
 </code></pre>
 <p>If the pipa-alarm repository is not in <code>/etc/pacman.conf</code>, add it first. See
 <a href="#package-repository">Package repository</a>.</p>
+<p>If you bootstrapped Wi-Fi above, you now have <code>iwd</code>. Otherwise install it when
+you need it:</p>
+<pre><code class="language-bash">pacman -S iwd
+systemctl enable --now iwd
+</code></pre>
 <h2 id="create-your-user"><a class="header" href="#create-your-user">Create your user</a></h2>
 <pre><code class="language-bash">useradd -m -G wheel,video,render,input,audio -s /bin/bash yourname
 passwd yourname
@@ -560,11 +596,15 @@ the kernel changes.</p>
 <code>sudo /usr/bin/flashkernel.sh</code>.</li>
 <li>Automatic: <code>sudo touch /boot/.autoflash</code></li>
 <li>Force a slot: write <code>a</code> or <code>b</code> into <code>/boot/.autoflash</code></li>
-<li>Check the active slot: <code>qbootctl -a</code></li>
+<li>Check the active slot: <code>sudo qbootctl -a</code></li>
 </ul>
-<p>In dual boot, confirm it writes to the Linux slot and not Android.</p>
+<p>In dual boot, slot A is Android and slot B is Linux. Forcing <code>a</code> writes the
+Linux boot image over Android’s, so only do it deliberately.</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="package-repository"><a class="header" href="#package-repository">Package repository</a></h1>
+<blockquote>
+<p><strong>Related articles:</strong> <a href="#first-boot">First boot</a>, <a href="#tips-and-tricks">Tips and tricks</a></p>
+</blockquote>
 <p>The repository: <a href="https://maakiopus.github.io/pipa-alarm/repo/">https://maakiopus.github.io/pipa-alarm/repo/</a></p>
 <p>Add this to <code>/etc/pacman.conf</code>:</p>
 <pre><code class="language-ini">[pipa-alarm]
@@ -572,8 +612,10 @@ SigLevel = Optional
 Server = https://maakiopus.github.io/pipa-alarm/repo/
 </code></pre>
 <p>Then refresh:</p>
-<pre><code class="language-bash">sudo pacman -Sy
+<pre><code class="language-bash">sudo pacman -Syu
 </code></pre>
+<p><code>-Syu</code>, not <code>-Sy</code>. Syncing only the database and then installing a package is a
+partial upgrade, and that is how Arch systems break.</p>
 <p>The README uses <code>SigLevel = Optional</code>. Treat the repo like any third-party
 source: it can change your system.</p>
 <h2 id="what-is-in-it"><a class="header" href="#what-is-in-it">What is in it</a></h2>
@@ -585,13 +627,12 @@ nuvolta, novatek, hexagonfs, slpi and venus</li>
 rules, sensor services)</li>
 <li><code>pipa-kernel-hooks</code>: pacman hook and <code>flashkernel.sh</code></li>
 <li><code>mkbootimg-pipa</code>, <code>qbootctl</code>: boot image and slot tools</li>
-<li><code>bootmac</code>: Wi-Fi MAC address handling</li>
+<li><code>bootmac</code>: Wi-Fi and Bluetooth MAC address handling</li>
 <li><code>swclock-offset</code>: software clock, since pipa’s RTC is not writable</li>
 <li><code>hexagonrpcd</code>, <code>iio-sensor-proxy</code>: sensor/DSP stack</li>
 <li>audio: <code>pipewire</code> and its subpackages, <code>alsa-card-profiles</code>,
 <code>gst-plugin-pipewire</code></li>
-<li>camera: <code>libcamera</code>, <code>pipa-camera</code>, <code>pipa-camera-app</code>,
-<code>pipewire-libcamera</code></li>
+<li>camera: <code>pipa-camera</code>, <code>pipewire-libcamera</code></li>
 <li><code>pipa-orientation</code>, <code>pipa-speakersafetyd</code></li>
 <li><code>qcom-va-driver</code>: hardware video decode</li>
 <li><code>bankstown</code></li>
@@ -602,6 +643,9 @@ rules, sensor services)</li>
 <a href="https://github.com/maakiopus/PKGBUILDs-pipa">PKGBUILDs-pipa</a>.</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="hardware-status"><a class="header" href="#hardware-status">Hardware status</a></h1>
+<blockquote>
+<p><strong>Related articles:</strong> <a href="#troubleshooting">Troubleshooting</a>, <a href="#other-distros-on-pipa">Other distros on pipa</a></p>
+</blockquote>
 <p>Snapshot of what works on pipa with recent kernels. The exact status depends on
 your kernel, firmware and distro, and it changes often. Check the release notes
 of whatever you install.</p>
@@ -645,6 +689,9 @@ the <a href="https://github.com/Neo10e/armtix-xiaomi-pipa">ARMtix guide</a> and 
 Take it with a grain of salt, and test on your own device.</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="troubleshooting"><a class="header" href="#troubleshooting">Troubleshooting</a></h1>
+<blockquote>
+<p><strong>Related articles:</strong> <a href="#hardware-status">Hardware status</a>, <a href="#dual-boot">Dual boot</a>, <a href="#tips-and-tricks">Tips and tricks</a></p>
+</blockquote>
 <p>Fix the simple thing first: boot a current kernel, update your packages, and
 check <code>dmesg</code>.</p>
 <h2 id="sensors-stop-working-after-suspend"><a class="header" href="#sensors-stop-working-after-suspend">Sensors stop working after suspend</a></h2>
@@ -656,7 +703,7 @@ sudo systemctl restart hexagonrpcd-sdsp
 sudo systemctl restart iio-sensor-proxy
 </code></pre>
 <p>Watch the values change:</p>
-<pre><code class="language-bash">monitor-sensors
+<pre><code class="language-bash">monitor-sensor
 </code></pre>
 <h2 id="audio-does-not-work"><a class="header" href="#audio-does-not-work">Audio does not work</a></h2>
 <ul>
@@ -710,7 +757,7 @@ from a short path like <code>C:\platform-tools</code></li>
 <ol>
 <li>Download the fastboot stock ROM for pipa.</li>
 <li>Extract it and open <code>images/</code>.</li>
-<li>Find <code>gpt_both4.bin</code> for a broken GPT, or <code>gpt_both0.bin</code> to go back to the stock table.</li>
+<li>Find <code>gpt_both4.bin</code> for a broken boot-LUN GPT, or <code>gpt_both0.bin</code> to go back to the stock main-LUN table. They are different disks.</li>
 <li>In fastboot:</li>
 </ol>
 <pre><code class="language-bash">fastboot flash partition:4 gpt_both4.bin
@@ -729,6 +776,9 @@ trying Linux again.</p>
 flashed, the exact command that failed, and the error text.</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="tips-and-tricks"><a class="header" href="#tips-and-tricks">Tips and tricks</a></h1>
+<blockquote>
+<p><strong>Related articles:</strong> <a href="#hardware-status">Hardware status</a>, <a href="#troubleshooting">Troubleshooting</a>, <a href="#package-repository">Package repository</a></p>
+</blockquote>
 <h2 id="zram-instead-of-swapping-to-ufs"><a class="header" href="#zram-instead-of-swapping-to-ufs">zram instead of swapping to UFS</a></h2>
 <p>Compressed RAM swap is faster than the internal storage and saves its write
 cycles. Useful on a 6 or 8 GB tablet.</p>
@@ -775,14 +825,16 @@ case $1/$2 in
 esac
 </code></pre>
 <h2 id="widevine-for-firefoxchromium"><a class="header" href="#widevine-for-firefoxchromium">Widevine for Firefox/Chromium</a></h2>
-<p>Run <code>widevine-installer</code> from the <code>widevine</code> package. It only affects browsers
-installed as system packages.</p>
+<p>Install the <code>widevine</code> package from this repo. It sets up the CDM for Firefox
+and Chromium-based browsers. On distros that ship Asahi’s installer, running
+<a href="https://github.com/AsahiLinux/widevine-installer">widevine-installer</a> is an
+alternative. Neither method works for Flatpak browsers.</p>
 <h2 id="dual-boot-slot-switching"><a class="header" href="#dual-boot-slot-switching">Dual boot slot switching</a></h2>
 <ul>
 <li>Linux to Android: <code>sudo qbootctl -s a</code></li>
 <li>Android to Linux: <a href="https://github.com/capntrips/BootControl">Boot Control</a>
 app (root) or <code>fastboot set_active b</code> from another machine</li>
-<li>Check: <code>qbootctl -a</code></li>
+<li>Check: <code>sudo qbootctl -a</code></li>
 </ul>
 <p>Switching slots with <code>qbootctl</code> has bricked devices before. Double-check the
 slot before pressing Enter, and keep the stock ROM around.</p>
@@ -887,6 +939,9 @@ service files.</li>
 </ul>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="credits"><a class="header" href="#credits">Credits</a></h1>
+<blockquote>
+<p><strong>Related articles:</strong> <a href="#other-distros-on-pipa">Other distros on pipa</a></p>
+</blockquote>
 <p>This wiki is a rewrite, not original research. The information comes from the
 people below. If you find an error, it is probably mine, not theirs.</p>
 <h2 id="pipa-alarm"><a class="header" href="#pipa-alarm">pipa-alarm</a></h2>

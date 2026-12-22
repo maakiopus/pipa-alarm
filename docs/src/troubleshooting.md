@@ -1,5 +1,7 @@
 # Troubleshooting
 
+> **Related articles:** [Hardware status](hardware.md), [Dual boot](dualboot.md), [Tips and tricks](tips.md)
+
 Fix the simple thing first: boot a current kernel, update your packages, and
 check `dmesg`.
 
@@ -18,7 +20,7 @@ sudo systemctl restart iio-sensor-proxy
 Watch the values change:
 
 ```bash
-monitor-sensors
+monitor-sensor
 ```
 
 ## Audio does not work
@@ -95,7 +97,7 @@ You can usually recover without EDL.
 
 1. Download the fastboot stock ROM for pipa.
 2. Extract it and open `images/`.
-3. Find `gpt_both4.bin` for a broken GPT, or `gpt_both0.bin` to go back to the stock table.
+3. Find `gpt_both4.bin` for a broken boot-LUN GPT, or `gpt_both0.bin` to go back to the stock main-LUN table. They are different disks.
 4. In fastboot:
 
 ```bash

@@ -1,5 +1,7 @@
 # Tips and tricks
 
+> **Related articles:** [Hardware status](hardware.md), [Troubleshooting](troubleshooting.md), [Package repository](packages.md)
+
 ## zram instead of swapping to UFS
 
 Compressed RAM swap is faster than the internal storage and saves its write
@@ -71,15 +73,17 @@ esac
 
 ## Widevine for Firefox/Chromium
 
-Run `widevine-installer` from the `widevine` package. It only affects browsers
-installed as system packages.
+Install the `widevine` package from this repo. It sets up the CDM for Firefox
+and Chromium-based browsers. On distros that ship Asahi's installer, running
+[widevine-installer](https://github.com/AsahiLinux/widevine-installer) is an
+alternative. Neither method works for Flatpak browsers.
 
 ## Dual boot slot switching
 
 - Linux to Android: `sudo qbootctl -s a`
 - Android to Linux: [Boot Control](https://github.com/capntrips/BootControl)
   app (root) or `fastboot set_active b` from another machine
-- Check: `qbootctl -a`
+- Check: `sudo qbootctl -a`
 
 Switching slots with `qbootctl` has bricked devices before. Double-check the
 slot before pressing Enter, and keep the stock ROM around.

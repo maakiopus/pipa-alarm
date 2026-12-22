@@ -1,5 +1,7 @@
 # Hardware status
 
+> **Related articles:** [Troubleshooting](troubleshooting.md), [Other distros on pipa](other-distros.md)
+
 Snapshot of what works on pipa with recent kernels. The exact status depends on
 your kernel, firmware and distro, and it changes often. Check the release notes
 of whatever you install.

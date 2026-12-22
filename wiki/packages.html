@@ -28,7 +28,7 @@
         <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
 
         <!-- Custom theme stylesheets -->
-        <link rel="stylesheet" href="theme/pipa-6046e129.css">
+        <link rel="stylesheet" href="theme/pipa-4d38bcc7.css">
 
 
         <!-- Provide site root and default themes to javascript -->
@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-2924cb32.js";
+            window.path_to_searchindex_js = "searchindex-5dda788d.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-7057d7cb.js"></script>
@@ -182,6 +182,9 @@
                 <div id="mdbook-content" class="content">
                     <main>
                         <h1 id="package-repository"><a class="header" href="#package-repository">Package repository</a></h1>
+<blockquote>
+<p><strong>Related articles:</strong> <a href="first-boot.html">First boot</a>, <a href="tips.html">Tips and tricks</a></p>
+</blockquote>
 <p>The repository: <a href="https://maakiopus.github.io/pipa-alarm/repo/">https://maakiopus.github.io/pipa-alarm/repo/</a></p>
 <p>Add this to <code>/etc/pacman.conf</code>:</p>
 <pre><code class="language-ini">[pipa-alarm]
@@ -189,8 +192,10 @@ SigLevel = Optional
 Server = https://maakiopus.github.io/pipa-alarm/repo/
 </code></pre>
 <p>Then refresh:</p>
-<pre><code class="language-bash">sudo pacman -Sy
+<pre><code class="language-bash">sudo pacman -Syu
 </code></pre>
+<p><code>-Syu</code>, not <code>-Sy</code>. Syncing only the database and then installing a package is a
+partial upgrade, and that is how Arch systems break.</p>
 <p>The README uses <code>SigLevel = Optional</code>. Treat the repo like any third-party
 source: it can change your system.</p>
 <h2 id="what-is-in-it"><a class="header" href="#what-is-in-it">What is in it</a></h2>
@@ -202,13 +207,12 @@ nuvolta, novatek, hexagonfs, slpi and venus</li>
 rules, sensor services)</li>
 <li><code>pipa-kernel-hooks</code>: pacman hook and <code>flashkernel.sh</code></li>
 <li><code>mkbootimg-pipa</code>, <code>qbootctl</code>: boot image and slot tools</li>
-<li><code>bootmac</code>: Wi-Fi MAC address handling</li>
+<li><code>bootmac</code>: Wi-Fi and Bluetooth MAC address handling</li>
 <li><code>swclock-offset</code>: software clock, since pipa’s RTC is not writable</li>
 <li><code>hexagonrpcd</code>, <code>iio-sensor-proxy</code>: sensor/DSP stack</li>
 <li>audio: <code>pipewire</code> and its subpackages, <code>alsa-card-profiles</code>,
 <code>gst-plugin-pipewire</code></li>
-<li>camera: <code>libcamera</code>, <code>pipa-camera</code>, <code>pipa-camera-app</code>,
-<code>pipewire-libcamera</code></li>
+<li>camera: <code>pipa-camera</code>, <code>pipewire-libcamera</code></li>
 <li><code>pipa-orientation</code>, <code>pipa-speakersafetyd</code></li>
 <li><code>qcom-va-driver</code>: hardware video decode</li>
 <li><code>bankstown</code></li>

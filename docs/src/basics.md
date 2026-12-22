@@ -1,5 +1,7 @@
 # Before you start
 
+> **Related articles:** [Install](install.md), [Other distros on pipa](other-distros.md)
+
 You do not need to be a kernel developer. You do need to be comfortable with a
 shell, `fastboot`, and the idea that every byte on the tablet can be erased. If
 that is not you yet, read the links in [Other distros](other-distros.md) first
@@ -64,8 +66,9 @@ Do **not** run `flash_all_lock.sh`. It re-locks the bootloader.
 
 - **slot a / slot b**: the bootloader keeps two copies of boot-critical
   partitions. Android normally lives on one slot; Linux can live on the other.
-- **`boot_ab` / `boot_b`**: the boot partition shared by both slots, or slot B
-  only.
+- **`boot_ab` / `boot_b`**: `boot_ab` is a fastboot target that writes both
+  `boot_a` and `boot_b`. `boot_b` writes slot B only. The GPT itself has two
+  separate boot partitions.
 - **`dtbo`**: device tree overlay partition. Linux images usually want it
   empty.
 - **`userdata`**: the big data partition. Flashing a rootfs here erases Android.

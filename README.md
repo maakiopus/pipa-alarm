@@ -12,10 +12,10 @@ SigLevel = Optional
 Server = https://maakiopus.github.io/pipa-alarm/repo/
 ```
 
-Then refresh the package database:
+Then refresh:
 
-```sh
-sudo pacman -Sy
+```bash
+sudo pacman -Syu
 ```
 
 ## Wiki

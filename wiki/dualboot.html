@@ -28,7 +28,7 @@
         <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
 
         <!-- Custom theme stylesheets -->
-        <link rel="stylesheet" href="theme/pipa-6046e129.css">
+        <link rel="stylesheet" href="theme/pipa-4d38bcc7.css">
 
 
         <!-- Provide site root and default themes to javascript -->
@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-2924cb32.js";
+            window.path_to_searchindex_js = "searchindex-5dda788d.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-7057d7cb.js"></script>
@@ -182,6 +182,9 @@
                 <div id="mdbook-content" class="content">
                     <main>
                         <h1 id="dual-boot"><a class="header" href="#dual-boot">Dual boot</a></h1>
+<blockquote>
+<p><strong>Related articles:</strong> <a href="install.html">Install</a>, <a href="troubleshooting.html">Troubleshooting</a></p>
+</blockquote>
 <p>Keep Android on slot A and Linux on slot B. You can switch between them from
 either side.</p>
 <blockquote>
@@ -215,6 +218,11 @@ app</li>
 second device)</li>
 <li>GUI: <a href="https://github.com/khairul169/qbootctrl-gui">QbootControl</a></li>
 </ul>
+<blockquote>
+<p><strong>Warning:</strong> <code>qbootctl</code> and the GUI have bricked devices by corrupting the
+GPT. Prefer <code>fastboot set_active</code>, and keep the stock ROM on hand before
+switching.</p>
+</blockquote>
 <p>Turn off Android OTA updates. Android will happily write an update to the
 inactive slot, which is where Linux lives.</p>
 <h2 id="1-prepare-android"><a class="header" href="#1-prepare-android">1. Prepare Android</a></h2>
@@ -288,17 +296,20 @@ adb reboot
 <pre><code class="language-bash">fastboot flash boot_b boot.img
 fastboot flash linux rootfs.img
 fastboot erase dtbo_b
+fastboot set_active b
 fastboot reboot
 </code></pre>
 <p><code>linux</code> is the partition name from above. If you named it something else, use
 that name.</p>
+<p><code>set_active b</code> is not optional. Flashing <code>boot_b</code> does not change which slot the
+bootloader boots, so without it the tablet goes back to Android.</p>
 <p>After the reboot the tablet should boot Linux. Check <a href="first-boot.html">First boot</a>
 for the login, filesystem resize and network steps.</p>
 <h2 id="4-restore-android-or-remove-linux"><a class="header" href="#4-restore-android-or-remove-linux">4. Restore Android or remove Linux</a></h2>
 <p>If you want your stock layout back:</p>
 <ol>
 <li>Download and extract the fastboot ROM.</li>
-<li>Go to its <code>images/</code> folder. It contains <code>gpt_both0.bin</code>.</li>
+<li>Go to its <code>images/</code> folder. It contains <code>gpt_both0.bin</code>, the partition table for the main LUN (<code>sda</code>).</li>
 <li>Restore the GPT:</li>
 </ol>
 <pre><code class="language-bash">fastboot flash partition:0 gpt_both0.bin
@@ -318,7 +329,7 @@ stock partition table anyway.</p>
 fastboot loop. You can usually fix it without EDL:</p>
 <ol>
 <li>Get the fastboot stock ROM and extract it.</li>
-<li>In <code>images/</code>, find <code>gpt_both4.bin</code>.</li>
+<li>In <code>images/</code>, find <code>gpt_both4.bin</code>. That is the boot LUN’s GPT, a different disk from <code>gpt_both0.bin</code>.</li>
 <li>In fastboot: <code>fastboot flash partition:4 gpt_both4.bin</code></li>
 </ol>
 <p>For deeper recovery, see rmuxnet’s

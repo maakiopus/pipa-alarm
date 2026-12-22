@@ -28,7 +28,7 @@
         <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
 
         <!-- Custom theme stylesheets -->
-        <link rel="stylesheet" href="theme/pipa-6046e129.css">
+        <link rel="stylesheet" href="theme/pipa-4d38bcc7.css">
 
 
         <!-- Provide site root and default themes to javascript -->
@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-2924cb32.js";
+            window.path_to_searchindex_js = "searchindex-5dda788d.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-7057d7cb.js"></script>
@@ -182,10 +182,16 @@
                 <div id="mdbook-content" class="content">
                     <main>
                         <h1 id="first-boot"><a class="header" href="#first-boot">First boot</a></h1>
+<blockquote>
+<p><strong>Related articles:</strong> <a href="install.html">Install</a>, <a href="packages.html">Package repository</a>, <a href="tips.html">Tips and tricks</a></p>
+</blockquote>
+<blockquote>
+<p><strong>Note:</strong> The published images lock the <code>root</code> and <code>alarm</code> accounts. There is
+no default password. Provision one before booting.</p>
+</blockquote>
 <h2 id="there-is-no-default-password"><a class="header" href="#there-is-no-default-password">There is no default password</a></h2>
-<p>The published images lock the <code>root</code> and <code>alarm</code> accounts on purpose. You have
-to provision one before you can log in, and the only place to do that is the
-image file on your computer.</p>
+<p>You have to set a password before you can log in, and the only place to do that
+is the image file on your computer.</p>
 <p>On a Linux machine:</p>
 <pre><code class="language-bash">zstd -d rootfs.img.zst
 sudo mkdir -p /mnt/pipa
@@ -220,14 +226,11 @@ df -h /
 <pre><code class="language-bash">dhcpcd
 ping -c1 1.1.1.1
 </code></pre>
-<p>Then install Wi-Fi tools:</p>
-<pre><code class="language-bash">pacman -Sy iwd
-systemctl enable --now iwd
-iwctl
-</code></pre>
-<p><code>pacman -Sy</code> alone is a partial upgrade. Run a full <code>pacman -Syu</code> right after
-(see below) before installing anything else. <code>wpa_supplicant</code> or NetworkManager
-also work.</p>
+<p>Once you are online, do the keyring and update steps below before installing
+anything else.</p>
+<p>If Wi-Fi is your only way online, you have to bootstrap it: <code>pacman -Sy iwd</code>,
+<code>systemctl enable --now iwd</code>, <code>iwctl</code>, then run a full <code>pacman -Syu</code>
+immediately. <code>wpa_supplicant</code> or NetworkManager also work.</p>
 <h2 id="time"><a class="header" href="#time">Time</a></h2>
 <p>pipa’s RTC is not writable, so the image uses <code>swclock-offset</code>. After the first
 network connection, wait about 15 seconds for NTP to set the clock, or set it
@@ -239,6 +242,11 @@ pacman -Syu
 </code></pre>
 <p>If the pipa-alarm repository is not in <code>/etc/pacman.conf</code>, add it first. See
 <a href="packages.html">Package repository</a>.</p>
+<p>If you bootstrapped Wi-Fi above, you now have <code>iwd</code>. Otherwise install it when
+you need it:</p>
+<pre><code class="language-bash">pacman -S iwd
+systemctl enable --now iwd
+</code></pre>
 <h2 id="create-your-user"><a class="header" href="#create-your-user">Create your user</a></h2>
 <pre><code class="language-bash">useradd -m -G wheel,video,render,input,audio -s /bin/bash yourname
 passwd yourname
@@ -261,9 +269,10 @@ the kernel changes.</p>
 <code>sudo /usr/bin/flashkernel.sh</code>.</li>
 <li>Automatic: <code>sudo touch /boot/.autoflash</code></li>
 <li>Force a slot: write <code>a</code> or <code>b</code> into <code>/boot/.autoflash</code></li>
-<li>Check the active slot: <code>qbootctl -a</code></li>
+<li>Check the active slot: <code>sudo qbootctl -a</code></li>
 </ul>
-<p>In dual boot, confirm it writes to the Linux slot and not Android.</p>
+<p>In dual boot, slot A is Android and slot B is Linux. Forcing <code>a</code> writes the
+Linux boot image over Android’s, so only do it deliberately.</p>
 
                     </main>
 

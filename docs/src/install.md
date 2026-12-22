@@ -1,5 +1,7 @@
 # Install
 
+> **Related articles:** [Before you start](basics.md), [Dual boot](dualboot.md), [First boot](first-boot.md), [Troubleshooting](troubleshooting.md)
+
 ## 1. Download the images
 
 Take `boot.img`, `rootfs.img.zst`, `SHA256SUMS` and optionally `base.img.zst`
@@ -8,12 +10,18 @@ from the [latest base release](https://github.com/maakiopus/pipa-alarm/releases)
 Verify them, then decompress:
 
 ```bash
-sha256sum -c SHA256SUMS
+sha256sum -c --ignore-missing SHA256SUMS
 zstd -d rootfs.img.zst
 ```
 
+`--ignore-missing` keeps the check passing when you skip the optional
+`base.img.zst`.
+
 `base.img.zst` is a combined GPT image (boot + rootfs). It is for tools that
-want a disk image. Never flash it over a running device.
+want a disk image.
+
+> **Warning:** Never flash `base.img` over a running device. Flash the boot and
+> rootfs images to their own partitions.
 
 ## 2. Pick single or dual boot
 
@@ -44,9 +52,13 @@ fastboot reboot
 
 If fastboot rejects `dtbo`, use `fastboot erase dtbo_ab`.
 
-First boot takes a while. You will land on a console, not a desktop, and you
-cannot log in until you have set a password. Read [First boot](first-boot.md)
-before you flash.
+`boot_ab` writes both boot slots, so for a single-boot install the active slot
+does not matter.
+
+First boot takes a while. You will land on a console, not a desktop.
+
+> **Note:** You cannot log in until you have provisioned an account. Read
+> [First boot](first-boot.md) before you flash.
 
 ## What is in the image
 

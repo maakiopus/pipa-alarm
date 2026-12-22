@@ -1,10 +1,14 @@
 # First boot
 
+> **Related articles:** [Install](install.md), [Package repository](packages.md), [Tips and tricks](tips.md)
+
+> **Note:** The published images lock the `root` and `alarm` accounts. There is
+> no default password. Provision one before booting.
+
 ## There is no default password
 
-The published images lock the `root` and `alarm` accounts on purpose. You have
-to provision one before you can log in, and the only place to do that is the
-image file on your computer.
+You have to set a password before you can log in, and the only place to do that
+is the image file on your computer.
 
 On a Linux machine:
 
@@ -57,17 +61,12 @@ dhcpcd
 ping -c1 1.1.1.1
 ```
 
-Then install Wi-Fi tools:
+Once you are online, do the keyring and update steps below before installing
+anything else.
 
-```bash
-pacman -Sy iwd
-systemctl enable --now iwd
-iwctl
-```
-
-`pacman -Sy` alone is a partial upgrade. Run a full `pacman -Syu` right after
-(see below) before installing anything else. `wpa_supplicant` or NetworkManager
-also work.
+If Wi-Fi is your only way online, you have to bootstrap it: `pacman -Sy iwd`,
+`systemctl enable --now iwd`, `iwctl`, then run a full `pacman -Syu`
+immediately. `wpa_supplicant` or NetworkManager also work.
 
 ## Time
 
@@ -85,6 +84,14 @@ pacman -Syu
 
 If the pipa-alarm repository is not in `/etc/pacman.conf`, add it first. See
 [Package repository](packages.md).
+
+If you bootstrapped Wi-Fi above, you now have `iwd`. Otherwise install it when
+you need it:
+
+```bash
+pacman -S iwd
+systemctl enable --now iwd
+```
 
 ## Create your user
 
@@ -117,6 +124,7 @@ the kernel changes.
   `sudo /usr/bin/flashkernel.sh`.
 - Automatic: `sudo touch /boot/.autoflash`
 - Force a slot: write `a` or `b` into `/boot/.autoflash`
-- Check the active slot: `qbootctl -a`
+- Check the active slot: `sudo qbootctl -a`
 
-In dual boot, confirm it writes to the Linux slot and not Android.
+In dual boot, slot A is Android and slot B is Linux. Forcing `a` writes the
+Linux boot image over Android's, so only do it deliberately.
