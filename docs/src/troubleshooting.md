@@ -98,7 +98,9 @@ known platform-tools problem on Windows.
 
 Recovery is usually possible without EDL.
 
-1. Download the fastboot stock ROM for pipa.
+1. Download the fastboot stock ROM for pipa from
+   [xmfirmwareupdater](https://xmfirmwareupdater.com/archive/miui/pipa) or
+   [miuirom.org](https://miuirom.org/tablets/xiaomi-pad-6).
 2. Extract it and open `images/`.
 3. Locate `gpt_both4.bin` for a broken boot-LUN GPT, or `gpt_both0.bin` to
    restore the stock main-LUN table. They belong to different disks.

@@ -6,6 +6,14 @@ This guide uses the recommended layout: Android on slot A and Linux on slot B.
 Either system can be selected at boot. If your slots are swapped, adjust the
 slot letters in the commands below.
 
+There are other ways to dual boot. This guide uses the A/B slot method because
+it needs no extra bootloader and is easy to undo. Other approaches:
+
+- U-Boot as a secondary bootloader, providing UEFI and a boot menu (used by
+  Nura/postmarketOS)
+- domin746826's boot selector: <https://t.me/pipa_mainline/57486>
+- other bootloaders and selectors discussed in the pipa groups
+
 > **Warning:** Repartitioning erases all data on the device. Back up first. If a
 > command fails, stop and ask in
 > [pipa mainline](https://t.me/pipa_mainline). Do not reboot to see what
@@ -132,6 +140,28 @@ Number  Start   End     Size    File system  Name
 35      153GB   253GB   100GB   ext4
 ```
 
+### Optional: EFI system partition
+
+pipa-alarm boots through the Android bootloader with `boot.img`, so no ESP is
+required. Add one only for UEFI boot (for example U-Boot) or if you already
+have one.
+
+Placement decides what is easy to resize later:
+
+- **ESP last**: the small ESP can be backed up, deleted and recreated whenever
+  the Linux partition needs to grow.
+- **Linux partition last**: growing the root filesystem is trivial, and the ESP
+  stays untouched before it.
+
+Most people resize the root filesystem more often, so Linux last is the safer
+default. If you create an ESP, 512 MiB is enough:
+
+```text
+mkpart esp fat32 <start> <end>
+name <number> esp
+set <number> esp on
+```
+
 ### Name the partitions
 
 ```text
@@ -177,7 +207,9 @@ After the reboot the device boots Linux. Continue with
 
 To return to the stock layout:
 
-1. Download and extract the fastboot ROM.
+1. Download and extract the fastboot ROM. Get it from
+   [xmfirmwareupdater](https://xmfirmwareupdater.com/archive/miui/pipa) or
+   [miuirom.org](https://miuirom.org/tablets/xiaomi-pad-6).
 2. Open its `images/` directory. It contains `gpt_both0.bin`, the partition
    table for the main LUN (`sda`).
 3. Restore the GPT:
@@ -202,7 +234,9 @@ re-locking the bootloader.
 `qbootctl` can corrupt the GPT and leave the device in a fastboot loop. It can
 usually be repaired without EDL:
 
-1. Download and extract the fastboot stock ROM.
+1. Download and extract the fastboot stock ROM. Downloads:
+   [xmfirmwareupdater](https://xmfirmwareupdater.com/archive/miui/pipa) or
+   [miuirom.org](https://miuirom.org/tablets/xiaomi-pad-6).
 2. Open `images/` and locate `gpt_both4.bin`. This is the boot LUN's GPT, a
    different disk from `gpt_both0.bin`.
 3. Flash it:
@@ -211,6 +245,4 @@ usually be repaired without EDL:
 fastboot flash partition:4 gpt_both4.bin
 ```
 
-For deeper recovery, use the Qualcomm EDL tools at
-[bkerler/edl](https://github.com/bkerler/edl). The pipa firehose loader is
-device-specific, and EDL may require an authorized Xiaomi service account.
+For deeper recovery, see [EDL recovery](edl.md).

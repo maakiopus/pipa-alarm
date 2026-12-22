@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "searchindex-7a7495e0.js";
+            window.path_to_searchindex_js = "searchindex-964cc0a6.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-6e80d0ff.js"></script>
@@ -188,6 +188,14 @@
 <p>This guide uses the recommended layout: Android on slot A and Linux on slot B.
 Either system can be selected at boot. If your slots are swapped, adjust the
 slot letters in the commands below.</p>
+<p>There are other ways to dual boot. This guide uses the A/B slot method because
+it needs no extra bootloader and is easy to undo. Other approaches:</p>
+<ul>
+<li>U-Boot as a secondary bootloader, providing UEFI and a boot menu (used by
+Nura/postmarketOS)</li>
+<li>domin746826’s boot selector: <a href="https://t.me/pipa_mainline/57486">https://t.me/pipa_mainline/57486</a></li>
+<li>other bootloaders and selectors discussed in the pipa groups</li>
+</ul>
 <blockquote>
 <p><strong>Warning:</strong> Repartitioning erases all data on the device. Back up first. If a
 command fails, stop and ask in
@@ -281,6 +289,23 @@ Overlapping partitions can erase Android or make the device unbootable.</p>
 34      11.1GB  153GB   142GB   ext4
 35      153GB   253GB   100GB   ext4
 </code></pre>
+<h3 id="optional-efi-system-partition"><a class="header" href="#optional-efi-system-partition">Optional: EFI system partition</a></h3>
+<p>pipa-alarm boots through the Android bootloader with <code>boot.img</code>, so no ESP is
+required. Add one only for UEFI boot (for example U-Boot) or if you already
+have one.</p>
+<p>Placement decides what is easy to resize later:</p>
+<ul>
+<li><strong>ESP last</strong>: the small ESP can be backed up, deleted and recreated whenever
+the Linux partition needs to grow.</li>
+<li><strong>Linux partition last</strong>: growing the root filesystem is trivial, and the ESP
+stays untouched before it.</li>
+</ul>
+<p>Most people resize the root filesystem more often, so Linux last is the safer
+default. If you create an ESP, 512 MiB is enough:</p>
+<pre><code class="language-text">mkpart esp fat32 &lt;start&gt; &lt;end&gt;
+name &lt;number&gt; esp
+set &lt;number&gt; esp on
+</code></pre>
 <h3 id="name-the-partitions"><a class="header" href="#name-the-partitions">Name the partitions</a></h3>
 <pre><code class="language-text">name 34 userdata
 name 35 linux
@@ -310,7 +335,9 @@ bootloader starts.</p>
 <h2 id="4-restore-android"><a class="header" href="#4-restore-android">4. Restore Android</a></h2>
 <p>To return to the stock layout:</p>
 <ol>
-<li>Download and extract the fastboot ROM.</li>
+<li>Download and extract the fastboot ROM. Get it from
+<a href="https://xmfirmwareupdater.com/archive/miui/pipa">xmfirmwareupdater</a> or
+<a href="https://miuirom.org/tablets/xiaomi-pad-6">miuirom.org</a>.</li>
 <li>Open its <code>images/</code> directory. It contains <code>gpt_both0.bin</code>, the partition
 table for the main LUN (<code>sda</code>).</li>
 <li>Restore the GPT:</li>
@@ -331,16 +358,16 @@ re-locking the bootloader.</p>
 <p><code>qbootctl</code> can corrupt the GPT and leave the device in a fastboot loop. It can
 usually be repaired without EDL:</p>
 <ol>
-<li>Download and extract the fastboot stock ROM.</li>
+<li>Download and extract the fastboot stock ROM. Downloads:
+<a href="https://xmfirmwareupdater.com/archive/miui/pipa">xmfirmwareupdater</a> or
+<a href="https://miuirom.org/tablets/xiaomi-pad-6">miuirom.org</a>.</li>
 <li>Open <code>images/</code> and locate <code>gpt_both4.bin</code>. This is the boot LUN’s GPT, a
 different disk from <code>gpt_both0.bin</code>.</li>
 <li>Flash it:</li>
 </ol>
 <pre><code class="language-bash">fastboot flash partition:4 gpt_both4.bin
 </code></pre>
-<p>For deeper recovery, use the Qualcomm EDL tools at
-<a href="https://github.com/bkerler/edl">bkerler/edl</a>. The pipa firehose loader is
-device-specific, and EDL may require an authorized Xiaomi service account.</p>
+<p>For deeper recovery, see <a href="edl.html">EDL recovery</a>.</p>
 
                     </main>
 
