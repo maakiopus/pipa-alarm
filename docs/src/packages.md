@@ -25,6 +25,13 @@ The `SigLevel` is `Optional`, matching the repository's current signing setup.
 Treat the repository as any other third-party source: it can change the
 system.
 
+> **Warning:** Some packages are highly device-specific, especially the
+> kernels (`linux-pipa`, `linux-pipa-dev`) and the firmware packages.
+> Installing a kernel or device package that does not match the rest of the
+> system, or mixing package versions, can leave the tablet unbootable. Update
+> the whole system with `pacman -Syu` instead of upgrading single packages,
+> and keep a working `boot.img` to fall back to.
+
 ## Contents
 
 - `linux-pipa`, `linux-pipa-dev`, `linux-pipa-headers`: kernels and headers
