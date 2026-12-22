@@ -52,7 +52,7 @@ df -h /
 ## Network
 
 The image includes `dhcpcd` but no Wi-Fi manager. The simplest way to get
-network access is:
+online is:
 
 - a USB-C Ethernet adapter, or
 - USB tethering from an Android phone
@@ -62,12 +62,27 @@ dhcpcd
 ping -c1 1.1.1.1
 ```
 
-Complete the keyring and update steps below before installing further
-packages.
+Complete the keyring and update steps below first.
 
-> **Note:** A Wi-Fi-only device cannot get online yet: the image contains
-> neither `iwd` nor `wpa_supplicant`. Use an adapter or tethering, then install
-> `iwd` after the system update.
+> **Note:** A Wi-Fi-only device cannot get online before a Wi-Fi manager is
+> installed: the image contains neither `iwd` nor `wpa_supplicant`. Use an
+> adapter or tethering for the first connection.
+
+### NetworkManager
+
+For a permanent setup, NetworkManager with the `nmtui` interface is the easiest
+option:
+
+```bash
+pacman -S networkmanager wpa_supplicant
+systemctl disable --now dhcpcd
+systemctl enable --now NetworkManager
+nmtui
+```
+
+`nmtui` provides menus for activating connections, joining Wi-Fi and editing
+profiles. `nmcli` is the scriptable equivalent. `iwd` is a lighter alternative
+(`iwctl`).
 
 ## Time
 
@@ -102,15 +117,6 @@ grep -A2 '\[pipa-alarm\]' /etc/pacman.conf
 The `Server` must be `https://maakiopus.github.io/pipa-alarm/repo/`. Older
 images may point at a local `file://` path; replace it as described in
 [Package repository](packages.md).
-
-If Wi-Fi is needed, install `iwd` now that the database is up to date:
-
-```bash
-pacman -S iwd
-systemctl enable --now iwd
-```
-
-`wpa_supplicant` and NetworkManager are alternatives.
 
 ## Create a user
 

@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "searchindex-c3c90957.js";
+            window.path_to_searchindex_js = "searchindex-4c9963c8.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-1e3b8fcb.js"></script>
@@ -219,7 +219,7 @@ df -h /
 </code></pre>
 <h2 id="network"><a class="header" href="#network">Network</a></h2>
 <p>The image includes <code>dhcpcd</code> but no Wi-Fi manager. The simplest way to get
-network access is:</p>
+online is:</p>
 <ul>
 <li>a USB-C Ethernet adapter, or</li>
 <li>USB tethering from an Android phone</li>
@@ -227,13 +227,23 @@ network access is:</p>
 <pre><code class="language-bash">dhcpcd
 ping -c1 1.1.1.1
 </code></pre>
-<p>Complete the keyring and update steps below before installing further
-packages.</p>
+<p>Complete the keyring and update steps below first.</p>
 <blockquote>
-<p><strong>Note:</strong> A Wi-Fi-only device cannot get online yet: the image contains
-neither <code>iwd</code> nor <code>wpa_supplicant</code>. Use an adapter or tethering, then install
-<code>iwd</code> after the system update.</p>
+<p><strong>Note:</strong> A Wi-Fi-only device cannot get online before a Wi-Fi manager is
+installed: the image contains neither <code>iwd</code> nor <code>wpa_supplicant</code>. Use an
+adapter or tethering for the first connection.</p>
 </blockquote>
+<h3 id="networkmanager"><a class="header" href="#networkmanager">NetworkManager</a></h3>
+<p>For a permanent setup, NetworkManager with the <code>nmtui</code> interface is the easiest
+option:</p>
+<pre><code class="language-bash">pacman -S networkmanager wpa_supplicant
+systemctl disable --now dhcpcd
+systemctl enable --now NetworkManager
+nmtui
+</code></pre>
+<p><code>nmtui</code> provides menus for activating connections, joining Wi-Fi and editing
+profiles. <code>nmcli</code> is the scriptable equivalent. <code>iwd</code> is a lighter alternative
+(<code>iwctl</code>).</p>
 <h2 id="time"><a class="header" href="#time">Time</a></h2>
 <p>pipa’s RTC is not writable, so the image uses <code>swclock-offset</code>. After the first
 network connection, wait approximately 15 seconds for NTP to set the clock.</p>
@@ -255,11 +265,6 @@ pacman -Syu
 <p>The <code>Server</code> must be <code>https://maakiopus.github.io/pipa-alarm/repo/</code>. Older
 images may point at a local <code>file://</code> path; replace it as described in
 <a href="packages.html">Package repository</a>.</p>
-<p>If Wi-Fi is needed, install <code>iwd</code> now that the database is up to date:</p>
-<pre><code class="language-bash">pacman -S iwd
-systemctl enable --now iwd
-</code></pre>
-<p><code>wpa_supplicant</code> and NetworkManager are alternatives.</p>
 <h2 id="create-a-user"><a class="header" href="#create-a-user">Create a user</a></h2>
 <pre><code class="language-bash">useradd -m -G wheel,video,render,input,audio -s /bin/bash yourname
 passwd yourname
