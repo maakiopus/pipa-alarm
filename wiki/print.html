@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "searchindex-90b4fba8.js";
+            window.path_to_searchindex_js = "searchindex-5dbf4e95.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-6e80d0ff.js"></script>
@@ -1101,9 +1101,10 @@ app (root), or <code>fastboot set_active b</code> from another machine</li>
 <p><strong>Warning:</strong> Switching slots with <code>qbootctl</code> has bricked devices. Verify the
 slot before confirming, and keep the stock ROM available.</p>
 </blockquote>
-<h2 id="x86-software"><a class="header" href="#x86-software">x86 software</a></h2>
-<p><code>box64</code> and <code>mangohud-git</code> are available in the repository. Steam on aarch64
-involves additional setup; see the Fedora wiki and the community chats.</p>
+<h2 id="gaming-and-x86-software"><a class="header" href="#gaming-and-x86-software">Gaming and x86 software</a></h2>
+<p><code>box64</code> and <code>mangohud-git</code> are available in this repository, but they are old.
+For newer builds, see <a href="https://github.com/shuuri-labs/pocknix-os">Pocknix</a>,
+which provides packages tuned to the SoC and Linux.</p>
 <h2 id="further-reading"><a class="header" href="#further-reading">Further reading</a></h2>
 <p><a href="https://rr1111.github.io/pipa-linux-wiki">rr1111’s pipa-linux-wiki</a> covers
 more general pipa topics. The <a href="https://wiki.archlinux.org/">Arch Wiki</a> covers
@@ -1117,27 +1118,28 @@ anything Arch-specific.</p>
 with its own kernel, images and limitations. The table is compiled from
 <a href="https://rr1111.github.io/pipa-linux-wiki">rr1111’s pipa-linux-wiki</a> and the
 <a href="https://github.com/Neo10e/armtix-xiaomi-pipa">ARMtix guide</a>. Project status
-changes quickly; verify it at the source. The usability scores are from
-rr1111’s wiki and are indicative only.</p>
+changes quickly; verify it at the source.</p>
+<p>Usability is beginner / packages / stability, from rr1111’s wiki and
+indicative only. <code>?</code> means unknown.</p>
 <div class="table-wrapper">
 <table>
 <thead>
-<tr><th>Distribution</th><th>Base</th><th>Status</th><th>Beginner</th><th>Packages</th><th>Stability</th><th>Images</th><th>Notes</th></tr>
+<tr><th>Distribution</th><th>Base</th><th>Status</th><th>Usability</th><th>Images</th><th>Notes</th></tr>
 </thead>
 <tbody>
-<tr><td><a href="https://github.com/pocketblue/pocketblue">Pocketblue</a></td><td>Fedora Atomic</td><td>Active</td><td>5/5</td><td>4.5/5</td><td>5/5</td><td>Yes</td><td>Immutable system with atomic updates, own wiki, simple flash script, UEFI and GRUB</td></tr>
-<tr><td><a href="https://github.com/rr1111/pipa-fedora-builder-43">Fedora by rr1111</a></td><td>Fedora</td><td>Active</td><td>4/5</td><td>5/5</td><td>4/5</td><td>Yes</td><td>KDE Plasma, Plasma Mobile, GNOME or TTY flavors; defaults <code>user</code>/<code>147147</code> and <code>root</code>/<code>fedora</code>; dnf kernel updates write the active slot; includes <code>widevine-installer</code></td></tr>
-<tr><td><a href="https://github.com/Neo10e/armtix-xiaomi-pipa">ARMtix by Neo10e</a></td><td>Artix (Arch)</td><td>Active</td><td>2/5</td><td>3/5</td><td>?</td><td>Yes</td><td>OpenRC, runit, s6 or dinit; default root password <code>armtix</code>; manual <code>resize2fs</code>, network and keyring setup; AURIS; <code>artix-archlinux-support</code> enables Arch/ALARM repositories</td></tr>
-<tr><td><a href="https://wiki.nura.eco/wiki/Xiaomi_Pad_6_(xiaomi-pipa)">Nura (postmarketOS)</a></td><td>Alpine</td><td>Active</td><td>4/5 (systemd)</td><td>?</td><td>2/5</td><td>pmbootstrap</td><td>Renamed from postmarketOS in 2026; init system and desktop are selectable; U-Boot as a secondary bootloader provides UEFI</td></tr>
-<tr><td><a href="https://github.com/maakiopus/pipa-alarm">pipa-alarm</a></td><td>Arch Linux ARM</td><td>Semi-active</td><td>3/5</td><td>3/5</td><td>?</td><td>Yes</td><td>This project</td></tr>
-<tr><td><a href="https://github.com/PipaDB/fedora-xiaomi-pipa">Fedora by PipaDB</a></td><td>Fedora</td><td>Semi-active</td><td>?</td><td>?</td><td>?</td><td>Yes</td><td>Older Fedora images</td></tr>
-<tr><td><a href="https://github.com/userg0d/void-linux-pipa">Void by userg0d</a></td><td>Void</td><td>Semi-active</td><td>?</td><td>?</td><td>?</td><td>Yes</td><td></td></tr>
-<tr><td><a href="https://github.com/pipa-mainline/void-pipa">Void by adomerle</a></td><td>Void</td><td>Stale</td><td>?</td><td>?</td><td>?</td><td>?</td><td>Original Void port</td></tr>
-<tr><td><a href="https://github.com/timoxa0/pipa-fedora-builder">Fedora by timoxa0</a></td><td>Fedora</td><td>Stale</td><td>?</td><td>?</td><td>?</td><td>Yes</td><td>Original Fedora builder</td></tr>
-<tr><td><a href="https://github.com/TheMojoMan/xiaomi-pipa">Ubuntu/Fedora by TheMojoMan</a></td><td>Ubuntu, Fedora</td><td>Stale</td><td>?</td><td>?</td><td>?</td><td>Yes</td><td>Older images and scripts</td></tr>
-<tr><td><a href="https://github.com/aymanrgab/ultramarine-pipa">Ultramarine by aymanrgab</a></td><td>Ultramarine (Fedora)</td><td>Unknown</td><td>?</td><td>?</td><td>?</td><td>?</td><td>Katsu-based port</td></tr>
-<tr><td><a href="https://github.com/aymanrgab/endeavouros-pipa">EndeavourOS by aymanrgab</a></td><td>Arch</td><td>Unknown</td><td>?</td><td>?</td><td>?</td><td>?</td><td></td></tr>
-<tr><td><a href="https://github.com/thespider2/pipa-pkgs">pipa-pkgs</a></td><td>Multi-distro</td><td>Package repository</td><td>-</td><td>-</td><td>-</td><td>-</td><td>Arch, Fedora/Ultramarine and Ubuntu packages</td></tr>
+<tr><td><a href="https://github.com/pocketblue/pocketblue">Pocketblue</a></td><td>Fedora Atomic</td><td>Active</td><td>5/5 · 4.5/5 · 5/5</td><td>Yes</td><td>Immutable, atomic updates, own wiki, flash script, UEFI + GRUB</td></tr>
+<tr><td><a href="https://github.com/rr1111/pipa-fedora-builder-43">Fedora by rr1111</a></td><td>Fedora</td><td>Active</td><td>4/5 · 5/5 · 4/5</td><td>Yes</td><td>KDE, Plasma Mobile, GNOME or TTY; <code>user</code>/<code>147147</code>, <code>root</code>/<code>fedora</code>; dnf kernel updates write the active slot; <code>widevine-installer</code></td></tr>
+<tr><td><a href="https://github.com/Neo10e/armtix-xiaomi-pipa">ARMtix by Neo10e</a></td><td>Artix</td><td>Active</td><td>2/5 · 3/5 · ?</td><td>Yes</td><td>OpenRC, runit, s6 or dinit; root/<code>armtix</code>; manual resize, network and keyring setup; AURIS</td></tr>
+<tr><td><a href="https://wiki.nura.eco/wiki/Xiaomi_Pad_6_(xiaomi-pipa)">Nura (postmarketOS)</a></td><td>Alpine</td><td>Active</td><td>4/5 (systemd) · ? · 2/5</td><td>pmbootstrap</td><td>Renamed from postmarketOS in 2026; selectable init and desktop; U-Boot as a secondary bootloader provides UEFI</td></tr>
+<tr><td><a href="https://github.com/maakiopus/pipa-alarm">pipa-alarm</a></td><td>ALARM</td><td>Semi-active</td><td>3/5 · 3/5 · ?</td><td>Yes</td><td>This project</td></tr>
+<tr><td><a href="https://github.com/PipaDB/fedora-xiaomi-pipa">Fedora by PipaDB</a></td><td>Fedora</td><td>Semi-active</td><td>-</td><td>Yes</td><td>Older Fedora images</td></tr>
+<tr><td><a href="https://github.com/userg0d/void-linux-pipa">Void by userg0d</a></td><td>Void</td><td>Semi-active</td><td>-</td><td>Yes</td><td>Void Linux</td></tr>
+<tr><td><a href="https://github.com/pipa-mainline/void-pipa">Void by adomerle</a></td><td>Void</td><td>Stale</td><td>-</td><td>?</td><td>Original Void port</td></tr>
+<tr><td><a href="https://github.com/timoxa0/pipa-fedora-builder">Fedora by timoxa0</a></td><td>Fedora</td><td>Stale</td><td>-</td><td>Yes</td><td>Original Fedora builder</td></tr>
+<tr><td><a href="https://github.com/TheMojoMan/xiaomi-pipa">Ubuntu/Fedora by TheMojoMan</a></td><td>Ubuntu, Fedora</td><td>Stale</td><td>-</td><td>Yes</td><td>Older images and scripts</td></tr>
+<tr><td><a href="https://github.com/aymanrgab/ultramarine-pipa">Ultramarine by aymanrgab</a></td><td>Ultramarine</td><td>Unknown</td><td>-</td><td>?</td><td>Katsu-based port</td></tr>
+<tr><td><a href="https://github.com/aymanrgab/endeavouros-pipa">EndeavourOS by aymanrgab</a></td><td>Arch</td><td>Unknown</td><td>-</td><td>?</td><td></td></tr>
+<tr><td><a href="https://github.com/thespider2/pipa-pkgs">pipa-pkgs</a></td><td>Multi-distro</td><td>Package repository</td><td>-</td><td>-</td><td>Arch, Fedora/Ultramarine and Ubuntu packages</td></tr>
 </tbody>
 </table>
 </div>
