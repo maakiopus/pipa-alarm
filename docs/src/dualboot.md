@@ -24,7 +24,8 @@ it needs no extra bootloader and is easy to undo. Other approaches:
 - Xiaomi Pad 6 with an unlocked bootloader
 - Computer with `adb` and `fastboot`
 - USB-C data cable
-- TWRP image for pipa and aarch64 `parted` (see [Downloads](basics.md#downloads))
+- TWRP image for pipa ([rmux's build](https://t.me/pipa_mainline/27559)) and
+  aarch64 `parted` ([binary](https://t.me/pipa_mainline/27563))
 - The pipa-alarm `boot.img` and `rootfs.img`
 - The stock fastboot ROM for the device region, in case recovery is needed
 
@@ -230,6 +231,10 @@ This also restores the stock partition table, which is required before
 re-locking the bootloader.
 
 ## Recovering a corrupted GPT after switching slots
+
+> **Note:** This is fixed in the latest qbootctl. If it still happens, a
+> [community post](https://t.me/pipa_mainline/19784) documents a fix, in
+> addition to the GPT restore below.
 
 `qbootctl` can corrupt the GPT and leave the device in a fastboot loop. It can
 usually be repaired without EDL:

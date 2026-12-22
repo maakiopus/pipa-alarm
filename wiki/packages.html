@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "searchindex-90b4fba8.js";
+            window.path_to_searchindex_js = "searchindex-f511dc1d.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-6e80d0ff.js"></script>
@@ -199,6 +199,14 @@ partial upgrade, which is a common way to break an Arch system.</p>
 <p>The <code>SigLevel</code> is <code>Optional</code>, matching the repository’s current signing setup.
 Treat the repository as any other third-party source: it can change the
 system.</p>
+<blockquote>
+<p><strong>Warning:</strong> Some packages are highly device-specific, especially the
+kernels (<code>linux-pipa</code>, <code>linux-pipa-dev</code>) and the firmware packages.
+Installing a kernel or device package that does not match the rest of the
+system, or mixing package versions, can leave the tablet unbootable. Update
+the whole system with <code>pacman -Syu</code> instead of upgrading single packages,
+and keep a working <code>boot.img</code> to fall back to.</p>
+</blockquote>
 <h2 id="contents"><a class="header" href="#contents">Contents</a></h2>
 <ul>
 <li><code>linux-pipa</code>, <code>linux-pipa-dev</code>, <code>linux-pipa-headers</code>: kernels and headers</li>

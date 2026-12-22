@@ -93,10 +93,23 @@ Firefox and Chromium-based browsers. It does not work for Flatpak browsers.
 > **Warning:** Switching slots with `qbootctl` has bricked devices. Verify the
 > slot before confirming, and keep the stock ROM available.
 
-## x86 software
+## Gaming and x86 software
 
-`box64` and `mangohud-git` are available in the repository. Steam on aarch64
-involves additional setup; see the Fedora wiki and the community chats.
+`box64` and `mangohud-git` are available in this repository, but they are old.
+For newer builds, see [Pocknix](https://github.com/shuuri-labs/pocknix-os),
+which provides packages tuned to the SoC and Linux.
+
+To use its repositories, add this to `/etc/pacman.conf`:
+
+```ini
+[pocknix]
+SigLevel = Required DatabaseOptional
+Server = https://pocknix.shuuri.net/repo/v2/sm8250
+
+[pocknix-shared]
+SigLevel = Required DatabaseOptional
+Server = https://pocknix.shuuri.net/repo/v2/shared
+```
 
 ## Further reading
 
