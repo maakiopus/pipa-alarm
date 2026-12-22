@@ -1,54 +1,57 @@
 # Dual boot
 
-> **Related articles:** [Install](install.md), [Troubleshooting](troubleshooting.md)
+> **Related articles:** [Installation guide](install.md), [Troubleshooting](troubleshooting.md)
 
-Keep Android on slot A and Linux on slot B. You can switch between them from
-either side.
+This page describes a dual-boot configuration in which Android resides on
+slot A and Linux on slot B. Either system can be selected at boot.
 
-> **Warning:** everything on the tablet gets erased during repartitioning. Back
-> up first. If a command fails, stop and ask in
-> [pipa mainline](https://t.me/pipa_mainline). Do not reboot "to see what
-> happens".
+> **Warning:** Repartitioning erases all data on the device. Back up first. If a
+> command fails, stop and ask in
+> [pipa mainline](https://t.me/pipa_mainline). Do not reboot to see what
+> happens.
 
-## What you need
+## Requirements
 
-- Unlocked Xiaomi Pad 6
+- Xiaomi Pad 6 with an unlocked bootloader
 - Computer with `adb` and `fastboot`
 - USB-C data cable
-- A TWRP image that boots on pipa, for example
-  [this one](https://t.me/pipa_mainline/27559)
-- `parted` for aarch64, for example [this build](https://t.me/pipa_mainline/27563)
+- TWRP image for pipa and aarch64 `parted` (see [Downloads](basics.md#downloads))
 - The pipa-alarm `boot.img` and `rootfs.img`
-- The stock fastboot ROM for your region, in case you need to start over
+- The stock fastboot ROM for the device region, in case recovery is needed
 
-## How slots work
+## Slots
 
 - Slot A: Android
 - Slot B: Linux
 
 Switching slots:
 
-- From Android (root): the [Boot Control](https://github.com/capntrips/BootControl)
-  app
+- From Android (root): [Boot Control](https://github.com/capntrips/BootControl)
 - From Linux: `sudo qbootctl -s a` (or `b`)
-- From fastboot on another machine: `fastboot set_active a` (safest, but needs a
-  second device)
+- From fastboot on another machine: `fastboot set_active a` (safest, but
+  requires a second device)
 - GUI: [QbootControl](https://github.com/khairul169/qbootctrl-gui)
 
 > **Warning:** `qbootctl` and the GUI have bricked devices by corrupting the
-> GPT. Prefer `fastboot set_active`, and keep the stock ROM on hand before
+> GPT. Prefer `fastboot set_active`, and keep the stock ROM available before
 > switching.
 
-Turn off Android OTA updates. Android will happily write an update to the
-inactive slot, which is where Linux lives.
+Disable Android OTA updates. Android writes updates to the inactive slot,
+which is where Linux resides.
 
 ## 1. Prepare Android
 
 1. Enable USB debugging.
-2. Reboot to bootloader: **Volume Down + Power**.
-3. Check the device: `fastboot devices`.
+2. Reboot to the bootloader: **Volume Down + Power**.
+3. Verify that the device is detected:
+
+```bash
+fastboot devices
+```
 
 ## 2. Repartition
+
+Run the commands one at a time, in order.
 
 ### Boot TWRP temporarily
 
@@ -56,7 +59,7 @@ inactive slot, which is where Linux lives.
 fastboot boot boot-rmux.img
 ```
 
-Use the actual name of your TWRP file.
+Use the actual filename of the TWRP image.
 
 ### Push parted
 
@@ -72,7 +75,7 @@ chmod +x /tmp/parted
 /tmp/parted /dev/block/sda
 ```
 
-You should get a `(parted)` prompt.
+The prompt changes to `(parted)`.
 
 ### Inspect the layout
 
@@ -80,8 +83,8 @@ You should get a `(parted)` prompt.
 print
 ```
 
-Look for the partition named `userdata`. On a stock pipa it is usually the last
-one, often number 34, and it ends near the total disk size.
+Locate the partition named `userdata`. On a stock pipa it is usually the last
+partition, often number 34, and it ends near the total disk size.
 
 Example:
 
@@ -91,34 +94,34 @@ Number  Start   End     Size    File system  Name      Flags
 34      11.1GB  253GB   242GB             userdata
 ```
 
-If `userdata` ends much earlier than the disk size, the tablet was
-repartitioned before. Stop and double-check before changing anything.
+If `userdata` ends well before the disk size, the device has been
+repartitioned before. Stop and verify the layout before changing anything.
 
-### Delete and recreate
+### Delete and recreate the partitions
 
-This example assumes `userdata` is partition 34.
+The following example assumes `userdata` is partition 34.
 
 ```text
 rm 34
 ```
 
-Answer `yes` to the in-use warning, then `ignore` when parted says it could not
-tell the kernel about the change. Read the warning first and make sure you are
-deleting the right partition.
+Answer `yes` to the in-use warning, then `ignore` when parted reports that the
+kernel could not be informed of the change. Verify that the correct partition
+is being deleted first.
 
-Now create two partitions. Pick a split point, used twice: as the end of
-Android's `userdata` and the start of Linux.
+Choose a split point. It is used twice: as the end of Android's `userdata` and
+as the start of the Linux partition.
 
-- `173GB` leaves Linux about 80GB
-- `153GB` leaves Linux about 100GB
+- `173GB` leaves Linux approximately 80GB
+- `153GB` leaves Linux approximately 100GB
 
 ```text
 mkpart userdata ext4 11.1GB 153GB
 mkpart linux ext4 153GB 253GB
 ```
 
-Run these one at a time and check the numbers before pressing Enter. Overlapping
-partitions can erase Android or make the tablet unbootable.
+Run the commands one at a time and check the values before pressing Enter.
+Overlapping partitions can erase Android or make the device unbootable.
 
 Result:
 
@@ -128,16 +131,16 @@ Number  Start   End     Size    File system  Name
 35      153GB   253GB   100GB   ext4
 ```
 
-### Name them
+### Name the partitions
 
 ```text
 name 34 userdata
 name 35 linux
 ```
 
-The names matter: fastboot finds partitions by name.
+Fastboot locates partitions by name, so the names matter.
 
-### Finish
+### Exit
 
 ```text
 quit
@@ -145,11 +148,12 @@ exit
 adb reboot
 ```
 
-Boot Android once to confirm the new layout still works before flashing Linux.
+Boot Android once to confirm that the new layout works before installing
+Linux.
 
 ## 3. Install Linux
 
-Power off, then **Volume Down + Power**.
+Power off, then hold **Volume Down + Power**.
 
 ```bash
 fastboot flash boot_b boot.img
@@ -159,46 +163,53 @@ fastboot set_active b
 fastboot reboot
 ```
 
-`linux` is the partition name from above. If you named it something else, use
-that name.
+`linux` is the partition name chosen above. If a different name was used,
+substitute it.
 
-`set_active b` is not optional. Flashing `boot_b` does not change which slot the
-bootloader boots, so without it the tablet goes back to Android.
+`set_active b` is required. Flashing `boot_b` does not change which slot the
+bootloader starts.
 
-After the reboot the tablet should boot Linux. Check [First boot](first-boot.md)
-for the login, filesystem resize and network steps.
+After the reboot the device boots Linux. Continue with
+[First boot](first-boot.md).
 
-## 4. Restore Android or remove Linux
+## 4. Restore Android
 
-If you want your stock layout back:
+To return to the stock layout:
 
 1. Download and extract the fastboot ROM.
-2. Go to its `images/` folder. It contains `gpt_both0.bin`, the partition table for the main LUN (`sda`).
+2. Open its `images/` directory. It contains `gpt_both0.bin`, the partition
+   table for the main LUN (`sda`).
 3. Restore the GPT:
 
 ```bash
 fastboot flash partition:0 gpt_both0.bin
 ```
 
-4. Wipe userdata so Android does not bootloop on encryption:
+4. Wipe userdata so that Android does not bootloop on encryption:
 
 ```bash
 fastboot -w
 ```
 
-5. Run `flash_all.sh` (`flash_all.bat` on Windows) from the ROM folder.
+5. Run `flash_all.sh` (`flash_all.bat` on Windows) from the ROM directory.
 
-That also gives you a clean path to re-locking the bootloader, which needs a
-stock partition table anyway.
+This also restores the stock partition table, which is required before
+re-locking the bootloader.
 
-## If switching slots bricks it
+## Recovering a corrupted GPT after switching slots
 
-`qbootctl` (and the GUI) can corrupt the GPT table and leave the tablet in a
-fastboot loop. You can usually fix it without EDL:
+`qbootctl` can corrupt the GPT and leave the device in a fastboot loop. It can
+usually be repaired without EDL:
 
-1. Get the fastboot stock ROM and extract it.
-2. In `images/`, find `gpt_both4.bin`. That is the boot LUN's GPT, a different disk from `gpt_both0.bin`.
-3. In fastboot: `fastboot flash partition:4 gpt_both4.bin`
+1. Download and extract the fastboot stock ROM.
+2. Open `images/` and locate `gpt_both4.bin`. This is the boot LUN's GPT, a
+   different disk from `gpt_both0.bin`.
+3. Flash it:
 
-For deeper recovery, see rmuxnet's
-[EDL guide](https://github.com/PipaDB/Info/blob/main/edl.md).
+```bash
+fastboot flash partition:4 gpt_both4.bin
+```
+
+For deeper recovery, use the Qualcomm EDL tools at
+[bkerler/edl](https://github.com/bkerler/edl). The pipa firehose loader is
+device-specific, and EDL may require an authorized Xiaomi service account.

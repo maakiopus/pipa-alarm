@@ -1,5 +1,5 @@
 <!DOCTYPE HTML>
-<html lang="en" class="light sidebar-visible" dir="ltr">
+<html lang="en" class="ayu sidebar-visible" dir="ltr">
     <head>
         <!-- Book generated using mdBook -->
         <meta charset="UTF-8">
@@ -34,12 +34,12 @@
         <!-- Provide site root and default themes to javascript -->
         <script>
             const path_to_root = "";
-            const default_light_theme = "light";
-            const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-5dda788d.js";
+            const default_light_theme = "ayu";
+            const default_dark_theme = "ayu";
+            window.path_to_searchindex_js = "searchindex-acb2f2e9.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-7057d7cb.js"></script>
+        <script src="toc-1e3b8fcb.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -77,7 +77,7 @@
             try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
             if (theme === null || theme === undefined) { theme = default_theme; }
             const html = document.documentElement;
-            html.classList.remove('light')
+            html.classList.remove('ayu')
             html.classList.add(theme);
             html.classList.add("js");
         </script>
@@ -183,27 +183,45 @@
                     <main>
                         <h1 id="before-you-start"><a class="header" href="#before-you-start">Before you start</a></h1>
 <blockquote>
-<p><strong>Related articles:</strong> <a href="install.html">Install</a>, <a href="other-distros.html">Other distros on pipa</a></p>
+<p><strong>Related articles:</strong> <a href="install.html">Installation guide</a>, <a href="dualboot.html">Dual boot</a>, <a href="other-distros.html">Other distributions</a></p>
 </blockquote>
-<p>You do not need to be a kernel developer. You do need to be comfortable with a
-shell, <code>fastboot</code>, and the idea that every byte on the tablet can be erased. If
-that is not you yet, read the links in <a href="other-distros.html">Other distros</a> first
-and come back.</p>
-<h2 id="what-you-need"><a class="header" href="#what-you-need">What you need</a></h2>
+<p>Installing Linux on the Xiaomi Pad 6 requires familiarity with a Unix shell,
+<code>fastboot</code>, and disk partitioning. All data on the device will be erased.</p>
+<h2 id="requirements"><a class="header" href="#requirements">Requirements</a></h2>
 <ul>
-<li>Xiaomi Pad 6 (<code>pipa</code>), bootloader unlocked</li>
-<li>A Linux or macOS computer. Windows works sometimes; fastboot on Windows
-fails in creative ways</li>
+<li>Xiaomi Pad 6 (<code>pipa</code>) with an unlocked bootloader</li>
+<li>A computer running Linux or macOS. Windows can be used, but <code>fastboot</code> on
+Windows is unreliable</li>
 <li><a href="https://developer.android.com/tools/releases/platform-tools">Android platform-tools</a>
 (<code>adb</code>, <code>fastboot</code>)</li>
-<li>A USB-C cable that carries data. Many cables only charge</li>
+<li>A USB-C cable that supports data transfer</li>
 <li>A USB keyboard, or the Xiaomi Pad 6 keyboard, for the first boot</li>
-<li>The latest HyperOS fastboot firmware for your exact model</li>
+<li>The latest HyperOS fastboot firmware for the device variant</li>
 <li><code>boot.img</code>, <code>rootfs.img.zst</code> and <code>SHA256SUMS</code> from the
 <a href="https://github.com/maakiopus/pipa-alarm/releases">latest release</a></li>
 </ul>
-<h2 id="which-model-do-you-have"><a class="header" href="#which-model-do-you-have">Which model do you have?</a></h2>
-<p>Check the model number on the back.</p>
+<h2 id="downloads"><a class="header" href="#downloads">Downloads</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>File</th><th>Source</th></tr>
+</thead>
+<tbody>
+<tr><td>pipa-alarm images (<code>boot.img</code>, <code>rootfs.img.zst</code>)</td><td><a href="https://github.com/maakiopus/pipa-alarm/releases">GitHub releases</a></td></tr>
+<tr><td>Stock HyperOS fastboot ROM</td><td><a href="https://xmfirmwareupdater.com/archive/miui/pipa">xmfirmwareupdater</a> or <a href="https://miuirom.org/tablets/xiaomi-pad-6">miuirom.org</a></td></tr>
+<tr><td>TWRP image</td><td><a href="https://t.me/pipa_mainline/27559">pipa_mainline post</a></td></tr>
+<tr><td><code>parted</code> for aarch64</td><td><a href="https://t.me/pipa_mainline/27563">pipa_mainline post</a></td></tr>
+<tr><td>Android platform-tools</td><td><a href="https://developer.android.com/tools/releases/platform-tools">developer.android.com</a></td></tr>
+<tr><td>Qualcomm EDL tools</td><td><a href="https://github.com/bkerler/edl">bkerler/edl</a></td></tr>
+</tbody>
+</table>
+</div>
+<blockquote>
+<p><strong>Note:</strong> The Telegram links are community-hosted files and can disappear.
+Ask in the support groups if a link stops working.</p>
+</blockquote>
+<h2 id="device-variants"><a class="header" href="#device-variants">Device variants</a></h2>
+<p>The model number is printed on the back of the device.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -216,48 +234,57 @@ fails in creative ways</li>
 </tbody>
 </table>
 </div>
-<p>Never flash firmware from another region. China and Global images are not
-interchangeable, and crossing them can hard-brick the tablet.</p>
-<h2 id="back-up-first"><a class="header" href="#back-up-first">Back up first</a></h2>
-<p>Unlocking the bootloader wipes the tablet, and flashing Linux wipes it again.
-Copy photos, keys and app data somewhere else before touching anything.</p>
-<h2 id="unlocking-the-bootloader"><a class="header" href="#unlocking-the-bootloader">Unlocking the bootloader</a></h2>
-<p>This is the worst part of the process, and it is out of scope here. You need a
-Windows machine (or a VM with very reliable USB passthrough), the Mi Unlock
-tool, and patience with Xiaomi’s waiting period. The
+<p>Firmware is region-specific. Flashing an image from another region can
+permanently damage the device.</p>
+<h2 id="back-up-data"><a class="header" href="#back-up-data">Back up data</a></h2>
+<p>Unlocking the bootloader erases the device, and flashing Linux erases it again.
+Copy any data that must be preserved to another system first.</p>
+<h2 id="unlock-the-bootloader"><a class="header" href="#unlock-the-bootloader">Unlock the bootloader</a></h2>
+<p>The unlock procedure is outside the scope of this wiki. It requires a Windows
+machine (or a virtual machine with reliable USB passthrough), the Mi Unlock
+tool, and a waiting period imposed by Xiaomi. The
 <a href="https://github.com/zenfyrdev/bootloader-unlock-wall-of-shame/blob/main/brands/xiaomi/README.md">Bootloader Unlock Wall of Shame</a>
 tracks the current process.</p>
-<p>Two things worth knowing:</p>
-<ul>
-<li>On a China model running HyperOS 2, you may have to roll back to
-HyperOS 1/MIUI with EDL before you can unlock.</li>
-<li>Unlocking wipes the tablet.</li>
-</ul>
-<h2 id="flash-the-latest-firmware-first"><a class="header" href="#flash-the-latest-firmware-first">Flash the latest firmware first</a></h2>
-<p>Before Linux, flash the newest official HyperOS fastboot ROM for your region.
-That gives you a current bootloader and modem firmware. Get it from
+<blockquote>
+<p><strong>Note:</strong> A China model running HyperOS 2 may need to be rolled back to
+HyperOS 1 or MIUI with EDL before it can be unlocked.</p>
+</blockquote>
+<blockquote>
+<p><strong>Warning:</strong> Unlocking the bootloader erases all data.</p>
+</blockquote>
+<h2 id="update-the-firmware"><a class="header" href="#update-the-firmware">Update the firmware</a></h2>
+<p>Before installing Linux, flash the newest official HyperOS fastboot ROM for the
+device region. This provides a current bootloader and modem firmware.</p>
+<ol>
+<li>Download the ROM from
 <a href="https://xmfirmwareupdater.com/archive/miui/pipa">xmfirmwareupdater</a> or
-<a href="https://miuirom.org/tablets/xiaomi-pad-6">miuirom.org</a>, extract it, put the
-tablet in fastboot, and run <code>./flash_all.sh</code> (<code>flash_all.bat</code> on Windows).</p>
-<p>Do <strong>not</strong> run <code>flash_all_lock.sh</code>. It re-locks the bootloader.</p>
-<h2 id="words-you-will-see"><a class="header" href="#words-you-will-see">Words you will see</a></h2>
+<a href="https://miuirom.org/tablets/xiaomi-pad-6">miuirom.org</a>.</li>
+<li>Extract the archive.</li>
+<li>Boot the tablet into fastboot mode.</li>
+<li>Run <code>./flash_all.sh</code> (<code>flash_all.bat</code> on Windows).</li>
+</ol>
+<blockquote>
+<p><strong>Warning:</strong> Do not run <code>flash_all_lock.sh</code>. It re-locks the bootloader.</p>
+</blockquote>
+<h2 id="terminology"><a class="header" href="#terminology">Terminology</a></h2>
 <ul>
-<li><strong>slot a / slot b</strong>: the bootloader keeps two copies of boot-critical
-partitions. Android normally lives on one slot; Linux can live on the other.</li>
+<li><strong>Slot a / slot b</strong>: the bootloader keeps two copies of boot-critical
+partitions. Android normally resides on one slot and Linux can reside on the
+other.</li>
 <li><strong><code>boot_ab</code> / <code>boot_b</code></strong>: <code>boot_ab</code> is a fastboot target that writes both
-<code>boot_a</code> and <code>boot_b</code>. <code>boot_b</code> writes slot B only. The GPT itself has two
-separate boot partitions.</li>
-<li><strong><code>dtbo</code></strong>: device tree overlay partition. Linux images usually want it
-empty.</li>
-<li><strong><code>userdata</code></strong>: the big data partition. Flashing a rootfs here erases Android.</li>
-<li><strong><code>super</code></strong>: dynamic partition that holds system/vendor images.</li>
-<li><strong><code>qbootctl</code></strong>: Linux tool to read and set the active slot.</li>
+<code>boot_a</code> and <code>boot_b</code>. <code>boot_b</code> writes slot B only.</li>
+<li><strong><code>dtbo</code></strong>: device tree overlay partition. Linux images normally require it
+to be empty.</li>
+<li><strong><code>userdata</code></strong>: the main data partition. Flashing a rootfs to it erases
+Android.</li>
+<li><strong><code>super</code></strong>: dynamic partition containing the system and vendor images.</li>
+<li><strong><code>qbootctl</code></strong>: Linux utility for reading and changing the active slot.</li>
 </ul>
-<h2 id="the-one-rule"><a class="header" href="#the-one-rule">The one rule</a></h2>
-<p>If something goes wrong, do not reboot. Ask in the
-<a href="https://t.me/pipa_mainline">pipa mainline</a> group first. A tablet stuck in
-fastboot is usually recoverable. One rebooted after a bad partition write often
-is not.</p>
+<h2 id="recovering-from-errors"><a class="header" href="#recovering-from-errors">Recovering from errors</a></h2>
+<p>If a step fails, do not reboot. Ask in the
+<a href="https://t.me/pipa_mainline">pipa mainline</a> group first. A device stuck in
+fastboot mode is usually recoverable; a device rebooted after an interrupted
+partition write often is not.</p>
 
                     </main>
 
@@ -310,6 +337,7 @@ is not.</p>
         <script src="book-609e4cb8.js"></script>
 
         <!-- Custom JS scripts -->
+        <script src="theme/pipa-b76070db.js"></script>
 
 
 

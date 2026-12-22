@@ -1,14 +1,14 @@
 # First boot
 
-> **Related articles:** [Install](install.md), [Package repository](packages.md), [Tips and tricks](tips.md)
+> **Related articles:** [Installation guide](install.md), [Package repository](packages.md), [Tips and tricks](tips.md)
 
 > **Note:** The published images lock the `root` and `alarm` accounts. There is
-> no default password. Provision one before booting.
+> no default password. An account must be provisioned before booting.
 
-## There is no default password
+## Provision an account
 
-You have to set a password before you can log in, and the only place to do that
-is the image file on your computer.
+The password has to be set in the image file on the computer, before it is
+flashed.
 
 On a Linux machine:
 
@@ -17,14 +17,14 @@ zstd -d rootfs.img.zst
 sudo mkdir -p /mnt/pipa
 sudo mount -o loop rootfs.img /mnt/pipa
 openssl passwd -6
-# type the password twice, copy the hash it prints
+# type the password twice, copy the printed hash
 sudo sed -i 's|^root:!:|root:<hash>:|' /mnt/pipa/etc/shadow
 sudo umount /mnt/pipa
 ```
 
 Then flash `rootfs.img`.
 
-If you prefer SSH, add a key instead:
+Alternatively, add an SSH key:
 
 ```bash
 sudo mkdir -p /mnt/pipa/root/.ssh
@@ -33,16 +33,16 @@ sudo chmod 700 /mnt/pipa/root/.ssh
 sudo chmod 600 /mnt/pipa/root/.ssh/authorized_keys
 ```
 
-`sshd` is enabled in the image, but you still need a working network.
+`sshd` is enabled in the image, but SSH still requires a working network.
 
 ## Log in
 
-Plug in a USB keyboard (or the Xiaomi keyboard) and boot. You get a getty on
+Connect a USB keyboard (or the Xiaomi keyboard) and boot. A getty is started on
 `tty1`. Log in as `root`.
 
-## Grow the filesystem
+## Grow the root filesystem
 
-The image is small. Your partition is not. Do this once:
+The image is smaller than the partition. Resize it once:
 
 ```bash
 resize2fs /dev/disk/by-label/arch_rootfs
@@ -51,7 +51,8 @@ df -h /
 
 ## Network
 
-The image ships `dhcpcd`, not a Wi-Fi manager. The easiest way online:
+The image includes `dhcpcd` but no Wi-Fi manager. The simplest way to get
+network access is:
 
 - a USB-C Ethernet adapter, or
 - USB tethering from an Android phone
@@ -61,18 +62,18 @@ dhcpcd
 ping -c1 1.1.1.1
 ```
 
-Once you are online, do the keyring and update steps below before installing
-anything else.
+Complete the keyring and update steps below before installing further
+packages.
 
-If Wi-Fi is your only way online, you have to bootstrap it: `pacman -Sy iwd`,
-`systemctl enable --now iwd`, `iwctl`, then run a full `pacman -Syu`
-immediately. `wpa_supplicant` or NetworkManager also work.
+> **Note:** A Wi-Fi-only device cannot get online yet: the image contains
+> neither `iwd` nor `wpa_supplicant`. Use an adapter or tethering, then install
+> `iwd` after the system update.
 
 ## Time
 
 pipa's RTC is not writable, so the image uses `swclock-offset`. After the first
-network connection, wait about 15 seconds for NTP to set the clock, or set it
-by hand. pacman refuses to work with an obviously wrong date.
+network connection, wait approximately 15 seconds for NTP to set the clock, or
+set it manually. pacman rejects an obviously incorrect date.
 
 ## Keyring and update
 
@@ -82,18 +83,19 @@ pacman-key --populate archlinuxarm
 pacman -Syu
 ```
 
-If the pipa-alarm repository is not in `/etc/pacman.conf`, add it first. See
-[Package repository](packages.md).
+If the pipa-alarm repository is not present in `/etc/pacman.conf`, add it first.
+See [Package repository](packages.md).
 
-If you bootstrapped Wi-Fi above, you now have `iwd`. Otherwise install it when
-you need it:
+If Wi-Fi is needed, install `iwd` now that the database is up to date:
 
 ```bash
 pacman -S iwd
 systemctl enable --now iwd
 ```
 
-## Create your user
+`wpa_supplicant` and NetworkManager are alternatives.
+
+## Create a user
 
 ```bash
 useradd -m -G wheel,video,render,input,audio -s /bin/bash yourname
@@ -102,9 +104,10 @@ pacman -S sudo
 visudo   # uncomment: %wheel ALL=(ALL:ALL) ALL
 ```
 
-## Desktop
+## Desktop environment
 
-The image is a console system. Install what you want, for example:
+The image is a console system. Install a desktop environment if desired, for
+example:
 
 ```bash
 pacman -S plasma-meta sddm
@@ -112,19 +115,19 @@ pacman -S plasma-meta sddm
 pacman -S gnome gnome-extra gdm
 ```
 
-On a tablet, rotation, the on-screen keyboard and touch-friendly scaling matter.
-See [Tips and tricks](tips.md).
+On a tablet, display rotation, the on-screen keyboard and touch-friendly
+scaling are relevant. See [Tips and tricks](tips.md).
 
 ## Kernel updates
 
-`pipa-kernel-hooks` rebuilds `boot.img` and flashes it to the active slot when
+`pipa-kernel-hooks` rebuilds `boot.img` and writes it to the active slot when
 the kernel changes.
 
-- Default: the hook tells you and does nothing. Flash manually with
-  `sudo /usr/bin/flashkernel.sh`.
+- Default: the hook reports the change and takes no action. Flash manually
+  with `sudo /usr/bin/flashkernel.sh`.
 - Automatic: `sudo touch /boot/.autoflash`
 - Force a slot: write `a` or `b` into `/boot/.autoflash`
 - Check the active slot: `sudo qbootctl -a`
 
-In dual boot, slot A is Android and slot B is Linux. Forcing `a` writes the
-Linux boot image over Android's, so only do it deliberately.
+In a dual-boot configuration, slot A is Android and slot B is Linux. Forcing
+`a` writes the Linux boot image over Android's, so do it deliberately.

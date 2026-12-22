@@ -1,5 +1,5 @@
 <!DOCTYPE HTML>
-<html lang="en" class="light sidebar-visible" dir="ltr">
+<html lang="en" class="ayu sidebar-visible" dir="ltr">
     <head>
         <!-- Book generated using mdBook -->
         <meta charset="UTF-8">
@@ -34,12 +34,12 @@
         <!-- Provide site root and default themes to javascript -->
         <script>
             const path_to_root = "";
-            const default_light_theme = "light";
-            const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-5dda788d.js";
+            const default_light_theme = "ayu";
+            const default_dark_theme = "ayu";
+            window.path_to_searchindex_js = "searchindex-acb2f2e9.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-7057d7cb.js"></script>
+        <script src="toc-1e3b8fcb.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -77,7 +77,7 @@
             try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
             if (theme === null || theme === undefined) { theme = default_theme; }
             const html = document.documentElement;
-            html.classList.remove('light')
+            html.classList.remove('ayu')
             html.classList.add(theme);
             html.classList.add("js");
         </script>
@@ -185,20 +185,21 @@
 <blockquote>
 <p><strong>Related articles:</strong> <a href="first-boot.html">First boot</a>, <a href="tips.html">Tips and tricks</a></p>
 </blockquote>
-<p>The repository: <a href="https://maakiopus.github.io/pipa-alarm/repo/">https://maakiopus.github.io/pipa-alarm/repo/</a></p>
-<p>Add this to <code>/etc/pacman.conf</code>:</p>
+<p>The repository is served at <a href="https://maakiopus.github.io/pipa-alarm/repo/">https://maakiopus.github.io/pipa-alarm/repo/</a>.</p>
+<p>Add the following section to <code>/etc/pacman.conf</code>:</p>
 <pre><code class="language-ini">[pipa-alarm]
 SigLevel = Optional
 Server = https://maakiopus.github.io/pipa-alarm/repo/
 </code></pre>
-<p>Then refresh:</p>
+<p>Then update the system:</p>
 <pre><code class="language-bash">sudo pacman -Syu
 </code></pre>
 <p><code>-Syu</code>, not <code>-Sy</code>. Syncing only the database and then installing a package is a
-partial upgrade, and that is how Arch systems break.</p>
-<p>The README uses <code>SigLevel = Optional</code>. Treat the repo like any third-party
-source: it can change your system.</p>
-<h2 id="what-is-in-it"><a class="header" href="#what-is-in-it">What is in it</a></h2>
+partial upgrade, which is a common way to break an Arch system.</p>
+<p>The <code>SigLevel</code> is <code>Optional</code>, matching the repository’s current signing setup.
+Treat the repository as any other third-party source: it can change the
+system.</p>
+<h2 id="contents"><a class="header" href="#contents">Contents</a></h2>
 <ul>
 <li><code>linux-pipa</code>, <code>linux-pipa-dev</code>, <code>linux-pipa-headers</code>: kernels and headers</li>
 <li><code>linux-firmware-pipa-*</code>: pipa firmware for adreno, adsp, cdsp, awinic,
@@ -206,20 +207,20 @@ nuvolta, novatek, hexagonfs, slpi and venus</li>
 <li><code>device-xiaomi-pipa</code>: device configuration (ALSA UCM, wireplumber, udev
 rules, sensor services)</li>
 <li><code>pipa-kernel-hooks</code>: pacman hook and <code>flashkernel.sh</code></li>
-<li><code>mkbootimg-pipa</code>, <code>qbootctl</code>: boot image and slot tools</li>
+<li><code>mkbootimg-pipa</code>, <code>qbootctl</code>: boot image and slot utilities</li>
 <li><code>bootmac</code>: Wi-Fi and Bluetooth MAC address handling</li>
 <li><code>swclock-offset</code>: software clock, since pipa’s RTC is not writable</li>
-<li><code>hexagonrpcd</code>, <code>iio-sensor-proxy</code>: sensor/DSP stack</li>
-<li>audio: <code>pipewire</code> and its subpackages, <code>alsa-card-profiles</code>,
-<code>gst-plugin-pipewire</code></li>
-<li>camera: <code>pipa-camera</code>, <code>pipewire-libcamera</code></li>
-<li><code>pipa-orientation</code>, <code>pipa-speakersafetyd</code></li>
-<li><code>qcom-va-driver</code>: hardware video decode</li>
+<li><code>hexagonrpcd</code>, <code>iio-sensor-proxy</code>: sensor and DSP stack</li>
+<li><code>pipewire</code> and its subpackages, <code>alsa-card-profiles</code>, <code>gst-plugin-pipewire</code>:
+audio stack</li>
+<li><code>pipa-camera</code>, <code>pipewire-libcamera</code>: camera stack</li>
+<li><code>pipa-orientation</code></li>
+<li><code>qcom-va-driver</code>: hardware video decoding</li>
 <li><code>bankstown</code></li>
 <li><code>widevine</code>, <code>box64</code>, <code>mangohud-git</code>, <code>llvm-mingw</code></li>
 </ul>
-<p>Something missing or stale? Open an issue on
-<a href="https://github.com/maakiopus/pipa-alarm">pipa-alarm</a> or send a PR to
+<p>For missing or outdated packages, open an issue on
+<a href="https://github.com/maakiopus/pipa-alarm">pipa-alarm</a> or send a pull request to
 <a href="https://github.com/maakiopus/PKGBUILDs-pipa">PKGBUILDs-pipa</a>.</p>
 
                     </main>
@@ -273,6 +274,7 @@ rules, sensor services)</li>
         <script src="book-609e4cb8.js"></script>
 
         <!-- Custom JS scripts -->
+        <script src="theme/pipa-b76070db.js"></script>
 
 
 

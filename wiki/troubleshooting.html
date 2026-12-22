@@ -1,5 +1,5 @@
 <!DOCTYPE HTML>
-<html lang="en" class="light sidebar-visible" dir="ltr">
+<html lang="en" class="ayu sidebar-visible" dir="ltr">
     <head>
         <!-- Book generated using mdBook -->
         <meta charset="UTF-8">
@@ -34,12 +34,12 @@
         <!-- Provide site root and default themes to javascript -->
         <script>
             const path_to_root = "";
-            const default_light_theme = "light";
-            const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-5dda788d.js";
+            const default_light_theme = "ayu";
+            const default_dark_theme = "ayu";
+            window.path_to_searchindex_js = "searchindex-acb2f2e9.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-7057d7cb.js"></script>
+        <script src="toc-1e3b8fcb.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -77,7 +77,7 @@
             try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
             if (theme === null || theme === undefined) { theme = default_theme; }
             const html = document.documentElement;
-            html.classList.remove('light')
+            html.classList.remove('ayu')
             html.classList.add(theme);
             html.classList.add("js");
         </script>
@@ -183,55 +183,57 @@
                     <main>
                         <h1 id="troubleshooting"><a class="header" href="#troubleshooting">Troubleshooting</a></h1>
 <blockquote>
-<p><strong>Related articles:</strong> <a href="hardware.html">Hardware status</a>, <a href="dualboot.html">Dual boot</a>, <a href="tips.html">Tips and tricks</a></p>
+<p><strong>Related articles:</strong> <a href="hardware.html">Hardware support</a>, <a href="dualboot.html">Dual boot</a>, <a href="tips.html">Tips and tricks</a></p>
 </blockquote>
-<p>Fix the simple thing first: boot a current kernel, update your packages, and
-check <code>dmesg</code>.</p>
+<p>Begin with the simple checks: boot a current kernel, update the system, and
+inspect <code>dmesg</code>.</p>
 <h2 id="sensors-stop-working-after-suspend"><a class="header" href="#sensors-stop-working-after-suspend">Sensors stop working after suspend</a></h2>
-<p>The sensor bridge gets confused around suspend/resume. pipa-alarm ships
-<code>pipa-sensor-restart</code> as a system-sleep hook, which handles this. If it still
-breaks, restart the services in this order:</p>
+<p>The sensor stack is stopped and restarted around suspend:
+<code>pipa-sensors-suspend.service</code> stops the bridge, and
+<code>pipa-sensors-resume.service</code> restarts it and <code>iio-sensor-proxy</code>. Sensors return
+on their own. If they do not, restart the services in this order:</p>
 <pre><code class="language-bash">sudo systemctl restart iio-sensor-proxy
 sudo systemctl restart hexagonrpcd-sdsp
 sudo systemctl restart iio-sensor-proxy
 </code></pre>
-<p>Watch the values change:</p>
+<p>To check whether the sensors are producing values:</p>
 <pre><code class="language-bash">monitor-sensor
 </code></pre>
 <h2 id="audio-does-not-work"><a class="header" href="#audio-does-not-work">Audio does not work</a></h2>
 <ul>
-<li>Check that <code>pipewire</code> and <code>wireplumber</code> are running for your user.</li>
-<li><code>pipa-speakersafetyd</code> protects the speakers. Do not disable it to “get more
-volume”.</li>
-<li>Check the ALSA UCM profile: the device config package ships
+<li>Check that <code>pipewire</code> and <code>wireplumber</code> are running for the user.</li>
+<li>The device configuration package provides the ALSA UCM profile
 <code>Xiaomi Pad 6.conf</code>.</li>
-<li><code>alsamixer</code> and <code>pavucontrol</code> show what is actually routed.</li>
+<li><code>alsamixer</code> and <code>pavucontrol</code> display the actual routing.</li>
 </ul>
 <h2 id="bluetooth-does-not-work"><a class="header" href="#bluetooth-does-not-work">Bluetooth does not work</a></h2>
-<p>Make sure <code>bluez</code>, <code>bluez-utils</code> and <code>bootmac</code> are installed and <code>bluetooth</code>
-is enabled:</p>
+<p>Verify that <code>bluez</code>, <code>bluez-utils</code> and <code>bootmac</code> are installed and enable the
+service:</p>
 <pre><code class="language-bash">sudo systemctl enable --now bluetooth
 bluetoothctl
 </code></pre>
 <p>A <code>bluez</code> update has broken Bluetooth on pipa before. Rolling back to an older
-version can help.</p>
-<h2 id="netflixspotify-and-other-drm-services-fail"><a class="header" href="#netflixspotify-and-other-drm-services-fail">Netflix/Spotify and other DRM services fail</a></h2>
-<p>The Widevine CDM is missing for ARM64 Linux. Install it with
+version may help.</p>
+<h2 id="drm-services-netflix-spotify-fail"><a class="header" href="#drm-services-netflix-spotify-fail">DRM services (Netflix, Spotify) fail</a></h2>
+<p>The Widevine CDM is not shipped for ARM64 Linux. Install the <code>widevine</code> package
+from this repository, or use
 <a href="https://github.com/AsahiLinux/widevine-installer">Asahi Linux’ widevine-installer</a>
-or the <code>widevine</code> package from this repo. It only works for Firefox and
-Chromium-based browsers installed as system packages, not Flatpaks.</p>
-<h2 id="gnome-night-light-does-nothing"><a class="header" href="#gnome-night-light-does-nothing">GNOME Night Light does nothing</a></h2>
-<p>There is no color profile for the panel, so the night light has nothing to
-shift. This is a known GNOME limitation on pipa, not a broken setting.</p>
-<h2 id="performance-feels-bad-no-power-profiles"><a class="header" href="#performance-feels-bad-no-power-profiles">Performance feels bad, no power profiles</a></h2>
+where available. Both only affect Firefox and Chromium-based browsers installed
+as system packages, not Flatpaks.</p>
+<h2 id="gnome-night-light-does-not-work"><a class="header" href="#gnome-night-light-does-not-work">GNOME Night Light does not work</a></h2>
+<p>The panel has no color profile, so Night Light has nothing to shift. This is a
+known GNOME limitation on pipa, not an incorrect setting.</p>
+<h2 id="performance-is-poor-and-power-profiles-are-missing"><a class="header" href="#performance-is-poor-and-power-profiles-are-missing">Performance is poor and power profiles are missing</a></h2>
 <p>Install <code>tuned</code> and <code>tuned-ppd</code>.</p>
-<h2 id="gtklibadwaita-apps-glitch-on-new-kernels"><a class="header" href="#gtklibadwaita-apps-glitch-on-new-kernels">GTK/libadwaita apps glitch on new kernels</a></h2>
-<p>Known GTK/GSK issue on kernels newer than 6.19. Force the legacy renderer:</p>
+<h2 id="gtklibadwaita-applications-render-incorrectly-on-new-kernels"><a class="header" href="#gtklibadwaita-applications-render-incorrectly-on-new-kernels">GTK/libadwaita applications render incorrectly on new kernels</a></h2>
+<p>This is a known GTK/GSK issue on kernels newer than 6.19. Force the legacy
+renderer:</p>
 <pre><code class="language-bash">echo "GSK_RENDERER=gl" | sudo tee -a /etc/environment
 </code></pre>
-<p>See the <a href="https://wiki.postmarketos.org/wiki/Xiaomi_Pad_6_(xiaomi-pipa)#GTK_apps_flicker">postmarketOS wiki</a>.</p>
-<h2 id="docker-complains-about-iptables"><a class="header" href="#docker-complains-about-iptables">Docker complains about iptables</a></h2>
-<p>Mostly on Fedora:</p>
+<p>See the
+<a href="https://wiki.postmarketos.org/wiki/Xiaomi_Pad_6_(xiaomi-pipa)#GTK_apps_flicker">postmarketOS wiki</a>.</p>
+<h2 id="docker-reports-missing-iptables"><a class="header" href="#docker-reports-missing-iptables">Docker reports missing iptables</a></h2>
+<p>Mostly observed on Fedora:</p>
 <pre><code class="language-bash">sudo alternatives --set iptables /usr/bin/iptables-nft
 sudo systemctl restart docker
 </code></pre>
@@ -239,18 +241,20 @@ sudo systemctl restart docker
 <p><code>libc++abi: terminating due to uncaught exception ... std::bad_alloc</code> is a
 known platform-tools problem on Windows.</p>
 <ul>
-<li>Use the latest <a href="https://developer.android.com/tools/releases/platform-tools">platform-tools</a>
-from a short path like <code>C:\platform-tools</code></li>
-<li>Open the terminal as administrator</li>
-<li>Try WSL, a Linux VM, or a Linux live USB</li>
-<li>Or use a tool like Uotan Toolbox or web fastboot</li>
+<li>Use the latest
+<a href="https://developer.android.com/tools/releases/platform-tools">platform-tools</a>
+from a short path such as <code>C:\platform-tools</code></li>
+<li>Run the terminal as administrator</li>
+<li>Alternatively use WSL, a Linux virtual machine or a Linux live USB</li>
+<li>GUI alternatives: Uotan Toolbox or web fastboot</li>
 </ul>
-<h2 id="the-tablet-is-stuck-in-fastboot"><a class="header" href="#the-tablet-is-stuck-in-fastboot">The tablet is stuck in fastboot</a></h2>
-<p>You can usually recover without EDL.</p>
+<h2 id="the-device-is-stuck-in-fastboot"><a class="header" href="#the-device-is-stuck-in-fastboot">The device is stuck in fastboot</a></h2>
+<p>Recovery is usually possible without EDL.</p>
 <ol>
 <li>Download the fastboot stock ROM for pipa.</li>
 <li>Extract it and open <code>images/</code>.</li>
-<li>Find <code>gpt_both4.bin</code> for a broken boot-LUN GPT, or <code>gpt_both0.bin</code> to go back to the stock main-LUN table. They are different disks.</li>
+<li>Locate <code>gpt_both4.bin</code> for a broken boot-LUN GPT, or <code>gpt_both0.bin</code> to
+restore the stock main-LUN table. They belong to different disks.</li>
 <li>In fastboot:</li>
 </ol>
 <pre><code class="language-bash">fastboot flash partition:4 gpt_both4.bin
@@ -260,12 +264,22 @@ from a short path like <code>C:\platform-tools</code></li>
 fastboot -w
 </code></pre>
 <p>Then flash the stock ROM with <code>flash_all.sh</code> and boot Android once before
-trying Linux again.</p>
-<p>If that fails, try EDL. See rmuxnet’s
-<a href="https://github.com/PipaDB/Info/blob/main/edl.md">EDL guide</a>.</p>
-<h2 id="nothing-helps"><a class="header" href="#nothing-helps">Nothing helps</a></h2>
+retrying Linux.</p>
+<p>If this fails, use EDL with
+<a href="https://github.com/bkerler/edl">bkerler/edl</a>. The pipa firehose loader is
+device-specific, and EDL may require an authorized Xiaomi service account.</p>
+<h2 id="camera-does-not-work-or-the-preview-is-white"><a class="header" href="#camera-does-not-work-or-the-preview-is-white">Camera does not work or the preview is white</a></h2>
+<ul>
+<li>Verify that the user is in the <code>video</code> group, then log in again.</li>
+<li>List the detected cameras with <code>cam -l</code> (<code>libcamera-tools</code>).</li>
+<li>Ensure that <code>libcamera</code>, <code>pipa-camera</code> and <code>pipewire-libcamera</code> are installed
+and up to date.</li>
+<li>A silent white preview usually indicates a dma-heap permission problem.
+Reinstall <code>pipa-camera</code> so the udev rules are applied, then reboot.</li>
+</ul>
+<h2 id="getting-help"><a class="header" href="#getting-help">Getting help</a></h2>
 <p>Ask in <a href="https://t.me/pipa_mainline">pipa mainline</a> or
-<a href="https://t.me/xiaomi_pipa">xiaomi_pipa</a>. Include the model number, what you
+<a href="https://t.me/xiaomi_pipa">xiaomi_pipa</a>. Include the model number, what was
 flashed, the exact command that failed, and the error text.</p>
 
                     </main>
@@ -319,6 +333,7 @@ flashed, the exact command that failed, and the error text.</p>
         <script src="book-609e4cb8.js"></script>
 
         <!-- Custom JS scripts -->
+        <script src="theme/pipa-b76070db.js"></script>
 
 
 

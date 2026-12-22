@@ -1,5 +1,5 @@
 <!DOCTYPE HTML>
-<html lang="en" class="light sidebar-visible" dir="ltr">
+<html lang="en" class="ayu sidebar-visible" dir="ltr">
     <head>
         <!-- Book generated using mdBook -->
         <meta charset="UTF-8">
@@ -34,12 +34,12 @@
         <!-- Provide site root and default themes to javascript -->
         <script>
             const path_to_root = "";
-            const default_light_theme = "light";
-            const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-5dda788d.js";
+            const default_light_theme = "ayu";
+            const default_dark_theme = "ayu";
+            window.path_to_searchindex_js = "searchindex-acb2f2e9.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-7057d7cb.js"></script>
+        <script src="toc-1e3b8fcb.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -77,7 +77,7 @@
             try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
             if (theme === null || theme === undefined) { theme = default_theme; }
             const html = document.documentElement;
-            html.classList.remove('light')
+            html.classList.remove('ayu')
             html.classList.add(theme);
             html.classList.add("js");
         </script>
@@ -183,59 +183,59 @@
                     <main>
                         <h1 id="dual-boot"><a class="header" href="#dual-boot">Dual boot</a></h1>
 <blockquote>
-<p><strong>Related articles:</strong> <a href="install.html">Install</a>, <a href="troubleshooting.html">Troubleshooting</a></p>
+<p><strong>Related articles:</strong> <a href="install.html">Installation guide</a>, <a href="troubleshooting.html">Troubleshooting</a></p>
 </blockquote>
-<p>Keep Android on slot A and Linux on slot B. You can switch between them from
-either side.</p>
+<p>This page describes a dual-boot configuration in which Android resides on
+slot A and Linux on slot B. Either system can be selected at boot.</p>
 <blockquote>
-<p><strong>Warning:</strong> everything on the tablet gets erased during repartitioning. Back
-up first. If a command fails, stop and ask in
-<a href="https://t.me/pipa_mainline">pipa mainline</a>. Do not reboot “to see what
-happens”.</p>
+<p><strong>Warning:</strong> Repartitioning erases all data on the device. Back up first. If a
+command fails, stop and ask in
+<a href="https://t.me/pipa_mainline">pipa mainline</a>. Do not reboot to see what
+happens.</p>
 </blockquote>
-<h2 id="what-you-need"><a class="header" href="#what-you-need">What you need</a></h2>
+<h2 id="requirements"><a class="header" href="#requirements">Requirements</a></h2>
 <ul>
-<li>Unlocked Xiaomi Pad 6</li>
+<li>Xiaomi Pad 6 with an unlocked bootloader</li>
 <li>Computer with <code>adb</code> and <code>fastboot</code></li>
 <li>USB-C data cable</li>
-<li>A TWRP image that boots on pipa, for example
-<a href="https://t.me/pipa_mainline/27559">this one</a></li>
-<li><code>parted</code> for aarch64, for example <a href="https://t.me/pipa_mainline/27563">this build</a></li>
+<li>TWRP image for pipa and aarch64 <code>parted</code> (see <a href="basics.html#downloads">Downloads</a>)</li>
 <li>The pipa-alarm <code>boot.img</code> and <code>rootfs.img</code></li>
-<li>The stock fastboot ROM for your region, in case you need to start over</li>
+<li>The stock fastboot ROM for the device region, in case recovery is needed</li>
 </ul>
-<h2 id="how-slots-work"><a class="header" href="#how-slots-work">How slots work</a></h2>
+<h2 id="slots"><a class="header" href="#slots">Slots</a></h2>
 <ul>
 <li>Slot A: Android</li>
 <li>Slot B: Linux</li>
 </ul>
 <p>Switching slots:</p>
 <ul>
-<li>From Android (root): the <a href="https://github.com/capntrips/BootControl">Boot Control</a>
-app</li>
+<li>From Android (root): <a href="https://github.com/capntrips/BootControl">Boot Control</a></li>
 <li>From Linux: <code>sudo qbootctl -s a</code> (or <code>b</code>)</li>
-<li>From fastboot on another machine: <code>fastboot set_active a</code> (safest, but needs a
-second device)</li>
+<li>From fastboot on another machine: <code>fastboot set_active a</code> (safest, but
+requires a second device)</li>
 <li>GUI: <a href="https://github.com/khairul169/qbootctrl-gui">QbootControl</a></li>
 </ul>
 <blockquote>
 <p><strong>Warning:</strong> <code>qbootctl</code> and the GUI have bricked devices by corrupting the
-GPT. Prefer <code>fastboot set_active</code>, and keep the stock ROM on hand before
+GPT. Prefer <code>fastboot set_active</code>, and keep the stock ROM available before
 switching.</p>
 </blockquote>
-<p>Turn off Android OTA updates. Android will happily write an update to the
-inactive slot, which is where Linux lives.</p>
+<p>Disable Android OTA updates. Android writes updates to the inactive slot,
+which is where Linux resides.</p>
 <h2 id="1-prepare-android"><a class="header" href="#1-prepare-android">1. Prepare Android</a></h2>
 <ol>
 <li>Enable USB debugging.</li>
-<li>Reboot to bootloader: <strong>Volume Down + Power</strong>.</li>
-<li>Check the device: <code>fastboot devices</code>.</li>
+<li>Reboot to the bootloader: <strong>Volume Down + Power</strong>.</li>
+<li>Verify that the device is detected:</li>
 </ol>
+<pre><code class="language-bash">fastboot devices
+</code></pre>
 <h2 id="2-repartition"><a class="header" href="#2-repartition">2. Repartition</a></h2>
+<p>Run the commands one at a time, in order.</p>
 <h3 id="boot-twrp-temporarily"><a class="header" href="#boot-twrp-temporarily">Boot TWRP temporarily</a></h3>
 <pre><code class="language-bash">fastboot boot boot-rmux.img
 </code></pre>
-<p>Use the actual name of your TWRP file.</p>
+<p>Use the actual filename of the TWRP image.</p>
 <h3 id="push-parted"><a class="header" href="#push-parted">Push parted</a></h3>
 <pre><code class="language-bash">adb push parted /tmp/parted
 adb shell
@@ -244,96 +244,102 @@ adb shell
 <pre><code class="language-bash">chmod +x /tmp/parted
 /tmp/parted /dev/block/sda
 </code></pre>
-<p>You should get a <code>(parted)</code> prompt.</p>
+<p>The prompt changes to <code>(parted)</code>.</p>
 <h3 id="inspect-the-layout"><a class="header" href="#inspect-the-layout">Inspect the layout</a></h3>
 <pre><code class="language-text">print
 </code></pre>
-<p>Look for the partition named <code>userdata</code>. On a stock pipa it is usually the last
-one, often number 34, and it ends near the total disk size.</p>
+<p>Locate the partition named <code>userdata</code>. On a stock pipa it is usually the last
+partition, often number 34, and it ends near the total disk size.</p>
 <p>Example:</p>
 <pre><code class="language-text">Number  Start   End     Size    File system  Name      Flags
 ...
 34      11.1GB  253GB   242GB             userdata
 </code></pre>
-<p>If <code>userdata</code> ends much earlier than the disk size, the tablet was
-repartitioned before. Stop and double-check before changing anything.</p>
-<h3 id="delete-and-recreate"><a class="header" href="#delete-and-recreate">Delete and recreate</a></h3>
-<p>This example assumes <code>userdata</code> is partition 34.</p>
+<p>If <code>userdata</code> ends well before the disk size, the device has been
+repartitioned before. Stop and verify the layout before changing anything.</p>
+<h3 id="delete-and-recreate-the-partitions"><a class="header" href="#delete-and-recreate-the-partitions">Delete and recreate the partitions</a></h3>
+<p>The following example assumes <code>userdata</code> is partition 34.</p>
 <pre><code class="language-text">rm 34
 </code></pre>
-<p>Answer <code>yes</code> to the in-use warning, then <code>ignore</code> when parted says it could not
-tell the kernel about the change. Read the warning first and make sure you are
-deleting the right partition.</p>
-<p>Now create two partitions. Pick a split point, used twice: as the end of
-Android’s <code>userdata</code> and the start of Linux.</p>
+<p>Answer <code>yes</code> to the in-use warning, then <code>ignore</code> when parted reports that the
+kernel could not be informed of the change. Verify that the correct partition
+is being deleted first.</p>
+<p>Choose a split point. It is used twice: as the end of Android’s <code>userdata</code> and
+as the start of the Linux partition.</p>
 <ul>
-<li><code>173GB</code> leaves Linux about 80GB</li>
-<li><code>153GB</code> leaves Linux about 100GB</li>
+<li><code>173GB</code> leaves Linux approximately 80GB</li>
+<li><code>153GB</code> leaves Linux approximately 100GB</li>
 </ul>
 <pre><code class="language-text">mkpart userdata ext4 11.1GB 153GB
 mkpart linux ext4 153GB 253GB
 </code></pre>
-<p>Run these one at a time and check the numbers before pressing Enter. Overlapping
-partitions can erase Android or make the tablet unbootable.</p>
+<p>Run the commands one at a time and check the values before pressing Enter.
+Overlapping partitions can erase Android or make the device unbootable.</p>
 <p>Result:</p>
 <pre><code class="language-text">Number  Start   End     Size    File system  Name
 34      11.1GB  153GB   142GB   ext4
 35      153GB   253GB   100GB   ext4
 </code></pre>
-<h3 id="name-them"><a class="header" href="#name-them">Name them</a></h3>
+<h3 id="name-the-partitions"><a class="header" href="#name-the-partitions">Name the partitions</a></h3>
 <pre><code class="language-text">name 34 userdata
 name 35 linux
 </code></pre>
-<p>The names matter: fastboot finds partitions by name.</p>
-<h3 id="finish"><a class="header" href="#finish">Finish</a></h3>
+<p>Fastboot locates partitions by name, so the names matter.</p>
+<h3 id="exit"><a class="header" href="#exit">Exit</a></h3>
 <pre><code class="language-text">quit
 exit
 adb reboot
 </code></pre>
-<p>Boot Android once to confirm the new layout still works before flashing Linux.</p>
+<p>Boot Android once to confirm that the new layout works before installing
+Linux.</p>
 <h2 id="3-install-linux"><a class="header" href="#3-install-linux">3. Install Linux</a></h2>
-<p>Power off, then <strong>Volume Down + Power</strong>.</p>
+<p>Power off, then hold <strong>Volume Down + Power</strong>.</p>
 <pre><code class="language-bash">fastboot flash boot_b boot.img
 fastboot flash linux rootfs.img
 fastboot erase dtbo_b
 fastboot set_active b
 fastboot reboot
 </code></pre>
-<p><code>linux</code> is the partition name from above. If you named it something else, use
-that name.</p>
-<p><code>set_active b</code> is not optional. Flashing <code>boot_b</code> does not change which slot the
-bootloader boots, so without it the tablet goes back to Android.</p>
-<p>After the reboot the tablet should boot Linux. Check <a href="first-boot.html">First boot</a>
-for the login, filesystem resize and network steps.</p>
-<h2 id="4-restore-android-or-remove-linux"><a class="header" href="#4-restore-android-or-remove-linux">4. Restore Android or remove Linux</a></h2>
-<p>If you want your stock layout back:</p>
+<p><code>linux</code> is the partition name chosen above. If a different name was used,
+substitute it.</p>
+<p><code>set_active b</code> is required. Flashing <code>boot_b</code> does not change which slot the
+bootloader starts.</p>
+<p>After the reboot the device boots Linux. Continue with
+<a href="first-boot.html">First boot</a>.</p>
+<h2 id="4-restore-android"><a class="header" href="#4-restore-android">4. Restore Android</a></h2>
+<p>To return to the stock layout:</p>
 <ol>
 <li>Download and extract the fastboot ROM.</li>
-<li>Go to its <code>images/</code> folder. It contains <code>gpt_both0.bin</code>, the partition table for the main LUN (<code>sda</code>).</li>
+<li>Open its <code>images/</code> directory. It contains <code>gpt_both0.bin</code>, the partition
+table for the main LUN (<code>sda</code>).</li>
 <li>Restore the GPT:</li>
 </ol>
 <pre><code class="language-bash">fastboot flash partition:0 gpt_both0.bin
 </code></pre>
 <ol start="4">
-<li>Wipe userdata so Android does not bootloop on encryption:</li>
+<li>Wipe userdata so that Android does not bootloop on encryption:</li>
 </ol>
 <pre><code class="language-bash">fastboot -w
 </code></pre>
 <ol start="5">
-<li>Run <code>flash_all.sh</code> (<code>flash_all.bat</code> on Windows) from the ROM folder.</li>
+<li>Run <code>flash_all.sh</code> (<code>flash_all.bat</code> on Windows) from the ROM directory.</li>
 </ol>
-<p>That also gives you a clean path to re-locking the bootloader, which needs a
-stock partition table anyway.</p>
-<h2 id="if-switching-slots-bricks-it"><a class="header" href="#if-switching-slots-bricks-it">If switching slots bricks it</a></h2>
-<p><code>qbootctl</code> (and the GUI) can corrupt the GPT table and leave the tablet in a
-fastboot loop. You can usually fix it without EDL:</p>
+<p>This also restores the stock partition table, which is required before
+re-locking the bootloader.</p>
+<h2 id="recovering-a-corrupted-gpt-after-switching-slots"><a class="header" href="#recovering-a-corrupted-gpt-after-switching-slots">Recovering a corrupted GPT after switching slots</a></h2>
+<p><code>qbootctl</code> can corrupt the GPT and leave the device in a fastboot loop. It can
+usually be repaired without EDL:</p>
 <ol>
-<li>Get the fastboot stock ROM and extract it.</li>
-<li>In <code>images/</code>, find <code>gpt_both4.bin</code>. That is the boot LUN’s GPT, a different disk from <code>gpt_both0.bin</code>.</li>
-<li>In fastboot: <code>fastboot flash partition:4 gpt_both4.bin</code></li>
+<li>Download and extract the fastboot stock ROM.</li>
+<li>Open <code>images/</code> and locate <code>gpt_both4.bin</code>. This is the boot LUN’s GPT, a
+different disk from <code>gpt_both0.bin</code>.</li>
+<li>Flash it:</li>
 </ol>
-<p>For deeper recovery, see rmuxnet’s
-<a href="https://github.com/PipaDB/Info/blob/main/edl.md">EDL guide</a>.</p>
+<pre><code class="language-bash">fastboot flash partition:4 gpt_both4.bin
+</code></pre>
+<p>For deeper recovery, use the Qualcomm EDL tools at
+<a href="https://github.com/bkerler/edl">bkerler/edl</a>. The pipa firehose loader is
+device-specific, and EDL may require an authorized Xiaomi service account.</p>
 
                     </main>
 
@@ -386,6 +392,7 @@ fastboot loop. You can usually fix it without EDL:</p>
         <script src="book-609e4cb8.js"></script>
 
         <!-- Custom JS scripts -->
+        <script src="theme/pipa-b76070db.js"></script>
 
 
 

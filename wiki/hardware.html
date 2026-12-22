@@ -1,9 +1,9 @@
 <!DOCTYPE HTML>
-<html lang="en" class="light sidebar-visible" dir="ltr">
+<html lang="en" class="ayu sidebar-visible" dir="ltr">
     <head>
         <!-- Book generated using mdBook -->
         <meta charset="UTF-8">
-        <title>Hardware status - pipa-alarm wiki</title>
+        <title>Hardware support - pipa-alarm wiki</title>
 
 
         <!-- Custom HTML head -->
@@ -34,12 +34,12 @@
         <!-- Provide site root and default themes to javascript -->
         <script>
             const path_to_root = "";
-            const default_light_theme = "light";
-            const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-5dda788d.js";
+            const default_light_theme = "ayu";
+            const default_dark_theme = "ayu";
+            window.path_to_searchindex_js = "searchindex-acb2f2e9.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-7057d7cb.js"></script>
+        <script src="toc-1e3b8fcb.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -77,7 +77,7 @@
             try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
             if (theme === null || theme === undefined) { theme = default_theme; }
             const html = document.documentElement;
-            html.classList.remove('light')
+            html.classList.remove('ayu')
             html.classList.add(theme);
             html.classList.add("js");
         </script>
@@ -181,51 +181,120 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <h1 id="hardware-status"><a class="header" href="#hardware-status">Hardware status</a></h1>
+                        <h1 id="hardware-support"><a class="header" href="#hardware-support">Hardware support</a></h1>
 <blockquote>
-<p><strong>Related articles:</strong> <a href="troubleshooting.html">Troubleshooting</a>, <a href="other-distros.html">Other distros on pipa</a></p>
+<p><strong>Related articles:</strong> <a href="troubleshooting.html">Troubleshooting</a>, <a href="other-distros.html">Other distributions</a></p>
 </blockquote>
-<p>Snapshot of what works on pipa with recent kernels. The exact status depends on
-your kernel, firmware and distro, and it changes often. Check the release notes
-of whatever you install.</p>
+<p>This page summarizes hardware support on pipa. Status depends on the kernel
+and firmware, and changes over time. The camera and audio notes
+below reflect the current packages in
+<a href="https://github.com/maakiopus/PKGBUILDs-pipa">PKGBUILDs-pipa</a>.</p>
+<h2 id="summary"><a class="header" href="#summary">Summary</a></h2>
 <div class="table-wrapper">
 <table>
 <thead>
-<tr><th>Feature</th><th>Status</th><th>Notes</th></tr>
+<tr><th>Subsystem</th><th>Status</th><th>Notes</th></tr>
 </thead>
 <tbody>
-<tr><td>Display</td><td>works</td><td>dual DSI panel</td></tr>
-<tr><td>Brightness</td><td>works</td><td></td></tr>
-<tr><td>Touchscreen</td><td>works</td><td></td></tr>
-<tr><td>GPU</td><td>works</td><td>Freedreno/Adreno</td></tr>
-<tr><td>USB host/client</td><td>works</td><td></td></tr>
-<tr><td>DP alt mode</td><td>works</td><td>video output</td></tr>
-<tr><td>UFS</td><td>works</td><td></td></tr>
-<tr><td>Charging</td><td>works</td><td></td></tr>
-<tr><td>Fast charging</td><td>works</td><td>around 10 W observed</td></tr>
-<tr><td>Battery status</td><td>works</td><td></td></tr>
-<tr><td>Wi-Fi</td><td>works</td><td></td></tr>
-<tr><td>Bluetooth</td><td>works</td><td>service must be enabled</td></tr>
-<tr><td>Speakers</td><td>works</td><td></td></tr>
-<tr><td>Microphone</td><td>works</td><td></td></tr>
-<tr><td>Suspend/sleep</td><td>works</td><td></td></tr>
-<tr><td>Hall sensor</td><td>works</td><td>magnetic cover detection</td></tr>
-<tr><td>Xiaomi keyboard</td><td>works</td><td>NFC does not</td></tr>
-<tr><td>Xiaomi pen</td><td>works</td><td>including charging</td></tr>
-<tr><td>Camera flash</td><td>works</td><td></td></tr>
-<tr><td>Back camera</td><td>partial</td><td>poor quality</td></tr>
-<tr><td>Front camera</td><td>does not work</td><td></td></tr>
-<tr><td>Accelerometer</td><td>works</td><td></td></tr>
-<tr><td>Ambient light</td><td>works</td><td></td></tr>
-<tr><td>Sensors after suspend</td><td>partial</td><td>can take time to come back, sometimes need a service restart</td></tr>
+<tr><td>Display</td><td>Working</td><td>dual DSI panel</td></tr>
+<tr><td>Brightness</td><td>Working</td><td></td></tr>
+<tr><td>Touchscreen</td><td>Working</td><td></td></tr>
+<tr><td>GPU</td><td>Working</td><td>Adreno via Freedreno</td></tr>
+<tr><td>Hardware video decode</td><td>Working</td><td><code>qcom-va-driver</code></td></tr>
+<tr><td>USB host/client</td><td>Working</td><td></td></tr>
+<tr><td>DP alt mode</td><td>Working</td><td>video output</td></tr>
+<tr><td>UFS</td><td>Working</td><td></td></tr>
+<tr><td>Charging</td><td>Working</td><td></td></tr>
+<tr><td>Fast charging</td><td>Working</td><td>approximately 10 W observed</td></tr>
+<tr><td>Battery status</td><td>Working</td><td></td></tr>
+<tr><td>Suspend/sleep</td><td>Working</td><td></td></tr>
+<tr><td>Wi-Fi</td><td>Working</td><td>ath11k</td></tr>
+<tr><td>Bluetooth</td><td>Working</td><td>service must be enabled</td></tr>
+<tr><td>Speakers</td><td>Working</td><td>four channels, stereo presentation</td></tr>
+<tr><td>Microphone</td><td>Working</td><td>top-side microphones</td></tr>
+<tr><td>Rear camera</td><td>Working</td><td>usable, limited quality</td></tr>
+<tr><td>Front camera</td><td>Working</td><td>usable, limited quality</td></tr>
+<tr><td>Camera flash</td><td>Working</td><td>LED and torch</td></tr>
+<tr><td>Accelerometer</td><td>Working</td><td></td></tr>
+<tr><td>Ambient light</td><td>Working</td><td></td></tr>
+<tr><td>Hall sensor</td><td>Working</td><td>magnetic cover detection</td></tr>
+<tr><td>Xiaomi keyboard</td><td>Working</td><td>NFC does not work</td></tr>
+<tr><td>Xiaomi pen</td><td>Working</td><td>including charging</td></tr>
+<tr><td>Sensors after suspend</td><td>Working</td><td>handled by <code>pipa-sensor-restart</code></td></tr>
 </tbody>
 </table>
 </div>
-<p>Legend: works, partial, does not work.</p>
-<p>Sources: <a href="https://rr1111.github.io/pipa-linux-wiki">rr1111’s pipa-linux-wiki</a>,
-the <a href="https://github.com/Neo10e/armtix-xiaomi-pipa">ARMtix guide</a> and the
-<a href="https://wiki.postmarketos.org/wiki/Xiaomi_Pad_6_(xiaomi-pipa)">postmarketOS wiki</a>.
-Take it with a grain of salt, and test on your own device.</p>
+<h2 id="audio"><a class="header" href="#audio">Audio</a></h2>
+<p>The codec drives four speaker channels (<code>FL</code>, <code>FR</code>, <code>RL</code>, <code>RR</code>) over TDM at
+48 kHz, 16-bit. The ALSA UCM profile exposes them as a four-channel <code>Speaker</code>
+device.</p>
+<p>The user does not talk to the raw device. WirePlumber renames it to
+<code>Raw Speaker Device (do not use)</code> and inserts a PipeWire filter chain
+(<code>/usr/share/pipa-audio/pipa-audio.json</code>) that presents a normal stereo sink
+called <code>Pipa Speakers</code>. The chain:</p>
+<ul>
+<li>applies a +18 dB gain stage</li>
+<li>runs loudness compensation and a gentle compressor (2:1)</li>
+<li>limits the output</li>
+<li>widens the stereo image with a mid/side stage (side gain +15%)</li>
+<li>includes a Bankstown bass enhancer, currently bypassed</li>
+<li>duplicates left and right onto the four speaker channels</li>
+</ul>
+<p>Relevant commits in <code>PKGBUILDs-pipa</code>: <code>3f209f21</code> (PipeWire DSP chain and
+four-channel mapping), <code>1c2cc1e6</code> (four-corner routing), <code>e7d988e7</code> (mid/side
+width), <code>36d4817e</code> (gain stage and compressor), <code>ba47ff4b</code> (Bankstown
+bypassed).</p>
+<p>The microphone captures two channels at 44.1 kHz from the top-side microphones.</p>
+<h2 id="camera"><a class="header" href="#camera">Camera</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Component</th><th>Status</th><th>Notes</th></tr>
+</thead>
+<tbody>
+<tr><td>Rear camera</td><td>Working</td><td>OV13B10, autofocus via CN3927 VCM</td></tr>
+<tr><td>Front camera</td><td>Working</td><td>HI846</td></tr>
+<tr><td>Flash and torch</td><td>Working</td><td>PMIC LED, controlled by the app</td></tr>
+<tr><td>Camera application</td><td>Working</td><td><code>pipa-camera-app</code></td></tr>
+</tbody>
+</table>
+</div>
+<p>Both sensors run through libcamera’s software ISP (softISP) on the GPU. The
+<code>libcamera</code> package carries the softISP autofocus patch, GPU statistics, and
+defect pixel correction, which is enabled by default.</p>
+<p><code>pipa-camera</code> installs per-sensor tuning files under
+<code>/usr/share/libcamera/ipa/softisp/</code> (<code>ov13b10.yaml</code>, <code>hi846.yaml</code>) and the udev
+rule for camera permissions. The rear sensor has a calibrated polynomial
+lens-shading correction.</p>
+<p><code>pipa-camera-app</code> is a GTK4 client with photo and video capture, Off/Auto/On/
+Torch flash modes, zoom and manual controls, Fill/Fit viewfinder, and capture
+metadata written to the PNG.</p>
+<p>Image quality is usable but limited. The softISP path is slower and simpler
+than a hardware ISP, low light is noisy, and the front sensor is the weaker of
+the two. This is a limitation of the current software stack.</p>
+<h2 id="connectivity"><a class="header" href="#connectivity">Connectivity</a></h2>
+<p>Wi-Fi uses <code>ath11k</code> with the QCA6391 firmware. <code>bootmac</code> derives stable
+Wi-Fi and Bluetooth MAC addresses from the device serial number.</p>
+<p>Bluetooth works after enabling the service:</p>
+<pre><code class="language-bash">sudo systemctl enable --now bluetooth
+</code></pre>
+<h2 id="power-and-storage"><a class="header" href="#power-and-storage">Power and storage</a></h2>
+<p>Charging and battery reporting work. Fast charging has been measured at
+approximately 10 W. Suspend and resume work, but the sensor stack can need a
+moment or a service restart afterwards. See <a href="troubleshooting.html">Troubleshooting</a>.</p>
+<h2 id="sensors"><a class="header" href="#sensors">Sensors</a></h2>
+<p>The accelerometer, ambient light sensor and hall sensor work through
+<code>hexagonrpcd</code> and <code>iio-sensor-proxy</code>. Around suspend, <code>pipa-sensors-suspend.service</code>
+stops the sensor bridge and <code>pipa-sensors-resume.service</code> restarts it together
+with <code>iio-sensor-proxy</code>. If the sensors remain unavailable, restart the services
+manually.</p>
+<h2 id="additional-sources"><a class="header" href="#additional-sources">Additional sources</a></h2>
+<ul>
+<li><a href="https://github.com/maakiopus/PKGBUILDs-pipa">PKGBUILDs-pipa commit history</a></li>
+<li><a href="https://rr1111.github.io/pipa-linux-wiki">rr1111’s pipa-linux-wiki</a></li>
+<li><a href="https://github.com/Neo10e/armtix-xiaomi-pipa">ARMtix guide</a></li>
+<li><a href="https://wiki.postmarketos.org/wiki/Xiaomi_Pad_6_(xiaomi-pipa)">postmarketOS wiki</a></li>
+</ul>
 
                     </main>
 
@@ -278,6 +347,7 @@ Take it with a grain of salt, and test on your own device.</p>
         <script src="book-609e4cb8.js"></script>
 
         <!-- Custom JS scripts -->
+        <script src="theme/pipa-b76070db.js"></script>
 
 
 

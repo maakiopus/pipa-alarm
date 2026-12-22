@@ -1,21 +1,19 @@
 # Credits
 
-> **Related articles:** [Other distros on pipa](other-distros.md)
+> **Related articles:** [Other distributions](other-distros.md)
 
 This wiki is a rewrite, not original research. The information comes from the
 people below. If you find an error, it is probably mine, not theirs.
 
 ## pipa-alarm
 
-- [maakiopus](https://github.com/maakiopus): repository, packages, images,
-  kernel packaging
 - Everyone who filed issues, sent patches or tested images
+- Neo10e
+- Seyed Danial Movahed
+- JaxTheWolf
+- Wassim
 
 ## Kernel and hardware port
-
-From [rr1111's kernel credit list](https://rr1111.github.io/pipa-linux-wiki/kernel/),
-which points to [TheMojoMan/xiaomi-pipa](https://github.com/TheMojoMan/xiaomi-pipa).
-In no particular order:
 
 - [adomerle](https://github.com/adomerle)
 - [vipaoL](https://github.com/vipaoL)
@@ -29,6 +27,7 @@ In no particular order:
 - [rmuxnet](https://github.com/rmuxnet)
 - nixxiz and nikroks from the pipa Telegram groups
 - the [postmarketOS team](https://postmarketos.org)
+- other contributors to [pipa-mainline/linux](https://github.com/pipa-mainline/linux) and [pipaDB/linux](https://github.com/pipaDB/linux)
 
 ## Documentation sources
 
@@ -42,9 +41,17 @@ In no particular order:
 - The [postmarketOS wiki page for pipa](https://wiki.postmarketos.org/wiki/Xiaomi_Pad_6_(xiaomi-pipa))
 - The [Arch Wiki](https://wiki.archlinux.org/) and
   [Artix Wiki](https://wiki.artixlinux.org/)
-- The [PipaDB EDL guide](https://github.com/PipaDB/Info/blob/main/edl.md) by
-  rmuxnet
+- [bkerler's edl](https://github.com/bkerler/edl) for the Qualcomm EDL tools
 - Serba Serbi Tekno's dual boot video, which the multiboot guide builds on
+
+## Package work
+
+- [DragonEmperor9480](https://github.com/DragonEmperor9480) for the pipa Fedora
+  camera packages, which demonstrated the value of neighbour-based defect pixel
+  correction (ideas only, no code copied)
+- [LSP Plugins](https://lsp-plug.in/) for the LV2 DSP plugins used in the
+  speaker chain
+- [Bankstown](https://chadmed.au/bankstown) by chadmed for the bass enhancer
 
 ## Distro projects
 
