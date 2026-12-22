@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "searchindex-964cc0a6.js";
+            window.path_to_searchindex_js = "searchindex-90b4fba8.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-6e80d0ff.js"></script>
@@ -754,37 +754,40 @@ device tree, panel driver and sensor glue, live in the
 <div class="table-wrapper">
 <table>
 <thead>
-<tr><th>Subsystem</th><th>Status</th><th>Notes</th></tr>
+<tr><th>Subsystem</th><th>Status</th><th>Mainline</th><th>Notes</th></tr>
 </thead>
 <tbody>
-<tr><td>Display</td><td>Working</td><td><code>drm_msm</code> (MDSS/DPU/DSI 7nm PHY) drives the dual-DSI panel; Novatek NT36532 panel driver</td></tr>
-<tr><td>Brightness</td><td>Working</td><td>Kinetic KTZ8866 backlight driver</td></tr>
-<tr><td>Touchscreen and pen</td><td>Working</td><td><code>nt36523-spi</code>; the pen uses the same controller</td></tr>
-<tr><td>GPU</td><td>Working</td><td>Adreno 650 through <code>drm_msm</code>/Freedreno</td></tr>
-<tr><td>Hardware video decode</td><td>Working</td><td>Venus firmware with the <code>qcom-va-driver</code> userspace driver</td></tr>
-<tr><td>USB host/client</td><td>Working</td><td><code>dwc3-qcom</code> plus QMP and QUSB2 PHYs</td></tr>
-<tr><td>DP alt mode</td><td>Partial</td><td>msm DP driver with the QMP combo PHY; output is flaky</td></tr>
-<tr><td>UFS</td><td>Working</td><td><code>ufs_qcom</code> with the QMP UFS PHY</td></tr>
-<tr><td>Charging</td><td>Working</td><td><code>pmic_glink</code> and the <code>qcom_smb5</code> charger</td></tr>
-<tr><td>Fast charging</td><td>Working</td><td>approximately 10 W observed; bq2597x fast-charge controller</td></tr>
-<tr><td>Battery status</td><td>Working</td><td><code>qcom_battmgr</code> and the fuel gauge</td></tr>
-<tr><td>Suspend/sleep</td><td>Working</td><td>s2idle</td></tr>
-<tr><td>Wi-Fi</td><td>Working</td><td><code>ath11k_pci</code>/<code>ath11k</code>; QCA6390-family firmware from the pipa firmware packages</td></tr>
-<tr><td>Bluetooth</td><td>Working</td><td><code>btqca</code> and <code>hci_uart</code>; service must be enabled</td></tr>
-<tr><td>Speakers</td><td>Working</td><td>SM8250 sound card with LPASS/QDSP6, WCD938x codec and AW88261 amplifiers; UCM plus PipeWire DSP chain</td></tr>
-<tr><td>Microphone</td><td>Working</td><td>top-side microphones through the WCD938x codec</td></tr>
-<tr><td>Rear camera</td><td>Working</td><td><code>qcom_camss</code> and <code>i2c_qcom_cci</code>, <code>ov13b10</code> sensor, libcamera softISP, CN3927 VCM autofocus; usable, limited quality</td></tr>
-<tr><td>Front camera</td><td>Working</td><td><code>hi846</code> sensor through the same CAMSS path; usable, limited quality</td></tr>
-<tr><td>Camera flash</td><td>Working</td><td>PMIC <code>white:flash</code> LED, udev rule sets group access</td></tr>
-<tr><td>Accelerometer</td><td>Working</td><td>SSC sensors through ADSP (<code>qcom_q6v5_adsp</code>) and <code>iio-sensor-proxy</code></td></tr>
-<tr><td>Ambient light</td><td>Working</td><td>same sensor stack</td></tr>
-<tr><td>Hall sensor</td><td>Working</td><td>magnetic cover detection</td></tr>
-<tr><td>Xiaomi keyboard</td><td>Working</td><td>USB HID; NFC does not work (the tablet has none, the keyboard case may)</td></tr>
-<tr><td>Xiaomi pen</td><td>Working</td><td>through the touch controller, including charging</td></tr>
-<tr><td>Sensors after suspend</td><td>Working</td><td><code>pipa-sensors-suspend.service</code> stops the bridge; <code>pipa-sensors-resume.service</code> restarts it and <code>iio-sensor-proxy</code></td></tr>
+<tr><td>Display</td><td>Working</td><td>Pipa-specific</td><td><code>drm_msm</code> (MDSS/DPU/DSI 7nm PHY) drives the dual-DSI panel; Novatek NT36532 panel driver</td></tr>
+<tr><td>Brightness</td><td>Working</td><td>Yes</td><td>Kinetic KTZ8866 backlight driver</td></tr>
+<tr><td>Touchscreen and pen</td><td>Working</td><td>Partial</td><td><code>nt36523-spi</code>; the pen uses the same controller</td></tr>
+<tr><td>GPU</td><td>Working</td><td>Yes</td><td>Adreno 650 through <code>drm_msm</code>/Freedreno</td></tr>
+<tr><td>Hardware video decode</td><td>Working</td><td>Partial</td><td>Venus firmware with the <code>qcom-va-driver</code> userspace driver</td></tr>
+<tr><td>USB host/client</td><td>Working</td><td>Yes</td><td><code>dwc3-qcom</code> plus QMP and QUSB2 PHYs</td></tr>
+<tr><td>DP alt mode</td><td>Partial</td><td>Yes</td><td>msm DP driver with the QMP combo PHY; output is flaky</td></tr>
+<tr><td>UFS</td><td>Working</td><td>Yes</td><td><code>ufs_qcom</code> with the QMP UFS PHY</td></tr>
+<tr><td>Charging</td><td>Working</td><td>Yes</td><td><code>pmic_glink</code> and the <code>qcom_smb5</code> charger</td></tr>
+<tr><td>Fast charging</td><td>Working</td><td>Yes</td><td>approximately 10 W observed; bq2597x fast-charge controller</td></tr>
+<tr><td>Battery status</td><td>Working</td><td>Yes</td><td><code>qcom_battmgr</code> and the fuel gauge</td></tr>
+<tr><td>Suspend/sleep</td><td>Working</td><td>Yes</td><td>s2idle</td></tr>
+<tr><td>Wi-Fi</td><td>Working</td><td>Yes</td><td><code>ath11k_pci</code>/<code>ath11k</code>; QCA6390-family firmware from the pipa firmware packages</td></tr>
+<tr><td>Bluetooth</td><td>Working</td><td>Yes</td><td><code>btqca</code> and <code>hci_uart</code>; service must be enabled</td></tr>
+<tr><td>Speakers</td><td>Working</td><td>Partial</td><td>SM8250 sound card with LPASS/QDSP6, WCD938x codec and AW88261 amplifiers; UCM plus PipeWire DSP chain</td></tr>
+<tr><td>Microphone</td><td>Working</td><td>Partial</td><td>top-side microphones through the WCD938x codec</td></tr>
+<tr><td>Rear camera</td><td>Working</td><td>Partial</td><td><code>qcom_camss</code> and <code>i2c_qcom_cci</code>, <code>ov13b10</code> sensor, libcamera softISP, CN3927 VCM autofocus; usable, limited quality</td></tr>
+<tr><td>Front camera</td><td>Working</td><td>Partial</td><td><code>hi846</code> sensor through the same CAMSS path; usable, limited quality</td></tr>
+<tr><td>Camera flash</td><td>Working</td><td>Yes</td><td>PMIC <code>white:flash</code> LED, udev rule sets group access</td></tr>
+<tr><td>Accelerometer</td><td>Working</td><td>Partial</td><td>SSC sensors through ADSP (<code>qcom_q6v5_adsp</code>) and <code>iio-sensor-proxy</code></td></tr>
+<tr><td>Ambient light</td><td>Working</td><td>Partial</td><td>same sensor stack</td></tr>
+<tr><td>Hall sensor</td><td>Working</td><td>Yes</td><td>magnetic cover detection</td></tr>
+<tr><td>Xiaomi keyboard</td><td>Working</td><td>Yes</td><td>USB HID; NFC does not work (the tablet has none, the keyboard case may)</td></tr>
+<tr><td>Xiaomi pen</td><td>Working</td><td>Partial</td><td>through the touch controller, including charging</td></tr>
+<tr><td>Sensors after suspend</td><td>Working</td><td>Partial</td><td><code>pipa-sensors-suspend.service</code> stops the bridge; <code>pipa-sensors-resume.service</code> restarts it and <code>iio-sensor-proxy</code></td></tr>
 </tbody>
 </table>
 </div>
+<p>Mainline: <strong>Yes</strong> means the driver is upstream. <strong>Partial</strong> means upstream
+drivers plus pipa patches or userspace glue. <strong>Pipa-specific</strong> means the driver
+is out-of-tree in the pipa kernel.</p>
 <h2 id="display"><a class="header" href="#display">Display</a></h2>
 <p>pipa ships with one of two panels, CSOT or Tianma. The variant is visible in the kernel command line:</p>
 <pre><code class="language-bash">grep -o 'msm_drm[^ ]*' /proc/cmdline

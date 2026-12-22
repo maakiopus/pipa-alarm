@@ -29,33 +29,37 @@ device tree, panel driver and sensor glue, live in the
 
 ## Summary
 
-| Subsystem | Status | Notes |
-| --------- | ------ | ----- |
-| Display | Working | `drm_msm` (MDSS/DPU/DSI 7nm PHY) drives the dual-DSI panel; Novatek NT36532 panel driver |
-| Brightness | Working | Kinetic KTZ8866 backlight driver |
-| Touchscreen and pen | Working | `nt36523-spi`; the pen uses the same controller |
-| GPU | Working | Adreno 650 through `drm_msm`/Freedreno |
-| Hardware video decode | Working | Venus firmware with the `qcom-va-driver` userspace driver |
-| USB host/client | Working | `dwc3-qcom` plus QMP and QUSB2 PHYs |
-| DP alt mode | Partial | msm DP driver with the QMP combo PHY; output is flaky |
-| UFS | Working | `ufs_qcom` with the QMP UFS PHY |
-| Charging | Working | `pmic_glink` and the `qcom_smb5` charger |
-| Fast charging | Working | approximately 10 W observed; bq2597x fast-charge controller |
-| Battery status | Working | `qcom_battmgr` and the fuel gauge |
-| Suspend/sleep | Working | s2idle |
-| Wi-Fi | Working | `ath11k_pci`/`ath11k`; QCA6390-family firmware from the pipa firmware packages |
-| Bluetooth | Working | `btqca` and `hci_uart`; service must be enabled |
-| Speakers | Working | SM8250 sound card with LPASS/QDSP6, WCD938x codec and AW88261 amplifiers; UCM plus PipeWire DSP chain |
-| Microphone | Working | top-side microphones through the WCD938x codec |
-| Rear camera | Working | `qcom_camss` and `i2c_qcom_cci`, `ov13b10` sensor, libcamera softISP, CN3927 VCM autofocus; usable, limited quality |
-| Front camera | Working | `hi846` sensor through the same CAMSS path; usable, limited quality |
-| Camera flash | Working | PMIC `white:flash` LED, udev rule sets group access |
-| Accelerometer | Working | SSC sensors through ADSP (`qcom_q6v5_adsp`) and `iio-sensor-proxy` |
-| Ambient light | Working | same sensor stack |
-| Hall sensor | Working | magnetic cover detection |
-| Xiaomi keyboard | Working | USB HID; NFC does not work (the tablet has none, the keyboard case may) |
-| Xiaomi pen | Working | through the touch controller, including charging |
-| Sensors after suspend | Working | `pipa-sensors-suspend.service` stops the bridge; `pipa-sensors-resume.service` restarts it and `iio-sensor-proxy` |
+| Subsystem | Status | Mainline | Notes |
+| --------- | ------ | -------- | ----- |
+| Display | Working | Pipa-specific | `drm_msm` (MDSS/DPU/DSI 7nm PHY) drives the dual-DSI panel; Novatek NT36532 panel driver |
+| Brightness | Working | Yes | Kinetic KTZ8866 backlight driver |
+| Touchscreen and pen | Working | Partial | `nt36523-spi`; the pen uses the same controller |
+| GPU | Working | Yes | Adreno 650 through `drm_msm`/Freedreno |
+| Hardware video decode | Working | Partial | Venus firmware with the `qcom-va-driver` userspace driver |
+| USB host/client | Working | Yes | `dwc3-qcom` plus QMP and QUSB2 PHYs |
+| DP alt mode | Partial | Yes | msm DP driver with the QMP combo PHY; output is flaky |
+| UFS | Working | Yes | `ufs_qcom` with the QMP UFS PHY |
+| Charging | Working | Yes | `pmic_glink` and the `qcom_smb5` charger |
+| Fast charging | Working | Yes | approximately 10 W observed; bq2597x fast-charge controller |
+| Battery status | Working | Yes | `qcom_battmgr` and the fuel gauge |
+| Suspend/sleep | Working | Yes | s2idle |
+| Wi-Fi | Working | Yes | `ath11k_pci`/`ath11k`; QCA6390-family firmware from the pipa firmware packages |
+| Bluetooth | Working | Yes | `btqca` and `hci_uart`; service must be enabled |
+| Speakers | Working | Partial | SM8250 sound card with LPASS/QDSP6, WCD938x codec and AW88261 amplifiers; UCM plus PipeWire DSP chain |
+| Microphone | Working | Partial | top-side microphones through the WCD938x codec |
+| Rear camera | Working | Partial | `qcom_camss` and `i2c_qcom_cci`, `ov13b10` sensor, libcamera softISP, CN3927 VCM autofocus; usable, limited quality |
+| Front camera | Working | Partial | `hi846` sensor through the same CAMSS path; usable, limited quality |
+| Camera flash | Working | Yes | PMIC `white:flash` LED, udev rule sets group access |
+| Accelerometer | Working | Partial | SSC sensors through ADSP (`qcom_q6v5_adsp`) and `iio-sensor-proxy` |
+| Ambient light | Working | Partial | same sensor stack |
+| Hall sensor | Working | Yes | magnetic cover detection |
+| Xiaomi keyboard | Working | Yes | USB HID; NFC does not work (the tablet has none, the keyboard case may) |
+| Xiaomi pen | Working | Partial | through the touch controller, including charging |
+| Sensors after suspend | Working | Partial | `pipa-sensors-suspend.service` stops the bridge; `pipa-sensors-resume.service` restarts it and `iio-sensor-proxy` |
+
+Mainline: **Yes** means the driver is upstream. **Partial** means upstream
+drivers plus pipa patches or userspace glue. **Pipa-specific** means the driver
+is out-of-tree in the pipa kernel.
 
 ## Display
 
