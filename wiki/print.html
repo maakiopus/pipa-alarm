@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "searchindex-42194d71.js";
+            window.path_to_searchindex_js = "searchindex-68ecb483.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-1e3b8fcb.js"></script>
@@ -761,17 +761,14 @@ device.</p>
 (<code>/usr/share/pipa-audio/pipa-audio.json</code>) that presents a normal stereo sink
 called <code>Pipa Speakers</code>. The chain:</p>
 <ul>
-<li>applies a +18 dB gain stage</li>
-<li>runs loudness compensation and a gentle compressor (2:1)</li>
-<li>limits the output</li>
+<li>applies a gain stage</li>
+<li>limits and clips the output</li>
 <li>widens the stereo image with a mid/side stage (side gain +15%)</li>
-<li>includes a Bankstown bass enhancer, currently bypassed</li>
 <li>duplicates left and right onto the four speaker channels</li>
 </ul>
 <p>Relevant commits in <code>PKGBUILDs-pipa</code>: <code>3f209f21</code> (PipeWire DSP chain and
 four-channel mapping), <code>1c2cc1e6</code> (four-corner routing), <code>e7d988e7</code> (mid/side
-width), <code>36d4817e</code> (gain stage and compressor), <code>ba47ff4b</code> (Bankstown
-bypassed).</p>
+width).</p>
 <p>The microphone captures two channels at 44.1 kHz from the top-side microphones.</p>
 <h2 id="camera"><a class="header" href="#camera">Camera</a></h2>
 <p>Both sensors run through libcamera’s software ISP (softISP) on the GPU. The

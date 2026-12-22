@@ -54,17 +54,14 @@ The user does not talk to the raw device. WirePlumber renames it to
 (`/usr/share/pipa-audio/pipa-audio.json`) that presents a normal stereo sink
 called `Pipa Speakers`. The chain:
 
-- applies a +18 dB gain stage
-- runs loudness compensation and a gentle compressor (2:1)
-- limits the output
+- applies a gain stage
+- limits and clips the output
 - widens the stereo image with a mid/side stage (side gain +15%)
-- includes a Bankstown bass enhancer, currently bypassed
 - duplicates left and right onto the four speaker channels
 
 Relevant commits in `PKGBUILDs-pipa`: `3f209f21` (PipeWire DSP chain and
 four-channel mapping), `1c2cc1e6` (four-corner routing), `e7d988e7` (mid/side
-width), `36d4817e` (gain stage and compressor), `ba47ff4b` (Bankstown
-bypassed).
+width).
 
 The microphone captures two channels at 44.1 kHz from the top-side microphones.
 
