@@ -29,7 +29,7 @@
         <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
 
         <!-- Custom theme stylesheets -->
-        <link rel="stylesheet" href="theme/pipa-4d38bcc7.css">
+        <link rel="stylesheet" href="theme/pipa-4f1027a8.css">
 
 
         <!-- Provide site root and default themes to javascript -->
@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "searchindex-f511dc1d.js";
+            window.path_to_searchindex_js = "searchindex-e41e99b3.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-6e80d0ff.js"></script>
@@ -189,15 +189,33 @@ package repository and its prebuilt images.</p>
 <li><strong>Images</strong> on the <a href="https://github.com/maakiopus/pipa-alarm/releases">releases page</a>:
 <code>boot.img</code>, <code>rootfs.img.zst</code>, and a combined <code>base.img.zst</code></li>
 </ul>
+<div class="downloads">
+<a href="https://github.com/maakiopus/pipa-alarm/releases/latest">Get Images</a>
+</div>
+
 <p>The material is community-maintained and provided without warranty. An
 incorrect step can render the device unbootable.</p>
-<blockquote>
-<p><strong>Warning:</strong> Your warranty is now void. I am not responsible for bricked
-devices, dead SD cards, thermonuclear war, or you getting fired because the
-alarm app failed. Do some research before flashing. YOU are choosing to make
-these modifications, and if you point the finger at me for messing up your
-device, I will laugh at you.</p>
-</blockquote>
+<h2 id="status"><a class="header" href="#status">Status</a></h2>
+<p>Everything works on the device, with caveats. See
+<a href="#hardware-support">Hardware support</a> for the detailed per-component status.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Feature</th><th>Status</th><th>Notes</th></tr>
+</thead>
+<tbody>
+<tr><td>Display, brightness, GPU</td><td>Working</td><td>Dual-DSI panel, KTZ8866 backlight, Adreno 650</td></tr>
+<tr><td>Wi-Fi, Bluetooth, USB</td><td>Working</td><td><code>ath11k</code>, <code>btqca</code>, <code>dwc3</code></td></tr>
+<tr><td>Charging, battery, storage</td><td>Working</td><td>PMIC glink, fuel gauge, UFS 3.1</td></tr>
+<tr><td>Suspend and resume</td><td>Working</td><td>s2idle</td></tr>
+<tr><td>Touchscreen and pen</td><td>Usable</td><td>NT36523; pen shares the controller</td></tr>
+<tr><td>Speakers and microphone</td><td>Usable</td><td>AW88261 amps, WCD938x codec</td></tr>
+<tr><td>Cameras</td><td>Usable</td><td>OV13B10 and HI846, software ISP, limited quality</td></tr>
+<tr><td>Sensors</td><td>Usable</td><td>SSC through ADSP, <code>iio-sensor-proxy</code></td></tr>
+<tr><td>DisplayPort</td><td>Partial</td><td>Flaky output</td></tr>
+</tbody>
+</table>
+</div>
 <h2 id="installation"><a class="header" href="#installation">Installation</a></h2>
 <ul>
 <li><a href="#before-you-start">Before you start</a></li>
@@ -348,6 +366,13 @@ partition write often is not.</p>
 </blockquote>
 <p>This page describes a single-boot installation of pipa-alarm, replacing
 Android. For a configuration that keeps Android, see <a href="#dual-boot">Dual boot</a>.</p>
+<blockquote>
+<p><strong>Warning:</strong> Your warranty is now void. I am not responsible for bricked
+devices, dead SD cards, thermonuclear war, or you getting fired because the
+alarm app failed. Do some research before flashing. YOU are choosing to make
+these modifications, and if you point the finger at me for messing up your
+device, I will laugh at you.</p>
+</blockquote>
 <h2 id="download-the-images"><a class="header" href="#download-the-images">Download the images</a></h2>
 <p>Download <code>boot.img</code>, <code>rootfs.img.zst</code>, <code>SHA256SUMS</code> and optionally
 <code>base.img.zst</code> from the
@@ -365,6 +390,10 @@ partitions. It is intended for tools that require a disk image.</p>
 rootfs images to their respective partitions.</p>
 </blockquote>
 <h2 id="flash-the-images"><a class="header" href="#flash-the-images">Flash the images</a></h2>
+<blockquote>
+<p><strong>Note:</strong> These steps are for a single-boot installation. To keep Android,
+follow the <a href="#dual-boot">Dual boot</a> steps instead.</p>
+</blockquote>
 <ol>
 <li>Power off the device.</li>
 <li>Hold <strong>Volume Down + Power</strong> until the fastboot screen appears.</li>
@@ -386,13 +415,12 @@ fastboot reboot
 <p><code>boot_ab</code> writes both boot slots, so the active slot does not matter for a
 single-boot installation.</p>
 <blockquote>
-<p><strong>Note:</strong> The first boot takes several minutes. It ends at a console, not a
-desktop. Log in as <code>root</code> with the default password <code>root</code>, then change it.
-See <a href="#first-boot">First boot</a>.</p>
-</blockquote>
-<blockquote>
 <p><strong>Warning:</strong> <code>fastboot flash userdata</code> erases Android and all of its data.</p>
 </blockquote>
+<ol start="5">
+<li>Continue with <a href="#first-boot">First boot</a>. Log in as <code>root</code> with the
+default password <code>root</code>, then change it and finish the setup.</li>
+</ol>
 <h2 id="contents-of-the-image"><a class="header" href="#contents-of-the-image">Contents of the image</a></h2>
 <p>The root filesystem contains Arch Linux ARM and the pipa packages from this
 repository: kernel, firmware, device configuration, audio, camera and sensor
@@ -561,8 +589,7 @@ substitute it.</p>
 bootloader starts.</p>
 <p>After the reboot the device boots Linux. Continue with
 <a href="#first-boot">First boot</a>.</p>
-<h2 id="4-restore-android"><a class="header" href="#4-restore-android">4. Restore Android</a></h2>
-<p>To return to the stock layout:</p>
+<h2 id="4-uninstallgo-back-to-stock-layout"><a class="header" href="#4-uninstallgo-back-to-stock-layout">4. Uninstall/Go back to Stock Layout</a></h2>
 <ol>
 <li>Download and extract the fastboot ROM. Get it from
 <a href="https://xmfirmwareupdater.com/archive/miui/pipa">xmfirmwareupdater</a> or
@@ -666,6 +693,11 @@ example:</p>
 <pre><code class="language-bash">pacman -S plasma-meta sddm
 # or
 pacman -S gnome gnome-extra gdm
+</code></pre>
+<p>Enable the matching display manager so the desktop starts on boot:</p>
+<pre><code class="language-bash">systemctl enable sddm   # KDE Plasma
+# or
+systemctl enable gdm    # GNOME
 </code></pre>
 <p>On a tablet, display rotation, the on-screen keyboard and touch-friendly
 scaling are relevant. See <a href="#tips-and-tricks">Tips and tricks</a>.</p>
@@ -773,9 +805,9 @@ device tree, panel driver and sensor glue, live in the
 <tbody>
 <tr><td>Display</td><td>Working</td><td>Pipa-specific</td><td><code>drm_msm</code> (MDSS/DPU/DSI 7nm PHY) drives the dual-DSI panel; Novatek NT36532 panel driver</td></tr>
 <tr><td>Brightness</td><td>Working</td><td>Yes</td><td>Kinetic KTZ8866 backlight driver</td></tr>
-<tr><td>Touchscreen and pen</td><td>Working</td><td>Partial</td><td><code>nt36523-spi</code>; the pen uses the same controller</td></tr>
+<tr><td>Touchscreen and pen</td><td>Usable</td><td>With patches</td><td><code>nt36523-spi</code>; the pen uses the same controller</td></tr>
 <tr><td>GPU</td><td>Working</td><td>Yes</td><td>Adreno 650 through <code>drm_msm</code>/Freedreno</td></tr>
-<tr><td>Hardware video decode</td><td>Working</td><td>Partial</td><td>Venus firmware with the <code>qcom-va-driver</code> userspace driver</td></tr>
+<tr><td>Hardware video decode</td><td>Usable</td><td>With patches</td><td>Venus firmware with the <code>qcom-va-driver</code> userspace driver</td></tr>
 <tr><td>USB host/client</td><td>Working</td><td>Yes</td><td><code>dwc3-qcom</code> plus QMP and QUSB2 PHYs</td></tr>
 <tr><td>DP alt mode</td><td>Partial</td><td>Yes</td><td>msm DP driver with the QMP combo PHY; output is flaky</td></tr>
 <tr><td>UFS</td><td>Working</td><td>Yes</td><td><code>ufs_qcom</code> with the QMP UFS PHY</td></tr>
@@ -785,23 +817,25 @@ device tree, panel driver and sensor glue, live in the
 <tr><td>Suspend/sleep</td><td>Working</td><td>Yes</td><td>s2idle</td></tr>
 <tr><td>Wi-Fi</td><td>Working</td><td>Yes</td><td><code>ath11k_pci</code>/<code>ath11k</code>; QCA6390-family firmware from the pipa firmware packages</td></tr>
 <tr><td>Bluetooth</td><td>Working</td><td>Yes</td><td><code>btqca</code> and <code>hci_uart</code>; service must be enabled</td></tr>
-<tr><td>Speakers</td><td>Working</td><td>Partial</td><td>SM8250 sound card with LPASS/QDSP6, WCD938x codec and AW88261 amplifiers; UCM plus PipeWire DSP chain</td></tr>
-<tr><td>Microphone</td><td>Working</td><td>Partial</td><td>top-side microphones through the WCD938x codec</td></tr>
-<tr><td>Rear camera</td><td>Working</td><td>Partial</td><td><code>qcom_camss</code> and <code>i2c_qcom_cci</code>, <code>ov13b10</code> sensor, libcamera softISP, CN3927 VCM autofocus; usable, limited quality</td></tr>
-<tr><td>Front camera</td><td>Working</td><td>Partial</td><td><code>hi846</code> sensor through the same CAMSS path; usable, limited quality</td></tr>
+<tr><td>Speakers</td><td>Usable</td><td>With patches</td><td>SM8250 sound card with LPASS/QDSP6, WCD938x codec and AW88261 amplifiers; UCM plus PipeWire DSP chain</td></tr>
+<tr><td>Microphone</td><td>Usable</td><td>With patches</td><td>top-side microphones through the WCD938x codec</td></tr>
+<tr><td>Rear camera</td><td>Usable</td><td>With patches</td><td><code>qcom_camss</code> and <code>i2c_qcom_cci</code>, <code>ov13b10</code> sensor, libcamera softISP, CN3927 VCM autofocus; usable, limited quality</td></tr>
+<tr><td>Front camera</td><td>Usable</td><td>With patches</td><td><code>hi846</code> sensor through the same CAMSS path; usable, limited quality</td></tr>
 <tr><td>Camera flash</td><td>Working</td><td>Yes</td><td>PMIC <code>white:flash</code> LED, udev rule sets group access</td></tr>
-<tr><td>Accelerometer</td><td>Working</td><td>Partial</td><td>SSC sensors through ADSP (<code>qcom_q6v5_adsp</code>) and <code>iio-sensor-proxy</code></td></tr>
-<tr><td>Ambient light</td><td>Working</td><td>Partial</td><td>same sensor stack</td></tr>
+<tr><td>Accelerometer</td><td>Usable</td><td>With patches</td><td>SSC sensors through ADSP (<code>qcom_q6v5_adsp</code>) and <code>iio-sensor-proxy</code></td></tr>
+<tr><td>Ambient light</td><td>Usable</td><td>With patches</td><td>same sensor stack</td></tr>
 <tr><td>Hall sensor</td><td>Working</td><td>Yes</td><td>magnetic cover detection</td></tr>
 <tr><td>Xiaomi keyboard</td><td>Working</td><td>Yes</td><td>USB HID; NFC does not work (the tablet has none, the keyboard case may)</td></tr>
-<tr><td>Xiaomi pen</td><td>Working</td><td>Partial</td><td>through the touch controller, including charging</td></tr>
-<tr><td>Sensors after suspend</td><td>Working</td><td>Partial</td><td><code>pipa-sensors-suspend.service</code> stops the bridge; <code>pipa-sensors-resume.service</code> restarts it and <code>iio-sensor-proxy</code></td></tr>
+<tr><td>Xiaomi pen</td><td>Usable</td><td>With patches</td><td>through the touch controller, including charging</td></tr>
+<tr><td>Sensors after suspend</td><td>Usable</td><td>With patches</td><td><code>pipa-sensors-suspend.service</code> stops the bridge; <code>pipa-sensors-resume.service</code> restarts it and <code>iio-sensor-proxy</code></td></tr>
 </tbody>
 </table>
 </div>
-<p>Mainline: <strong>Yes</strong> means the driver is upstream. <strong>Partial</strong> means upstream
-drivers plus pipa patches or userspace glue. <strong>Pipa-specific</strong> means the driver
-is out-of-tree in the pipa kernel.</p>
+<p>Status: <strong>Working</strong> means no known issues, <strong>Usable</strong> means it works with
+limitations or rough edges, and <strong>Partial</strong> means limited or unreliable.</p>
+<p>Mainline: <strong>Yes</strong> means the driver is upstream. <strong>With patches</strong> means
+upstream drivers plus pipa patches or userspace glue. <strong>Pipa-specific</strong> means
+the driver is out-of-tree in the pipa kernel.</p>
 <h2 id="display"><a class="header" href="#display">Display</a></h2>
 <p>pipa ships with one of two panels, CSOT or Tianma. The variant is visible in the kernel command line:</p>
 <pre><code class="language-bash">grep -o 'msm_drm[^ ]*' /proc/cmdline
@@ -910,8 +944,9 @@ from this repository, or use
 where available. Both only affect Firefox and Chromium-based browsers installed
 as system packages, not Flatpaks.</p>
 <h2 id="gnome-night-light-does-not-work"><a class="header" href="#gnome-night-light-does-not-work">GNOME Night Light does not work</a></h2>
-<p>The panel has no color profile, so Night Light has nothing to shift. This is a
-known GNOME limitation on pipa, not an incorrect setting.</p>
+<p>Fixed in newer GNOME versions. Older releases had nothing to shift the panel
+colour with because it has no colour profile; update GNOME if Night Light is
+still missing.</p>
 <h2 id="performance-is-poor-and-power-profiles-are-missing"><a class="header" href="#performance-is-poor-and-power-profiles-are-missing">Performance is poor and power profiles are missing</a></h2>
 <p>Install <code>tuned</code> and <code>tuned-ppd</code>.</p>
 <h2 id="gtklibadwaita-applications-render-incorrectly-on-new-kernels"><a class="header" href="#gtklibadwaita-applications-render-incorrectly-on-new-kernels">GTK/libadwaita applications render incorrectly on new kernels</a></h2>
@@ -1072,8 +1107,45 @@ sudo systemctl start systemd-zram-setup@zram0.service
 See the
 <a href="https://github.com/Neo10e/armtix-xiaomi-pipa/blob/main/guide/tips-and-tricks.md">ARMtix guide</a>.</p>
 <h2 id="display-rotation-and-touch"><a class="header" href="#display-rotation-and-touch">Display rotation and touch</a></h2>
-<p>KDE Plasma: configure rotation for the login screen under Settings, Login
-Screen, Apply Plasma Settings.</p>
+<p>Landscape is the default. The orientation comes from the kernel command line
+in <code>/boot/cmdline.txt</code>:</p>
+<pre><code>video=DSI-1:panel_orientation=right_side_up
+</code></pre>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Value</th><th>Result</th></tr>
+</thead>
+<tbody>
+<tr><td><code>normal</code></td><td>Portrait</td></tr>
+<tr><td><code>right_side_up</code></td><td>Landscape (default)</td></tr>
+<tr><td><code>left_side_up</code></td><td>Landscape, other direction</td></tr>
+<tr><td><code>upside_down</code></td><td>Upside down</td></tr>
+</tbody>
+</table>
+</div>
+<p>After editing, run <code>sudo flashkernel.sh</code> and reboot.</p>
+<p>The text console is separate: <code>fbcon=rotate:N</code> (0 normal, 1 90°, 2 180°,
+3 270°).</p>
+<p>The login screen follows the same orientation. SDDM runs under Wayland
+(<code>/etc/sddm.conf.d/20-wayland.conf</code>), and its KWin output file
+(<code>/var/lib/sddm/.config/kwinoutputconfig.json</code>) pins the rotation and turns
+auto-rotate off.</p>
+<p>Want portrait? Set <code>panel_orientation=normal</code>, delete that KWin output file,
+and reboot.</p>
+<p>In Plasma, KWin may auto-rotate when a keyboard or mouse is connected. Turn
+off auto-rotate under System Settings, Display and Monitor to keep it fixed.</p>
+<h3 id="kde-plasma"><a class="header" href="#kde-plasma">KDE Plasma</a></h3>
+<p>Configure rotation for the login screen under Settings, Login Screen, Apply
+Plasma Settings.</p>
+<p><a href="https://github.com/itsdestin/openswipe">OpenSwipe</a> adds swipe typing and word
+suggestions to Plasma’s on-screen keyboard. It needs Plasma 6.7 or newer and
+<code>plasma-keyboard</code>. The Arch package is x86_64 only, so on pipa build it from
+source, install the resulting <code>swipe-keyboard</code> package, then enable it inside
+the Plasma session:</p>
+<pre><code class="language-bash">swipe-keyboard enable
+</code></pre>
+<h3 id="gnome"><a class="header" href="#gnome">GNOME</a></h3>
 <p>GNOME extensions useful on a tablet:</p>
 <ul>
 <li><a href="https://github.com/shyzus/gnome-shell-extension-screen-autorotate">Screen Rotation</a>

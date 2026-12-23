@@ -28,7 +28,7 @@
         <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
 
         <!-- Custom theme stylesheets -->
-        <link rel="stylesheet" href="theme/pipa-4d38bcc7.css">
+        <link rel="stylesheet" href="theme/pipa-4f1027a8.css">
 
 
         <!-- Provide site root and default themes to javascript -->
@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "searchindex-f511dc1d.js";
+            window.path_to_searchindex_js = "searchindex-e41e99b3.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-6e80d0ff.js"></script>
@@ -244,6 +244,11 @@ example:</p>
 <pre><code class="language-bash">pacman -S plasma-meta sddm
 # or
 pacman -S gnome gnome-extra gdm
+</code></pre>
+<p>Enable the matching display manager so the desktop starts on boot:</p>
+<pre><code class="language-bash">systemctl enable sddm   # KDE Plasma
+# or
+systemctl enable gdm    # GNOME
 </code></pre>
 <p>On a tablet, display rotation, the on-screen keyboard and touch-friendly
 scaling are relevant. See <a href="tips.html">Tips and tricks</a>.</p>
