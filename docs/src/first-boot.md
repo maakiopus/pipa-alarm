@@ -97,6 +97,14 @@ pacman -S plasma-meta sddm
 pacman -S gnome gnome-extra gdm
 ```
 
+Enable the matching display manager so the desktop starts on boot:
+
+```bash
+systemctl enable sddm   # KDE Plasma
+# or
+systemctl enable gdm    # GNOME
+```
+
 On a tablet, display rotation, the on-screen keyboard and touch-friendly
 scaling are relevant. See [Tips and tricks](tips.md).
 
