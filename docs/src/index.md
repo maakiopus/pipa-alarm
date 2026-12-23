@@ -18,6 +18,14 @@ incorrect step can render the device unbootable.
 Everything works on the device, with caveats. See
 [Hardware support](hardware.md) for the detailed per-component status.
 
+| Status | Meaning |
+|---|---|
+| Working | Works without known issues. |
+| Usable | Works with limitations or rough edges. |
+| Partial | Limited or unreliable. |
+
+Known caveats: DisplayPort output is flaky.
+
 | | |
 |---|---|
 | Device | Xiaomi Pad 6 (`pipa`, Qualcomm SM8250) |
@@ -33,12 +41,6 @@ Everything works on the device, with caveats. See
 <a href="https://github.com/maakiopus/pipa-alarm/releases">rootfs.img.zst</a>
 <a href="https://github.com/maakiopus/pipa-alarm/releases">base.img.zst</a>
 </div>
-
-> **Warning:** Your warranty is now void. I am not responsible for bricked
-> devices, dead SD cards, thermonuclear war, or you getting fired because the
-> alarm app failed. Do some research before flashing. YOU are choosing to make
-> these modifications, and if you point the finger at me for messing up your
-> device, I will laugh at you.
 
 ## Installation
 

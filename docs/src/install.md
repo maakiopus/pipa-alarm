@@ -5,6 +5,12 @@
 This page describes a single-boot installation of pipa-alarm, replacing
 Android. For a configuration that keeps Android, see [Dual boot](dualboot.md).
 
+> **Warning:** Your warranty is now void. I am not responsible for bricked
+> devices, dead SD cards, thermonuclear war, or you getting fired because the
+> alarm app failed. Do some research before flashing. YOU are choosing to make
+> these modifications, and if you point the finger at me for messing up your
+> device, I will laugh at you.
+
 ## Download the images
 
 Download `boot.img`, `rootfs.img.zst`, `SHA256SUMS` and optionally
