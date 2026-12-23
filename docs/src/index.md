@@ -18,17 +18,17 @@ incorrect step can render the device unbootable.
 Everything works on the device, with caveats. See
 [Hardware support](hardware.md) for the detailed per-component status.
 
-| Feature | Status |
-|---|---|
-| Display, brightness, GPU | Working |
-| Wi-Fi, Bluetooth, USB | Working |
-| Charging, battery, storage | Working |
-| Suspend and resume | Working |
-| Touchscreen and pen | Usable |
-| Speakers and microphone | Usable |
-| Cameras | Usable |
-| Sensors | Usable |
-| DisplayPort | Partial (flaky) |
+| Feature | Status | Notes |
+|---|---|---|
+| Display, brightness, GPU | Working | Dual-DSI panel, KTZ8866 backlight, Adreno 650 |
+| Wi-Fi, Bluetooth, USB | Working | `ath11k`, `btqca`, `dwc3` |
+| Charging, battery, storage | Working | PMIC glink, fuel gauge, UFS 3.1 |
+| Suspend and resume | Working | s2idle |
+| Touchscreen and pen | Usable | NT36523; pen shares the controller |
+| Speakers and microphone | Usable | AW88261 amps, WCD938x codec |
+| Cameras | Usable | OV13B10 and HI846, software ISP, limited quality |
+| Sensors | Usable | SSC through ADSP, `iio-sensor-proxy` |
+| DisplayPort | Partial | Flaky output |
 
 ## Downloads
 
