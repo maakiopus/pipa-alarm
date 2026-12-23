@@ -36,10 +36,31 @@ See the
 
 ## Display rotation and touch
 
-The text console is landscape by default (`fbcon=rotate:1` in the kernel
-command line). Change it in `/boot/cmdline.txt` with `fbcon=rotate:N`
-(0 normal, 1 90°, 2 180°, 3 270°). The rotation of a KDE or GNOME session is
-controlled by the desktop, not by the kernel command line.
+The device boots in landscape. The panel orientation is set on the kernel
+command line:
+
+```
+video=DSI-1:panel_orientation=right_side_up
+```
+
+Accepted values are `normal` (portrait), `right_side_up` (landscape, the
+default), `left_side_up` and `upside_down`. Change it in `/boot/cmdline.txt`,
+then rebuild the boot image with `sudo flashkernel.sh` and reboot. The text
+console has its own setting, `fbcon=rotate:N` (0 normal, 1 90°, 2 180°,
+3 270°).
+
+SDDM runs its greeter under `kwin_wayland` (`/etc/sddm.conf.d/20-wayland.conf`
+from `device-xiaomi-pipa`), so the login screen follows the same panel
+orientation. The greeter's KWin output config
+(`/var/lib/sddm/.config/kwinoutputconfig.json`) pins the transform and sets
+`autoRotation` to `Never`.
+
+To go back to portrait: set `panel_orientation=normal` in the command line,
+remove `/var/lib/sddm/.config/kwinoutputconfig.json`, and reboot.
+
+In a Plasma session KWin's auto-rotate policy can override the panel
+orientation when a keyboard or mouse is connected. Turn off auto-rotate under
+System Settings, Display and Monitor if the orientation should stay fixed.
 
 ### KDE Plasma
 
