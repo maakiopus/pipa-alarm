@@ -15,6 +15,9 @@ incorrect step can render the device unbootable.
 
 ## Status
 
+Everything works on the device, with caveats. See
+[Hardware support](hardware.md) for the detailed per-component status.
+
 | | |
 |---|---|
 | Device | Xiaomi Pad 6 (`pipa`, Qualcomm SM8250) |
