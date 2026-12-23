@@ -259,15 +259,25 @@ body {
 
 /* ---------- Downloads ---------- */
 .downloads {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5em 1.8em;
     margin: 1em 0 1.5em;
 }
 
 .downloads a {
-    font-size: 1.6em;
+    display: inline-block;
+    font-size: 1.4em;
     font-weight: bold;
+    padding: 0.5em 1.3em;
+    border: 1px solid var(--links);
+    border-radius: 3px;
+    background: var(--links);
+    color: var(--bg);
+    text-decoration: none;
+}
+
+.downloads a:hover {
+    background: transparent;
+    color: var(--links);
+    text-decoration: none;
 }
 
 /* ---------- Page navigation ---------- */

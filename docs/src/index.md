@@ -33,9 +33,7 @@ Everything works on the device, with caveats. See
 ## Downloads
 
 <div class="downloads">
-<a href="https://github.com/maakiopus/pipa-alarm/releases">boot.img</a>
-<a href="https://github.com/maakiopus/pipa-alarm/releases">rootfs.img.zst</a>
-<a href="https://github.com/maakiopus/pipa-alarm/releases">base.img.zst</a>
+<a href="https://github.com/maakiopus/pipa-alarm/releases/latest">Get Images</a>
 </div>
 
 ## Installation
