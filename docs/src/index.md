@@ -18,21 +18,17 @@ incorrect step can render the device unbootable.
 Everything works on the device, with caveats. See
 [Hardware support](hardware.md) for the detailed per-component status.
 
-| Status | Meaning |
+| Feature | Status |
 |---|---|
-| Working | Works without known issues. |
-| Usable | Works with limitations or rough edges. |
-| Partial | Limited or unreliable. |
-
-Known caveats: DisplayPort output is flaky.
-
-| | |
-|---|---|
-| Device | Xiaomi Pad 6 (`pipa`, Qualcomm SM8250) |
-| Kernel | `linux-pipa` 7.4 |
-| Latest image | <span id="latest-image">base-20261222-133307-78</span> |
-| Packages | [pipa-alarm repository](https://maakiopus.github.io/pipa-alarm/repo/) |
-| Builds | [GitHub Actions](https://github.com/maakiopus/PKGBUILDs-pipa/actions) |
+| Display, brightness, GPU | Working |
+| Wi-Fi, Bluetooth, USB | Working |
+| Charging, battery, storage | Working |
+| Suspend and resume | Working |
+| Touchscreen and pen | Usable |
+| Speakers and microphone | Usable |
+| Cameras | Usable |
+| Sensors | Usable |
+| DisplayPort | Partial (flaky) |
 
 ## Downloads
 
