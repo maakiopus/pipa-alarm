@@ -36,8 +36,52 @@ See the
 
 ## Display rotation and touch
 
-KDE Plasma: configure rotation for the login screen under Settings, Login
-Screen, Apply Plasma Settings.
+Landscape is the default. The orientation comes from the kernel command line
+in `/boot/cmdline.txt`:
+
+```
+video=DSI-1:panel_orientation=right_side_up
+```
+
+| Value | Result |
+|---|---|
+| `normal` | Portrait |
+| `right_side_up` | Landscape (default) |
+| `left_side_up` | Landscape, other direction |
+| `upside_down` | Upside down |
+
+After editing, run `sudo flashkernel.sh` and reboot.
+
+The text console is separate: `fbcon=rotate:N` (0 normal, 1 90°, 2 180°,
+3 270°).
+
+The login screen follows the same orientation. SDDM runs under Wayland
+(`/etc/sddm.conf.d/20-wayland.conf`), and its KWin output file
+(`/var/lib/sddm/.config/kwinoutputconfig.json`) pins the rotation and turns
+auto-rotate off.
+
+Want portrait? Set `panel_orientation=normal`, delete that KWin output file,
+and reboot.
+
+In Plasma, KWin may auto-rotate when a keyboard or mouse is connected. Turn
+off auto-rotate under System Settings, Display and Monitor to keep it fixed.
+
+### KDE Plasma
+
+Configure rotation for the login screen under Settings, Login Screen, Apply
+Plasma Settings.
+
+[OpenSwipe](https://github.com/itsdestin/openswipe) adds swipe typing and word
+suggestions to Plasma's on-screen keyboard. It needs Plasma 6.7 or newer and
+`plasma-keyboard`. The Arch package is x86_64 only, so on pipa build it from
+source, install the resulting `swipe-keyboard` package, then enable it inside
+the Plasma session:
+
+```bash
+swipe-keyboard enable
+```
+
+### GNOME
 
 GNOME extensions useful on a tablet:
 
