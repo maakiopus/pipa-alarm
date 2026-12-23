@@ -28,7 +28,7 @@
         <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
 
         <!-- Custom theme stylesheets -->
-        <link rel="stylesheet" href="theme/pipa-4d38bcc7.css">
+        <link rel="stylesheet" href="theme/pipa-4f1027a8.css">
 
 
         <!-- Provide site root and default themes to javascript -->
@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "searchindex-f511dc1d.js";
+            window.path_to_searchindex_js = "searchindex-e41e99b3.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-6e80d0ff.js"></script>
@@ -221,8 +221,9 @@ from this repository, or use
 where available. Both only affect Firefox and Chromium-based browsers installed
 as system packages, not Flatpaks.</p>
 <h2 id="gnome-night-light-does-not-work"><a class="header" href="#gnome-night-light-does-not-work">GNOME Night Light does not work</a></h2>
-<p>The panel has no color profile, so Night Light has nothing to shift. This is a
-known GNOME limitation on pipa, not an incorrect setting.</p>
+<p>Fixed in newer GNOME versions. Older releases had nothing to shift the panel
+colour with because it has no colour profile; update GNOME if Night Light is
+still missing.</p>
 <h2 id="performance-is-poor-and-power-profiles-are-missing"><a class="header" href="#performance-is-poor-and-power-profiles-are-missing">Performance is poor and power profiles are missing</a></h2>
 <p>Install <code>tuned</code> and <code>tuned-ppd</code>.</p>
 <h2 id="gtklibadwaita-applications-render-incorrectly-on-new-kernels"><a class="header" href="#gtklibadwaita-applications-render-incorrectly-on-new-kernels">GTK/libadwaita applications render incorrectly on new kernels</a></h2>

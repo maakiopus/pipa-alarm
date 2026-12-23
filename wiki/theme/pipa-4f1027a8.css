@@ -257,6 +257,30 @@ body {
     border-radius: 2px;
 }
 
+/* ---------- Downloads ---------- */
+.downloads {
+    margin: 1em 0 1.5em;
+    text-align: center;
+}
+
+.content main .downloads a {
+    display: inline-block;
+    font-size: 1.4em;
+    font-weight: bold;
+    padding: 0.5em 1.3em;
+    border: 1px solid #14866d;
+    border-radius: 3px;
+    background: #14866d;
+    color: #f2f5ea;
+    text-decoration: none;
+}
+
+.content main .downloads a:hover {
+    background: transparent;
+    color: #14866d;
+    text-decoration: none;
+}
+
 /* ---------- Page navigation ---------- */
 .nav-chapters {
     color: var(--links);

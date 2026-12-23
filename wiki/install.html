@@ -28,7 +28,7 @@
         <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
 
         <!-- Custom theme stylesheets -->
-        <link rel="stylesheet" href="theme/pipa-4d38bcc7.css">
+        <link rel="stylesheet" href="theme/pipa-4f1027a8.css">
 
 
         <!-- Provide site root and default themes to javascript -->
@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "searchindex-f511dc1d.js";
+            window.path_to_searchindex_js = "searchindex-e41e99b3.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-6e80d0ff.js"></script>
@@ -187,6 +187,13 @@
 </blockquote>
 <p>This page describes a single-boot installation of pipa-alarm, replacing
 Android. For a configuration that keeps Android, see <a href="dualboot.html">Dual boot</a>.</p>
+<blockquote>
+<p><strong>Warning:</strong> Your warranty is now void. I am not responsible for bricked
+devices, dead SD cards, thermonuclear war, or you getting fired because the
+alarm app failed. Do some research before flashing. YOU are choosing to make
+these modifications, and if you point the finger at me for messing up your
+device, I will laugh at you.</p>
+</blockquote>
 <h2 id="download-the-images"><a class="header" href="#download-the-images">Download the images</a></h2>
 <p>Download <code>boot.img</code>, <code>rootfs.img.zst</code>, <code>SHA256SUMS</code> and optionally
 <code>base.img.zst</code> from the
@@ -204,6 +211,10 @@ partitions. It is intended for tools that require a disk image.</p>
 rootfs images to their respective partitions.</p>
 </blockquote>
 <h2 id="flash-the-images"><a class="header" href="#flash-the-images">Flash the images</a></h2>
+<blockquote>
+<p><strong>Note:</strong> These steps are for a single-boot installation. To keep Android,
+follow the <a href="dualboot.html">Dual boot</a> steps instead.</p>
+</blockquote>
 <ol>
 <li>Power off the device.</li>
 <li>Hold <strong>Volume Down + Power</strong> until the fastboot screen appears.</li>
@@ -225,13 +236,12 @@ fastboot reboot
 <p><code>boot_ab</code> writes both boot slots, so the active slot does not matter for a
 single-boot installation.</p>
 <blockquote>
-<p><strong>Note:</strong> The first boot takes several minutes. It ends at a console, not a
-desktop. Log in as <code>root</code> with the default password <code>root</code>, then change it.
-See <a href="first-boot.html">First boot</a>.</p>
-</blockquote>
-<blockquote>
 <p><strong>Warning:</strong> <code>fastboot flash userdata</code> erases Android and all of its data.</p>
 </blockquote>
+<ol start="5">
+<li>Continue with <a href="first-boot.html">First boot</a>. Log in as <code>root</code> with the
+default password <code>root</code>, then change it and finish the setup.</li>
+</ol>
 <h2 id="contents-of-the-image"><a class="header" href="#contents-of-the-image">Contents of the image</a></h2>
 <p>The root filesystem contains Arch Linux ARM and the pipa packages from this
 repository: kernel, firmware, device configuration, audio, camera and sensor

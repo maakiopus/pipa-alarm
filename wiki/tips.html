@@ -28,7 +28,7 @@
         <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
 
         <!-- Custom theme stylesheets -->
-        <link rel="stylesheet" href="theme/pipa-4d38bcc7.css">
+        <link rel="stylesheet" href="theme/pipa-4f1027a8.css">
 
 
         <!-- Provide site root and default themes to javascript -->
@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "searchindex-f511dc1d.js";
+            window.path_to_searchindex_js = "searchindex-e41e99b3.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-6e80d0ff.js"></script>
@@ -205,8 +205,45 @@ sudo systemctl start systemd-zram-setup@zram0.service
 See the
 <a href="https://github.com/Neo10e/armtix-xiaomi-pipa/blob/main/guide/tips-and-tricks.md">ARMtix guide</a>.</p>
 <h2 id="display-rotation-and-touch"><a class="header" href="#display-rotation-and-touch">Display rotation and touch</a></h2>
-<p>KDE Plasma: configure rotation for the login screen under Settings, Login
-Screen, Apply Plasma Settings.</p>
+<p>Landscape is the default. The orientation comes from the kernel command line
+in <code>/boot/cmdline.txt</code>:</p>
+<pre><code>video=DSI-1:panel_orientation=right_side_up
+</code></pre>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Value</th><th>Result</th></tr>
+</thead>
+<tbody>
+<tr><td><code>normal</code></td><td>Portrait</td></tr>
+<tr><td><code>right_side_up</code></td><td>Landscape (default)</td></tr>
+<tr><td><code>left_side_up</code></td><td>Landscape, other direction</td></tr>
+<tr><td><code>upside_down</code></td><td>Upside down</td></tr>
+</tbody>
+</table>
+</div>
+<p>After editing, run <code>sudo flashkernel.sh</code> and reboot.</p>
+<p>The text console is separate: <code>fbcon=rotate:N</code> (0 normal, 1 90°, 2 180°,
+3 270°).</p>
+<p>The login screen follows the same orientation. SDDM runs under Wayland
+(<code>/etc/sddm.conf.d/20-wayland.conf</code>), and its KWin output file
+(<code>/var/lib/sddm/.config/kwinoutputconfig.json</code>) pins the rotation and turns
+auto-rotate off.</p>
+<p>Want portrait? Set <code>panel_orientation=normal</code>, delete that KWin output file,
+and reboot.</p>
+<p>In Plasma, KWin may auto-rotate when a keyboard or mouse is connected. Turn
+off auto-rotate under System Settings, Display and Monitor to keep it fixed.</p>
+<h3 id="kde-plasma"><a class="header" href="#kde-plasma">KDE Plasma</a></h3>
+<p>Configure rotation for the login screen under Settings, Login Screen, Apply
+Plasma Settings.</p>
+<p><a href="https://github.com/itsdestin/openswipe">OpenSwipe</a> adds swipe typing and word
+suggestions to Plasma’s on-screen keyboard. It needs Plasma 6.7 or newer and
+<code>plasma-keyboard</code>. The Arch package is x86_64 only, so on pipa build it from
+source, install the resulting <code>swipe-keyboard</code> package, then enable it inside
+the Plasma session:</p>
+<pre><code class="language-bash">swipe-keyboard enable
+</code></pre>
+<h3 id="gnome"><a class="header" href="#gnome">GNOME</a></h3>
 <p>GNOME extensions useful on a tablet:</p>
 <ul>
 <li><a href="https://github.com/shyzus/gnome-shell-extension-screen-autorotate">Screen Rotation</a>

@@ -28,7 +28,7 @@
         <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
 
         <!-- Custom theme stylesheets -->
-        <link rel="stylesheet" href="theme/pipa-4d38bcc7.css">
+        <link rel="stylesheet" href="theme/pipa-4f1027a8.css">
 
 
         <!-- Provide site root and default themes to javascript -->
@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "searchindex-f511dc1d.js";
+            window.path_to_searchindex_js = "searchindex-e41e99b3.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-6e80d0ff.js"></script>
@@ -191,15 +191,33 @@ package repository and its prebuilt images.</p>
 <li><strong>Images</strong> on the <a href="https://github.com/maakiopus/pipa-alarm/releases">releases page</a>:
 <code>boot.img</code>, <code>rootfs.img.zst</code>, and a combined <code>base.img.zst</code></li>
 </ul>
+<div class="downloads">
+<a href="https://github.com/maakiopus/pipa-alarm/releases/latest">Get Images</a>
+</div>
+
 <p>The material is community-maintained and provided without warranty. An
 incorrect step can render the device unbootable.</p>
-<blockquote>
-<p><strong>Warning:</strong> Your warranty is now void. I am not responsible for bricked
-devices, dead SD cards, thermonuclear war, or you getting fired because the
-alarm app failed. Do some research before flashing. YOU are choosing to make
-these modifications, and if you point the finger at me for messing up your
-device, I will laugh at you.</p>
-</blockquote>
+<h2 id="status"><a class="header" href="#status">Status</a></h2>
+<p>Everything works on the device, with caveats. See
+<a href="hardware.html">Hardware support</a> for the detailed per-component status.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Feature</th><th>Status</th><th>Notes</th></tr>
+</thead>
+<tbody>
+<tr><td>Display, brightness, GPU</td><td>Working</td><td>Dual-DSI panel, KTZ8866 backlight, Adreno 650</td></tr>
+<tr><td>Wi-Fi, Bluetooth, USB</td><td>Working</td><td><code>ath11k</code>, <code>btqca</code>, <code>dwc3</code></td></tr>
+<tr><td>Charging, battery, storage</td><td>Working</td><td>PMIC glink, fuel gauge, UFS 3.1</td></tr>
+<tr><td>Suspend and resume</td><td>Working</td><td>s2idle</td></tr>
+<tr><td>Touchscreen and pen</td><td>Usable</td><td>NT36523; pen shares the controller</td></tr>
+<tr><td>Speakers and microphone</td><td>Usable</td><td>AW88261 amps, WCD938x codec</td></tr>
+<tr><td>Cameras</td><td>Usable</td><td>OV13B10 and HI846, software ISP, limited quality</td></tr>
+<tr><td>Sensors</td><td>Usable</td><td>SSC through ADSP, <code>iio-sensor-proxy</code></td></tr>
+<tr><td>DisplayPort</td><td>Partial</td><td>Flaky output</td></tr>
+</tbody>
+</table>
+</div>
 <h2 id="installation"><a class="header" href="#installation">Installation</a></h2>
 <ul>
 <li><a href="basics.html">Before you start</a></li>
