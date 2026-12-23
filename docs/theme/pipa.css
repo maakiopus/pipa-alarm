@@ -263,21 +263,21 @@ body {
     text-align: center;
 }
 
-.downloads a {
+.content main .downloads a {
     display: inline-block;
     font-size: 1.4em;
     font-weight: bold;
     padding: 0.5em 1.3em;
-    border: 1px solid #d61f49;
+    border: 1px solid var(--links);
     border-radius: 3px;
-    background: #d61f49;
-    color: #f2f5ea;
+    background: var(--links);
+    color: var(--bg);
     text-decoration: none;
 }
 
-.downloads a:hover {
+.content main .downloads a:hover {
     background: transparent;
-    color: #d61f49;
+    color: var(--links);
     text-decoration: none;
 }
 
