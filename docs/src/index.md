@@ -13,6 +13,24 @@ The project publishes two kinds of artifacts:
 The material is community-maintained and provided without warranty. An
 incorrect step can render the device unbootable.
 
+## Status
+
+| | |
+|---|---|
+| Device | Xiaomi Pad 6 (`pipa`, Qualcomm SM8250) |
+| Kernel | `linux-pipa` 7.4 |
+| Latest image | `base-20261222-133307-78` |
+| Packages | [pipa-alarm repository](https://maakiopus.github.io/pipa-alarm/repo/) |
+| Builds | [GitHub Actions](https://github.com/maakiopus/PKGBUILDs-pipa/actions) |
+
+## Downloads
+
+<div class="downloads">
+<a href="https://github.com/maakiopus/pipa-alarm/releases">boot.img</a>
+<a href="https://github.com/maakiopus/pipa-alarm/releases">rootfs.img.zst</a>
+<a href="https://github.com/maakiopus/pipa-alarm/releases">base.img.zst</a>
+</div>
+
 > **Warning:** Your warranty is now void. I am not responsible for bricked
 > devices, dead SD cards, thermonuclear war, or you getting fired because the
 > alarm app failed. Do some research before flashing. YOU are choosing to make

@@ -36,6 +36,11 @@ See the
 
 ## Display rotation and touch
 
+The text console is landscape by default (`fbcon=rotate:1` in the kernel
+command line). Change it in `/boot/cmdline.txt` with `fbcon=rotate:N`
+(0 normal, 1 90°, 2 180°, 3 270°). The rotation of a KDE or GNOME session is
+controlled by the desktop, not by the kernel command line.
+
 KDE Plasma: configure rotation for the login screen under Settings, Login
 Screen, Apply Plasma Settings.
 
@@ -47,6 +52,18 @@ GNOME extensions useful on a tablet:
   keyboard (remove it if the Enter key gets stuck)
 - [TouchUP](https://github.com/mityax/gnome-extension-touchup) for touch-friendly
   shell elements
+
+## Swipe typing on the Plasma keyboard
+
+[OpenSwipe](https://github.com/itsdestin/openswipe) adds swipe typing and word
+suggestions to Plasma's on-screen keyboard. It needs Plasma 6.7 or newer and
+`plasma-keyboard`. The Arch package is x86_64 only, so on pipa build it from
+source, install the resulting `swipe-keyboard` package, then enable it inside
+the Plasma session:
+
+```bash
+swipe-keyboard enable
+```
 
 ## Power and session management
 

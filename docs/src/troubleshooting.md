@@ -54,8 +54,9 @@ as system packages, not Flatpaks.
 
 ## GNOME Night Light does not work
 
-The panel has no color profile, so Night Light has nothing to shift. This is a
-known GNOME limitation on pipa, not an incorrect setting.
+Fixed in newer GNOME versions. Older releases had nothing to shift the panel
+colour with because it has no colour profile; update GNOME if Night Light is
+still missing.
 
 ## Performance is poor and power profiles are missing
 
