@@ -33,9 +33,9 @@ device tree, panel driver and sensor glue, live in the
 | --------- | ------ | -------- | ----- |
 | Display | Working | Pipa-specific | `drm_msm` (MDSS/DPU/DSI 7nm PHY) drives the dual-DSI panel; Novatek NT36532 panel driver |
 | Brightness | Working | Yes | Kinetic KTZ8866 backlight driver |
-| Touchscreen and pen | Usable | Partial | `nt36523-spi`; the pen uses the same controller |
+| Touchscreen and pen | Usable | With patches | `nt36523-spi`; the pen uses the same controller |
 | GPU | Working | Yes | Adreno 650 through `drm_msm`/Freedreno |
-| Hardware video decode | Usable | Partial | Venus firmware with the `qcom-va-driver` userspace driver |
+| Hardware video decode | Usable | With patches | Venus firmware with the `qcom-va-driver` userspace driver |
 | USB host/client | Working | Yes | `dwc3-qcom` plus QMP and QUSB2 PHYs |
 | DP alt mode | Partial | Yes | msm DP driver with the QMP combo PHY; output is flaky |
 | UFS | Working | Yes | `ufs_qcom` with the QMP UFS PHY |
@@ -45,24 +45,24 @@ device tree, panel driver and sensor glue, live in the
 | Suspend/sleep | Working | Yes | s2idle |
 | Wi-Fi | Working | Yes | `ath11k_pci`/`ath11k`; QCA6390-family firmware from the pipa firmware packages |
 | Bluetooth | Working | Yes | `btqca` and `hci_uart`; service must be enabled |
-| Speakers | Usable | Partial | SM8250 sound card with LPASS/QDSP6, WCD938x codec and AW88261 amplifiers; UCM plus PipeWire DSP chain |
-| Microphone | Usable | Partial | top-side microphones through the WCD938x codec |
-| Rear camera | Usable | Partial | `qcom_camss` and `i2c_qcom_cci`, `ov13b10` sensor, libcamera softISP, CN3927 VCM autofocus; usable, limited quality |
-| Front camera | Usable | Partial | `hi846` sensor through the same CAMSS path; usable, limited quality |
+| Speakers | Usable | With patches | SM8250 sound card with LPASS/QDSP6, WCD938x codec and AW88261 amplifiers; UCM plus PipeWire DSP chain |
+| Microphone | Usable | With patches | top-side microphones through the WCD938x codec |
+| Rear camera | Usable | With patches | `qcom_camss` and `i2c_qcom_cci`, `ov13b10` sensor, libcamera softISP, CN3927 VCM autofocus; usable, limited quality |
+| Front camera | Usable | With patches | `hi846` sensor through the same CAMSS path; usable, limited quality |
 | Camera flash | Working | Yes | PMIC `white:flash` LED, udev rule sets group access |
-| Accelerometer | Usable | Partial | SSC sensors through ADSP (`qcom_q6v5_adsp`) and `iio-sensor-proxy` |
-| Ambient light | Usable | Partial | same sensor stack |
+| Accelerometer | Usable | With patches | SSC sensors through ADSP (`qcom_q6v5_adsp`) and `iio-sensor-proxy` |
+| Ambient light | Usable | With patches | same sensor stack |
 | Hall sensor | Working | Yes | magnetic cover detection |
 | Xiaomi keyboard | Working | Yes | USB HID; NFC does not work (the tablet has none, the keyboard case may) |
-| Xiaomi pen | Usable | Partial | through the touch controller, including charging |
-| Sensors after suspend | Usable | Partial | `pipa-sensors-suspend.service` stops the bridge; `pipa-sensors-resume.service` restarts it and `iio-sensor-proxy` |
+| Xiaomi pen | Usable | With patches | through the touch controller, including charging |
+| Sensors after suspend | Usable | With patches | `pipa-sensors-suspend.service` stops the bridge; `pipa-sensors-resume.service` restarts it and `iio-sensor-proxy` |
 
 Status: **Working** means no known issues, **Usable** means it works with
 limitations or rough edges, and **Partial** means limited or unreliable.
 
-Mainline: **Yes** means the driver is upstream. **Partial** means upstream
-drivers plus pipa patches or userspace glue. **Pipa-specific** means the driver
-is out-of-tree in the pipa kernel.
+Mainline: **Yes** means the driver is upstream. **With patches** means
+upstream drivers plus pipa patches or userspace glue. **Pipa-specific** means
+the driver is out-of-tree in the pipa kernel.
 
 ## Display
 
