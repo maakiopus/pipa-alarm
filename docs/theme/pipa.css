@@ -260,6 +260,7 @@ body {
 /* ---------- Downloads ---------- */
 .downloads {
     margin: 1em 0 1.5em;
+    text-align: center;
 }
 
 .downloads a {
@@ -267,16 +268,16 @@ body {
     font-size: 1.4em;
     font-weight: bold;
     padding: 0.5em 1.3em;
-    border: 1px solid var(--links);
+    border: 1px solid #d61f49;
     border-radius: 3px;
-    background: var(--links);
-    color: var(--bg);
+    background: #d61f49;
+    color: #f2f5ea;
     text-decoration: none;
 }
 
 .downloads a:hover {
     background: transparent;
-    color: var(--links);
+    color: #d61f49;
     text-decoration: none;
 }
 
