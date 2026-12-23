@@ -19,7 +19,7 @@ incorrect step can render the device unbootable.
 |---|---|
 | Device | Xiaomi Pad 6 (`pipa`, Qualcomm SM8250) |
 | Kernel | `linux-pipa` 7.4 |
-| Latest image | `base-20261222-133307-78` |
+| Latest image | <span id="latest-image">base-20261222-133307-78</span> |
 | Packages | [pipa-alarm repository](https://maakiopus.github.io/pipa-alarm/repo/) |
 | Builds | [GitHub Actions](https://github.com/maakiopus/PKGBUILDs-pipa/actions) |
 
