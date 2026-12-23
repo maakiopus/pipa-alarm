@@ -29,6 +29,9 @@ partitions. It is intended for tools that require a disk image.
 
 ## Flash the images
 
+> **Note:** These steps are for a single-boot installation. To keep Android,
+> follow the [Dual boot](dualboot.md) steps instead.
+
 1. Power off the device.
 2. Hold **Volume Down + Power** until the fastboot screen appears.
 3. Verify that the device is detected:
@@ -54,11 +57,10 @@ If fastboot rejects `dtbo`, use `fastboot erase dtbo_ab`.
 `boot_ab` writes both boot slots, so the active slot does not matter for a
 single-boot installation.
 
-> **Note:** The first boot takes several minutes. It ends at a console, not a
-> desktop. Log in as `root` with the default password `root`, then change it.
-> See [First boot](first-boot.md).
-
 > **Warning:** `fastboot flash userdata` erases Android and all of its data.
+
+5. Continue with [First boot](first-boot.md). Log in as `root` with the
+   default password `root`, then change it and finish the setup.
 
 ## Contents of the image
 
