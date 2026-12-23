@@ -41,19 +41,10 @@ command line). Change it in `/boot/cmdline.txt` with `fbcon=rotate:N`
 (0 normal, 1 90°, 2 180°, 3 270°). The rotation of a KDE or GNOME session is
 controlled by the desktop, not by the kernel command line.
 
-KDE Plasma: configure rotation for the login screen under Settings, Login
-Screen, Apply Plasma Settings.
+### KDE Plasma
 
-GNOME extensions useful on a tablet:
-
-- [Screen Rotation](https://github.com/shyzus/gnome-shell-extension-screen-autorotate)
-  for automatic rotation or a manual toggle
-- [GJS OSK](https://github.com/Vishram1123/gjs-osk) for a usable on-screen
-  keyboard (remove it if the Enter key gets stuck)
-- [TouchUP](https://github.com/mityax/gnome-extension-touchup) for touch-friendly
-  shell elements
-
-## Swipe typing on the Plasma keyboard
+Configure rotation for the login screen under Settings, Login Screen, Apply
+Plasma Settings.
 
 [OpenSwipe](https://github.com/itsdestin/openswipe) adds swipe typing and word
 suggestions to Plasma's on-screen keyboard. It needs Plasma 6.7 or newer and
@@ -64,6 +55,17 @@ the Plasma session:
 ```bash
 swipe-keyboard enable
 ```
+
+### GNOME
+
+GNOME extensions useful on a tablet:
+
+- [Screen Rotation](https://github.com/shyzus/gnome-shell-extension-screen-autorotate)
+  for automatic rotation or a manual toggle
+- [GJS OSK](https://github.com/Vishram1123/gjs-osk) for a usable on-screen
+  keyboard (remove it if the Enter key gets stuck)
+- [TouchUP](https://github.com/mityax/gnome-extension-touchup) for touch-friendly
+  shell elements
 
 ## Power and session management
 
