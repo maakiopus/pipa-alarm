@@ -203,9 +203,7 @@ bootloader starts.
 After the reboot the device boots Linux. Continue with
 [First boot](first-boot.md).
 
-## 4. Restore Android
-
-To return to the stock layout:
+## 4. Uninstall/Go back to Stock Layout
 
 1. Download and extract the fastboot ROM. Get it from
    [xmfirmwareupdater](https://xmfirmwareupdater.com/archive/miui/pipa) or
