@@ -10,6 +10,10 @@ The project publishes two kinds of artifacts:
 - **Images** on the [releases page](https://github.com/maakiopus/pipa-alarm/releases):
   `boot.img`, `rootfs.img.zst`, and a combined `base.img.zst`
 
+<div class="downloads">
+<a href="https://github.com/maakiopus/pipa-alarm/releases/latest">Get Images</a>
+</div>
+
 The material is community-maintained and provided without warranty. An
 incorrect step can render the device unbootable.
 
@@ -29,12 +33,6 @@ Everything works on the device, with caveats. See
 | Cameras | Usable | OV13B10 and HI846, software ISP, limited quality |
 | Sensors | Usable | SSC through ADSP, `iio-sensor-proxy` |
 | DisplayPort | Partial | Flaky output |
-
-## Downloads
-
-<div class="downloads">
-<a href="https://github.com/maakiopus/pipa-alarm/releases/latest">Get Images</a>
-</div>
 
 ## Installation
 
