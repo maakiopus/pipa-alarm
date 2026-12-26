@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "searchindex-12f8fa31.js";
+            window.path_to_searchindex_js = "searchindex-8eb692ee.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-6e80d0ff.js"></script>
@@ -222,7 +222,9 @@ in <code>/boot/cmdline.txt</code>:</p>
 </tbody>
 </table>
 </div>
-<p>After editing, run <code>sudo flashkernel.sh</code> and reboot.</p>
+<p>After editing, run <code>sudo flashkernel.sh</code> and reboot. With teto
+(<code>bootloader=teto</code>), that command does not flash a boot slot; teto reads
+<code>/boot/cmdline.txt</code> on the next boot.</p>
 <p>The text console is separate: <code>fbcon=rotate:N</code> (0 normal, 1 90°, 2 180°,
 3 270°).</p>
 <p>The login screen follows the same orientation. SDDM runs under Wayland

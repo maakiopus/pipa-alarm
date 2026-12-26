@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "searchindex-12f8fa31.js";
+            window.path_to_searchindex_js = "searchindex-8eb692ee.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-6e80d0ff.js"></script>
@@ -446,8 +446,9 @@ it needs no extra bootloader and is easy to undo. Other approaches:</p>
 <ul>
 <li>U-Boot as a secondary bootloader, providing UEFI and a boot menu (used by
 Nura/postmarketOS)</li>
-<li>domin746826’s boot selector: <a href="https://t.me/pipa_mainline/57486">https://t.me/pipa_mainline/57486</a></li>
-<li>other bootloaders and selectors discussed in the pipa groups</li>
+<li>teto (<code>teto-boot</code>): bootloader on <code>boot_b</code> with a menu for Android and Linux.
+See <a href="#teto-bootloader">teto bootloader</a> below.</li>
+<li>other bootloaders discussed in the pipa groups</li>
 </ul>
 <blockquote>
 <p><strong>Warning:</strong> Repartitioning erases all data on the device. Back up first. If a
@@ -627,6 +628,35 @@ different disk from <code>gpt_both0.bin</code>.</li>
 <pre><code class="language-bash">fastboot flash partition:4 gpt_both4.bin
 </code></pre>
 <p>For deeper recovery, see <a href="#edl-recovery">EDL recovery</a>.</p>
+<h2 id="teto-bootloader"><a class="header" href="#teto-bootloader">teto bootloader</a></h2>
+<p><code>teto-boot</code> installs the teto menu on <code>boot_b</code>. Android stays on slot A.
+Linux kernels stay in <code>/boot</code> on the <code>arch_rootfs</code> volume. teto reads
+<code>/boot/teto/teto.cfg</code>, then <code>/boot/Image</code>, <code>/boot/initramfs.img</code> and the
+pipa DTB.</p>
+<ol>
+<li>Install the package and confirm <code>/boot/teto/teto.cfg</code> exists:</li>
+</ol>
+<pre><code class="language-bash">sudo pacman -S teto-boot pipa-kernel-hooks
+</code></pre>
+<ol start="2">
+<li>Keep a copy of the current Linux <code>boot.img</code> if slot B still holds it.</li>
+<li>From the tablet, flash teto to <code>boot_b</code>:</li>
+</ol>
+<pre><code class="language-bash">sudo teto-flash-bootloader
+</code></pre>
+<p>Or from fastboot: <code>fastboot flash boot_b /usr/lib/teto-boot/teto_bootloader.img</code></p>
+<ol start="4">
+<li>Set the active slot to <code>_b</code> and reboot. The menu selects Android or Arch
+Linux. A Linux boot adds <code>bootloader=teto</code> to the kernel command line.</li>
+</ol>
+<p>After that, kernel updates refresh <code>/boot/Image</code> and related files.
+<code>flashkernel.sh</code> does not rebuild <code>boot.img</code> and does not write <code>boot_a</code> or
+<code>boot_b</code>, so teto on <code>boot_b</code> stays in place. Edit <code>/boot/cmdline.txt</code> as
+usual; teto reads that file on the next boot.</p>
+<p>Until the first reboot through teto, <code>/proc/cmdline</code> does not contain
+<code>bootloader=teto</code>. In that window <code>flashkernel.sh</code> still uses the slot-flash
+path, so do not run it against <code>boot_b</code> after flashing teto and before
+rebooting.</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="first-boot"><a class="header" href="#first-boot">First boot</a></h1>
 <blockquote>
@@ -704,6 +734,9 @@ with <code>sudo /usr/bin/flashkernel.sh</code>.</li>
 <li>Force a slot: write <code>a</code> or <code>b</code> into <code>/boot/.autoflash</code></li>
 <li>Check the active slot: <code>sudo qbootctl -a</code></li>
 </ul>
+<p>If the system booted through teto (<code>bootloader=teto</code> in <code>/proc/cmdline</code>),
+<code>flashkernel.sh</code> leaves <code>boot_a</code> and <code>boot_b</code> alone and keeps
+<code>/boot/teto/teto.cfg</code> in place. See <a href="#dual-boot">Dual boot</a>.</p>
 <p>The recommended dual-boot layout is Android on slot A and Linux on slot B. In
 that layout, forcing <code>a</code> writes the Linux boot image over Android’s, so do it
 deliberately. Other layouts are possible; check which slot Android uses first.</p>
@@ -750,7 +783,9 @@ and keep a working <code>boot.img</code> to fall back to.</p>
 nuvolta, novatek, hexagonfs, slpi and venus</li>
 <li><code>device-xiaomi-pipa</code>: device configuration (ALSA UCM, wireplumber, udev
 rules, sensor services)</li>
-<li><code>pipa-kernel-hooks</code>: pacman hook and <code>flashkernel.sh</code></li>
+<li><code>pipa-kernel-hooks</code>: pacman hook and <code>flashkernel.sh</code>. With
+<code>bootloader=teto</code> it does not write the boot slot.</li>
+<li><code>teto-boot</code>: optional teto bootloader image for <code>boot_b</code></li>
 <li><code>mkbootimg-pipa</code>, <code>qbootctl</code>: boot image and slot utilities</li>
 <li><code>bootmac</code>: Wi-Fi and Bluetooth MAC address handling</li>
 <li><code>swclock-offset</code>: software clock, since pipa’s RTC is not writable</li>
@@ -1247,7 +1282,9 @@ in <code>/boot/cmdline.txt</code>:</p>
 </tbody>
 </table>
 </div>
-<p>After editing, run <code>sudo flashkernel.sh</code> and reboot.</p>
+<p>After editing, run <code>sudo flashkernel.sh</code> and reboot. With teto
+(<code>bootloader=teto</code>), that command does not flash a boot slot; teto reads
+<code>/boot/cmdline.txt</code> on the next boot.</p>
 <p>The text console is separate: <code>fbcon=rotate:N</code> (0 normal, 1 90°, 2 180°,
 3 270°).</p>
 <p>The login screen follows the same orientation. SDDM runs under Wayland

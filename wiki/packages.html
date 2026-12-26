@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "searchindex-12f8fa31.js";
+            window.path_to_searchindex_js = "searchindex-8eb692ee.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-6e80d0ff.js"></script>
@@ -223,7 +223,9 @@ and keep a working <code>boot.img</code> to fall back to.</p>
 nuvolta, novatek, hexagonfs, slpi and venus</li>
 <li><code>device-xiaomi-pipa</code>: device configuration (ALSA UCM, wireplumber, udev
 rules, sensor services)</li>
-<li><code>pipa-kernel-hooks</code>: pacman hook and <code>flashkernel.sh</code></li>
+<li><code>pipa-kernel-hooks</code>: pacman hook and <code>flashkernel.sh</code>. With
+<code>bootloader=teto</code> it does not write the boot slot.</li>
+<li><code>teto-boot</code>: optional teto bootloader image for <code>boot_b</code></li>
 <li><code>mkbootimg-pipa</code>, <code>qbootctl</code>: boot image and slot utilities</li>
 <li><code>bootmac</code>: Wi-Fi and Bluetooth MAC address handling</li>
 <li><code>swclock-offset</code>: software clock, since pipa’s RTC is not writable</li>
