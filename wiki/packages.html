@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "searchindex-8eb692ee.js";
+            window.path_to_searchindex_js = "searchindex-58ed9008.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-6e80d0ff.js"></script>
@@ -205,9 +205,8 @@ sudo pacman-key --lsign-key EE38C665B60ABB17D5C225E66609F7308409D3AF
 </code></pre>
 <p><code>-Syu</code>, not <code>-Sy</code>. Syncing only the database and then installing a package is a
 partial upgrade, which is a common way to break an Arch system.</p>
-<p>The <code>SigLevel</code> is <code>Optional</code>, matching the repository’s current signing setup.
-Treat the repository as any other third-party source: it can change the
-system.</p>
+<p>The repository is signed (<code>SigLevel = Required DatabaseRequired</code>). Treat it as
+any other third-party source: it can change the system.</p>
 <blockquote>
 <p><strong>Warning:</strong> Some packages are highly device-specific, especially the
 kernels (<code>linux-pipa</code>, <code>linux-pipa-dev</code>) and the firmware packages.
@@ -236,7 +235,13 @@ audio stack</li>
 <li><code>pipa-orientation</code></li>
 <li><code>qcom-va-driver</code>: hardware video decoding</li>
 <li><code>bankstown</code></li>
-<li><code>widevine</code>, <code>box64</code>, <code>mangohud-git</code>, <code>llvm-mingw</code></li>
+<li><code>widevine</code>, <code>box64</code>, <code>mangohud</code>, <code>mangohud-git</code>, <code>llvm-mingw</code></li>
+<li><code>mesa-pipa</code>, <code>turnip-pipa</code>, <code>gamescope</code>: GPU drivers and SteamOS session compositor</li>
+<li><code>fex-emu</code>, <code>fex-rootfs</code>: FEX x86/x86-64 emulator and x86_64 Arch rootfs</li>
+<li><code>steam</code>, <code>steam-game-launch</code>: native ARM64 Steam client installer/launcher and
+per-game launch wrapper</li>
+<li><code>proton-ge</code>, <code>proton-cachyos</code>, <code>proton-arm</code>: ARM64 Proton compatibility tools
+and ARM Proton plumbing</li>
 </ul>
 <p>For missing or outdated packages, open an issue on
 <a href="https://github.com/maakiopus/PKGBUILDs-pipa">PKGBUILDs-pipa</a> or send a pull request to

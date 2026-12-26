@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "searchindex-8eb692ee.js";
+            window.path_to_searchindex_js = "searchindex-58ed9008.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-6e80d0ff.js"></script>
@@ -188,13 +188,14 @@
 <p>This guide uses the recommended layout: Android on slot A and Linux on slot B.
 Either system can be selected at boot. If your slots are swapped, adjust the
 slot letters in the commands below.</p>
-<p>There are other ways to dual boot. This guide uses the A/B slot method because
-it needs no extra bootloader and is easy to undo. Other approaches:</p>
+<p>This guide first installs Linux on slot B, so you can switch between Android
+and Linux with <code>fastboot set_active</code>. The optional teto boot menu is recommended
+if you want to choose an OS at every boot without switching slots.</p>
 <ul>
 <li>U-Boot as a secondary bootloader, providing UEFI and a boot menu (used by
 Nura/postmarketOS)</li>
-<li>teto (<code>teto-boot</code>): bootloader on <code>boot_b</code> with a menu for Android and Linux.
-See <a href="#teto-bootloader">teto bootloader</a> below.</li>
+<li>teto (<code>teto-boot</code>): recommended boot menu for Android and Linux. See
+<a href="#4-add-the-teto-boot-menu-recommended">Add the teto boot menu</a>.</li>
 <li>other bootloaders discussed in the pipa groups</li>
 </ul>
 <blockquote>
@@ -259,8 +260,10 @@ adb shell
 <h3 id="inspect-the-layout"><a class="header" href="#inspect-the-layout">Inspect the layout</a></h3>
 <pre><code class="language-text">print
 </code></pre>
-<p>Locate the partition named <code>userdata</code>. On a stock pipa it is usually the last
-partition, often number 34, and it ends near the total disk size.</p>
+<p>Locate the partition named <code>userdata</code>. On a stock pipa it is usually partition
+34, starting at <code>11.1GB</code> and ending near the disk size (<code>253GB</code> in the example).
+Record its number, start, and end. Stop if these original values differ; do not
+apply the example commands to a different layout.</p>
 <p>Example:</p>
 <pre><code class="language-text">Number  Start   End     Size    File system  Name      Flags
 ...
@@ -269,23 +272,23 @@ partition, often number 34, and it ends near the total disk size.</p>
 <p>If <code>userdata</code> ends well before the disk size, the device has been
 repartitioned before. Stop and verify the layout before changing anything.</p>
 <h3 id="delete-and-recreate-the-partitions"><a class="header" href="#delete-and-recreate-the-partitions">Delete and recreate the partitions</a></h3>
-<p>The following example assumes <code>userdata</code> is partition 34.</p>
+<p>Only continue if the original <code>userdata</code> partition is number 34 and its
+boundaries match the reference layout above. The new split point below is a
+separate choice.</p>
 <pre><code class="language-text">rm 34
 </code></pre>
 <p>Answer <code>yes</code> to the in-use warning, then <code>ignore</code> when parted reports that the
 kernel could not be informed of the change. Verify that the correct partition
 is being deleted first.</p>
-<p>Choose a split point. It is used twice: as the end of Android’s <code>userdata</code> and
-as the start of the Linux partition.</p>
-<ul>
-<li><code>173GB</code> leaves Linux approximately 80GB</li>
-<li><code>153GB</code> leaves Linux approximately 100GB</li>
-</ul>
+<p>Choose a split point. It becomes both the end of Android’s <code>userdata</code> and the
+start of Linux. The example uses <code>153GB</code> (about 100GB for Linux). To leave Linux
+about 80GB instead, replace both <code>153GB</code> values below with <code>173GB</code>.</p>
 <pre><code class="language-text">mkpart userdata ext4 11.1GB 153GB
 mkpart linux ext4 153GB 253GB
 </code></pre>
-<p>Run the commands one at a time and check the values before pressing Enter.
-Overlapping partitions can erase Android or make the device unbootable.</p>
+<p>Run these commands one at a time after confirming the original partition number
+and boundaries match. Check the new values before pressing Enter; overlapping
+partitions can erase Android or make the device unbootable.</p>
 <p>Result:</p>
 <pre><code class="language-text">Number  Start   End     Size    File system  Name
 34      11.1GB  153GB   142GB   ext4
@@ -332,28 +335,31 @@ fastboot reboot
 substitute it.</p>
 <p><code>set_active b</code> is required. Flashing <code>boot_b</code> does not change which slot the
 bootloader starts.</p>
-<p>After the reboot the device boots Linux. Continue with
-<a href="first-boot.html">First boot</a>.</p>
-<h2 id="4-restore-android"><a class="header" href="#4-restore-android">4. Restore Android</a></h2>
+<p>After the reboot, the device starts Linux directly. Complete
+<a href="first-boot.html">First boot</a> before adding the recommended teto boot menu.</p>
+<h2 id="4-add-the-teto-boot-menu-recommended"><a class="header" href="#4-add-the-teto-boot-menu-recommended">4. Add the teto boot menu (recommended)</a></h2>
+<p>For dual-boot setups, install teto after completing
+<a href="first-boot.html#6-add-the-teto-boot-menu-recommended-dual-boot-only">First boot</a>.
+It adds a menu for choosing Android or Linux at boot.</p>
+<h2 id="5-reverting-to-stock"><a class="header" href="#5-reverting-to-stock">5. Reverting to Stock</a></h2>
+<blockquote>
+<p><strong>Warning:</strong> This restores the stock partition layout and erases all data,
+including Linux. Continue only if you intend to remove the Linux split.</p>
+</blockquote>
 <p>To return to the stock layout:</p>
 <ol>
 <li>Download and extract the fastboot ROM. Get it from
 <a href="https://xmfirmwareupdater.com/archive/miui/pipa">xmfirmwareupdater</a> or
 <a href="https://miuirom.org/tablets/xiaomi-pad-6">miuirom.org</a>.</li>
-<li>Open its <code>images/</code> directory. It contains <code>gpt_both0.bin</code>, the partition
-table for the main LUN (<code>sda</code>).</li>
-<li>Restore the GPT:</li>
+<li>From the extracted ROM root, run:</li>
 </ol>
-<pre><code class="language-bash">fastboot flash partition:0 gpt_both0.bin
+<pre><code class="language-bash">cd images
+fastboot flash partition:0 gpt_both0.bin
+cd ..
+fastboot -w
+./flash_all.sh
 </code></pre>
-<ol start="4">
-<li>Wipe userdata so that Android does not bootloop on encryption:</li>
-</ol>
-<pre><code class="language-bash">fastboot -w
-</code></pre>
-<ol start="5">
-<li>Run <code>flash_all.sh</code> (<code>flash_all.bat</code> on Windows) from the ROM directory.</li>
-</ol>
+<p>On Windows, run <code>flash_all.bat</code> from the ROM root instead.</p>
 <p>This also restores the stock partition table, which is required before
 re-locking the bootloader.</p>
 <h2 id="recovering-a-corrupted-gpt-after-switching-slots"><a class="header" href="#recovering-a-corrupted-gpt-after-switching-slots">Recovering a corrupted GPT after switching slots</a></h2>
@@ -375,35 +381,6 @@ different disk from <code>gpt_both0.bin</code>.</li>
 <pre><code class="language-bash">fastboot flash partition:4 gpt_both4.bin
 </code></pre>
 <p>For deeper recovery, see <a href="edl.html">EDL recovery</a>.</p>
-<h2 id="teto-bootloader"><a class="header" href="#teto-bootloader">teto bootloader</a></h2>
-<p><code>teto-boot</code> installs the teto menu on <code>boot_b</code>. Android stays on slot A.
-Linux kernels stay in <code>/boot</code> on the <code>arch_rootfs</code> volume. teto reads
-<code>/boot/teto/teto.cfg</code>, then <code>/boot/Image</code>, <code>/boot/initramfs.img</code> and the
-pipa DTB.</p>
-<ol>
-<li>Install the package and confirm <code>/boot/teto/teto.cfg</code> exists:</li>
-</ol>
-<pre><code class="language-bash">sudo pacman -S teto-boot pipa-kernel-hooks
-</code></pre>
-<ol start="2">
-<li>Keep a copy of the current Linux <code>boot.img</code> if slot B still holds it.</li>
-<li>From the tablet, flash teto to <code>boot_b</code>:</li>
-</ol>
-<pre><code class="language-bash">sudo teto-flash-bootloader
-</code></pre>
-<p>Or from fastboot: <code>fastboot flash boot_b /usr/lib/teto-boot/teto_bootloader.img</code></p>
-<ol start="4">
-<li>Set the active slot to <code>_b</code> and reboot. The menu selects Android or Arch
-Linux. A Linux boot adds <code>bootloader=teto</code> to the kernel command line.</li>
-</ol>
-<p>After that, kernel updates refresh <code>/boot/Image</code> and related files.
-<code>flashkernel.sh</code> does not rebuild <code>boot.img</code> and does not write <code>boot_a</code> or
-<code>boot_b</code>, so teto on <code>boot_b</code> stays in place. Edit <code>/boot/cmdline.txt</code> as
-usual; teto reads that file on the next boot.</p>
-<p>Until the first reboot through teto, <code>/proc/cmdline</code> does not contain
-<code>bootloader=teto</code>. In that window <code>flashkernel.sh</code> still uses the slot-flash
-path, so do not run it against <code>boot_b</code> after flashing teto and before
-rebooting.</p>
 
                     </main>
 

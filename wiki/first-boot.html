@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "searchindex-8eb692ee.js";
+            window.path_to_searchindex_js = "searchindex-58ed9008.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-6e80d0ff.js"></script>
@@ -189,18 +189,18 @@
 <p><strong>Note:</strong> The image boots with a default root account: user <code>root</code>, password
 <code>root</code>. Change it right after the first login.</p>
 </blockquote>
-<h2 id="log-in"><a class="header" href="#log-in">Log in</a></h2>
+<h2 id="1-log-in"><a class="header" href="#1-log-in">1. Log in</a></h2>
 <p>Connect a USB keyboard (or the Xiaomi keyboard) and boot. A getty is started on
 <code>tty1</code>. Log in as <code>root</code> with the password <code>root</code>, then change it:</p>
 <pre><code class="language-bash">passwd
 </code></pre>
 <p>The <code>alarm</code> account is locked.</p>
-<h2 id="grow-the-root-filesystem"><a class="header" href="#grow-the-root-filesystem">Grow the root filesystem</a></h2>
+<h2 id="2-grow-the-root-filesystem"><a class="header" href="#2-grow-the-root-filesystem">2. Grow the root filesystem</a></h2>
 <p>The image is smaller than the partition. Resize it once:</p>
 <pre><code class="language-bash">resize2fs /dev/disk/by-label/arch_rootfs
 df -h /
 </code></pre>
-<h2 id="network"><a class="header" href="#network">Network</a></h2>
+<h2 id="3-network"><a class="header" href="#3-network">3. Network</a></h2>
 <p>NetworkManager is preinstalled. Use <code>nmtui</code> for network configuration:</p>
 <pre><code class="language-bash">systemctl enable --now NetworkManager
 nmtui
@@ -215,7 +215,7 @@ USB tethering from an Android phone:</p>
 ping -c1 1.1.1.1
 </code></pre>
 <p>Stop <code>dhcpcd</code> before starting NetworkManager: <code>systemctl disable --now dhcpcd</code>.</p>
-<h2 id="time"><a class="header" href="#time">Time</a></h2>
+<h2 id="4-set-the-time"><a class="header" href="#4-set-the-time">4. Set the time</a></h2>
 <p>pipa’s RTC is not writable, so the image uses <code>swclock-offset</code>. After the first
 network connection, wait approximately 15 seconds for NTP to set the clock.</p>
 <p>To set the clock manually:</p>
@@ -225,20 +225,58 @@ sudo timedatectl set-ntp true
 </code></pre>
 <p><code>timedatectl</code> shows the current time, time zone and NTP state. pacman rejects an
 obviously incorrect date.</p>
-<h2 id="keyring-and-update"><a class="header" href="#keyring-and-update">Keyring and update</a></h2>
+<h2 id="5-initialize-the-keyring-and-update"><a class="header" href="#5-initialize-the-keyring-and-update">5. Initialize the keyring and update</a></h2>
 <pre><code class="language-bash">pacman-key --init
 pacman-key --populate archlinuxarm
 pacman -Syu
 </code></pre>
 <p>The base image already includes the pipa-alarm repository in
 <code>/etc/pacman.conf</code>.</p>
-<h2 id="create-a-user"><a class="header" href="#create-a-user">Create a user</a></h2>
+<h2 id="6-add-the-teto-boot-menu-recommended-dual-boot-only"><a class="header" href="#6-add-the-teto-boot-menu-recommended-dual-boot-only">6. Add the teto boot menu (recommended, dual-boot only)</a></h2>
+<p>If you installed Linux alongside Android (slot B), install teto now. It adds a
+boot menu for choosing Android or Linux. Skip this step for single-boot installs.</p>
+<ol>
+<li>
+<p>Install teto and the kernel hooks:</p>
+<pre><code class="language-bash">sudo pacman -S teto-boot pipa-kernel-hooks
+</code></pre>
+</li>
+<li>
+<p>Check that the Linux files teto will load are present:</p>
+<pre><code class="language-bash">ls -l /boot/Image /boot/initramfs.img \
+  /boot/dtbs/qcom/sm8250-xiaomi-pipa.dtb /boot/cmdline.txt
+</code></pre>
+</li>
+<li>
+<p>Back up the current <code>boot.img</code>, then flash teto to <code>boot_b</code> (the command asks
+for confirmation):</p>
+<pre><code class="language-bash">sudo teto-flash-bootloader
+</code></pre>
+</li>
+<li>
+<p>On the tablet, reboot to fastboot: power off, then hold <strong>Volume Down + Power</strong>.
+Then, from the connected computer, set slot B active and reboot:</p>
+<pre><code class="language-bash">fastboot set_active b
+fastboot reboot
+</code></pre>
+<p>The teto menu appears. Select Android or Arch Linux. If it does not appear,
+select slot A from fastboot and check the backup before trying again.</p>
+<blockquote>
+<p><strong>Note:</strong> Use fastboot to activate slot B. Older <code>qbootctl</code> versions have
+corrupted the GPT; do not use it for this step.</p>
+</blockquote>
+</li>
+</ol>
+<p>After the first Linux boot through teto, <code>/proc/cmdline</code> contains
+<code>bootloader=teto</code>. Do not run <code>flashkernel.sh</code> after flashing teto but before
+that first reboot through its menu.</p>
+<h2 id="7-create-a-user"><a class="header" href="#7-create-a-user">7. Create a user</a></h2>
 <pre><code class="language-bash">useradd -m -G wheel,video,render,input,audio -s /bin/bash yourname
 passwd yourname
 pacman -S sudo
 visudo   # uncomment: %wheel ALL=(ALL:ALL) ALL
 </code></pre>
-<h2 id="desktop-environment"><a class="header" href="#desktop-environment">Desktop environment</a></h2>
+<h2 id="8-install-a-desktop-environment"><a class="header" href="#8-install-a-desktop-environment">8. Install a desktop environment</a></h2>
 <p>The image is a console system. Install a desktop environment if desired, for
 example:</p>
 <pre><code class="language-bash">pacman -S plasma-meta sddm
@@ -247,22 +285,16 @@ pacman -S gnome gnome-extra gdm
 </code></pre>
 <p>On a tablet, display rotation, the on-screen keyboard and touch-friendly
 scaling are relevant. See <a href="tips.html">Tips and tricks</a>.</p>
-<h2 id="kernel-updates"><a class="header" href="#kernel-updates">Kernel updates</a></h2>
-<p><code>pipa-kernel-hooks</code> rebuilds <code>boot.img</code> and writes it to the active slot when
-the kernel changes.</p>
+<h2 id="9-kernel-updates"><a class="header" href="#9-kernel-updates">9. Kernel updates</a></h2>
+<p><code>pipa-kernel-hooks</code> (installed with <code>device-xiaomi-pipa</code>) handles boot image
+updates automatically when the kernel changes.</p>
 <ul>
-<li>Default: the hook reports the change and takes no action. Flash manually
-with <code>sudo /usr/bin/flashkernel.sh</code>.</li>
-<li>Automatic: <code>sudo touch /boot/.autoflash</code></li>
-<li>Force a slot: write <code>a</code> or <code>b</code> into <code>/boot/.autoflash</code></li>
-<li>Check the active slot: <code>sudo qbootctl -a</code></li>
+<li>With teto (<code>bootloader=teto</code> in <code>/proc/cmdline</code>): hooks update <code>/boot/Image</code>,
+initramfs, and DTB in place and leave both boot slots alone.</li>
+<li>Without teto: hooks flash the active slot. Default is manual
+(<code>sudo /usr/bin/flashkernel.sh</code>); enable automatic flashing with
+<code>sudo touch /boot/.autoflash</code> (or write <code>a</code>/<code>b</code> to force a slot).</li>
 </ul>
-<p>If the system booted through teto (<code>bootloader=teto</code> in <code>/proc/cmdline</code>),
-<code>flashkernel.sh</code> leaves <code>boot_a</code> and <code>boot_b</code> alone and keeps
-<code>/boot/teto/teto.cfg</code> in place. See <a href="dualboot.html">Dual boot</a>.</p>
-<p>The recommended dual-boot layout is Android on slot A and Linux on slot B. In
-that layout, forcing <code>a</code> writes the Linux boot image over Android’s, so do it
-deliberately. Other layouts are possible; check which slot Android uses first.</p>
 
                     </main>
 

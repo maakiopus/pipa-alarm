@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "searchindex-8eb692ee.js";
+            window.path_to_searchindex_js = "searchindex-58ed9008.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-6e80d0ff.js"></script>
@@ -288,18 +288,41 @@ app (root), or <code>fastboot set_active b</code> from another machine</li>
 slot before confirming, and keep the stock ROM available.</p>
 </blockquote>
 <h2 id="gaming-and-x86-software"><a class="header" href="#gaming-and-x86-software">Gaming and x86 software</a></h2>
-<p><code>box64</code> and <code>mangohud-git</code> are available in this repository, but they are old.
-For newer builds, see <a href="https://github.com/shuuri-labs/pocknix-os">Pocknix</a>,
-which provides packages tuned to the SoC and Linux.</p>
-<p>To use its repositories, add this to <code>/etc/pacman.conf</code>:</p>
-<pre><code class="language-ini">[pocknix]
-SigLevel = Required DatabaseOptional
-Server = https://pocknix.shuuri.net/repo/v2/sm8250
-
-[pocknix-shared]
-SigLevel = Required DatabaseOptional
-Server = https://pocknix.shuuri.net/repo/v2/shared
+<p>Native ARM64 Steam, Proton, FEX, and Turnip are packaged in <code>pipa-alarm</code>:</p>
+<pre><code class="language-bash">sudo pacman -S steam proton-ge proton-cachyos proton-arm fex-emu fex-rootfs
 </code></pre>
+<p>Optional:</p>
+<pre><code class="language-bash">sudo pacman -S steam-game-launch gamescope mangohud turnip-pipa
+</code></pre>
+<h3 id="steam-and-proton"><a class="header" href="#steam-and-proton">Steam and Proton</a></h3>
+<ul>
+<li><strong>First run</strong>: <code>steam</code> runs <code>steam-arm-install</code> to fetch Valve’s ARM64
+runtime/client into <code>~/.local/share/Steam/steamrtarm64</code> and bootstrap under
+Xvfb (takes a few minutes).</li>
+<li><strong>Display</strong>: <code>steam</code> requires X11/XWayland and auto-detects <code>/tmp/.X11-unix/X*</code>
+when <code>DISPLAY</code> is unset.</li>
+<li><strong>Proton</strong>: <code>proton-arm-prep.service</code> symlinks <code>proton-ge</code> and
+<code>proton-cachyos</code> into <code>~/.local/share/Steam/compatibilitytools.d/</code> (or run
+<code>proton-arm-prep</code> once). Enable per game under <strong>Properties → Compatibility</strong>.</li>
+<li><strong>CPU pinning</strong>: <code>steam</code> sources <code>/usr/lib/steam-arm/steam-env</code> to pin games
+to SM8250 big cores (<code>4,5,6,7</code>, mask <code>0xf0</code>).</li>
+</ul>
+<h3 id="fex-emulation"><a class="header" href="#fex-emulation">FEX emulation</a></h3>
+<p>Run standalone x86_64 binaries or an x86_64 shell via <code>squashfuse</code>:</p>
+<pre><code class="language-bash">FEX /bin/uname -a
+FEXBash
+</code></pre>
+<blockquote>
+<p><strong>Note:</strong> <code>proton-arm-guestos.service</code> (kernel <code>mount -t squashfs</code> for
+<code>/usr/share/guestos/fex-mesa</code>) currently fails on <code>linux-pipa</code> because
+<code>CONFIG_SQUASHFS_ZSTD</code> is disabled. Standalone <code>FEX</code> and <code>FEXBash</code> work.</p>
+</blockquote>
+<h3 id="per-game-launch-options"><a class="header" href="#per-game-launch-options">Per-game launch options</a></h3>
+<p>With <code>steam-game-launch</code>, set a game’s launch options to:</p>
+<pre><code>steam-arm-game-launch %command%
+</code></pre>
+<p>Reads <code>/etc/steam-arm/game-tweaks.json</code> and <code>/usr/share/proton-arm/fex-profiles.json</code>
+for FEX profiles (<code>default</code>, <code>fast</code>, <code>compatible</code>), Turnip overrides, and env vars.</p>
 <h2 id="further-reading"><a class="header" href="#further-reading">Further reading</a></h2>
 <p><a href="https://rr1111.github.io/pipa-linux-wiki">rr1111’s pipa-linux-wiki</a> covers
 more general pipa topics. The <a href="https://wiki.archlinux.org/">Arch Wiki</a> covers
