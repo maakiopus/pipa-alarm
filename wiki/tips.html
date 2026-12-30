@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "searchindex-58ed9008.js";
+            window.path_to_searchindex_js = "searchindex-ce332228.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-6e80d0ff.js"></script>
@@ -206,7 +206,7 @@ See the
 <a href="https://github.com/Neo10e/armtix-xiaomi-pipa/blob/main/guide/tips-and-tricks.md">ARMtix guide</a>.</p>
 <h2 id="display-rotation-and-touch"><a class="header" href="#display-rotation-and-touch">Display rotation and touch</a></h2>
 <p>Landscape is the default. The orientation comes from the kernel command line
-in <code>/boot/cmdline.txt</code>:</p>
+in <code>/boot/&lt;kernel&gt;/cmdline.txt</code> (usually <code>/boot/linux-pipa/cmdline.txt</code>):</p>
 <pre><code>video=DSI-1:panel_orientation=right_side_up
 </code></pre>
 <div class="table-wrapper">
@@ -224,7 +224,9 @@ in <code>/boot/cmdline.txt</code>:</p>
 </div>
 <p>After editing, run <code>sudo flashkernel.sh</code> and reboot. With teto
 (<code>bootloader=teto</code>), that command does not flash a boot slot; teto reads
-<code>/boot/cmdline.txt</code> on the next boot.</p>
+<code>/boot/&lt;kernel&gt;/cmdline.txt</code> on the next boot. See
+<a href="first-boot.html#9-kernel-updates">First boot, section 9</a> for kernel folders and
+<code>flashkernel.sh</code> behaviour.</p>
 <p>The text console is separate: <code>fbcon=rotate:N</code> (0 normal, 1 90°, 2 180°,
 3 270°).</p>
 <p>The login screen follows the same orientation. SDDM runs under Wayland

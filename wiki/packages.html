@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "searchindex-58ed9008.js";
+            window.path_to_searchindex_js = "searchindex-ce332228.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-6e80d0ff.js"></script>
@@ -217,14 +217,19 @@ and keep a working <code>boot.img</code> to fall back to.</p>
 </blockquote>
 <h2 id="contents"><a class="header" href="#contents">Contents</a></h2>
 <ul>
-<li><code>linux-pipa</code>, <code>linux-pipa-dev</code>, <code>linux-pipa-headers</code>: kernels and headers</li>
+<li><code>linux-pipa</code>, <code>linux-pipa-dev</code>, <code>linux-pipa-headers</code>: kernels and headers.
+Boot files live in <code>/boot/linux-pipa/</code> and <code>/boot/linux-pipa-dev/</code>; only the
+pipa DTB is built and packaged.</li>
 <li><code>linux-firmware-pipa-*</code>: pipa firmware for adreno, adsp, cdsp, awinic,
 nuvolta, novatek, hexagonfs, slpi and venus</li>
 <li><code>device-xiaomi-pipa</code>: device configuration (ALSA UCM, wireplumber, udev
 rules, sensor services)</li>
-<li><code>pipa-kernel-hooks</code>: pacman hook and <code>flashkernel.sh</code>. With
-<code>bootloader=teto</code> it does not write the boot slot.</li>
-<li><code>teto-boot</code>: optional teto bootloader image for <code>boot_b</code></li>
+<li><code>pipa-kernel-hooks</code>: pacman hook and <code>flashkernel.sh</code>. Handles per-kernel
+folders under <code>/boot</code>, multi-kernel selection, <code>.autoflash</code>, and idempotent
+updates to <code>/boot/teto/teto.cfg</code>. With <code>bootloader=teto</code> it does not write
+the boot slot.</li>
+<li><code>teto-boot</code>: optional teto bootloader image for <code>boot_b</code> and default
+<code>teto.cfg</code></li>
 <li><code>mkbootimg-pipa</code>, <code>qbootctl</code>: boot image and slot utilities</li>
 <li><code>bootmac</code>: Wi-Fi and Bluetooth MAC address handling</li>
 <li><code>swclock-offset</code>: software clock, since pipa’s RTC is not writable</li>
