@@ -36,10 +36,10 @@
             const path_to_root = "";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "searchindex-42ed820b.js";
+            window.path_to_searchindex_js = "searchindex-b7482539.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-6e80d0ff.js"></script>
+        <script src="toc-510fc79f.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -222,11 +222,8 @@ in <code>/boot/&lt;kernel&gt;/cmdline.txt</code> (usually <code>/boot/linux-pipa
 </tbody>
 </table>
 </div>
-<p>After editing, run <code>sudo flashkernel.sh</code> and reboot. With teto
-(<code>bootloader=teto</code>), that command does not flash a boot slot; teto reads
-<code>/boot/&lt;kernel&gt;/cmdline.txt</code> on the next boot. See
-<a href="first-boot.html#9-kernel-updates">First boot, section 9</a> for kernel folders and
-<code>flashkernel.sh</code> behaviour.</p>
+<p>After editing, run <code>sudo flashkernel.sh</code> and reboot. With teto, that command
+does not flash a boot slot. See <a href="boot.html">Kernel and boot configuration</a>.</p>
 <p>The text console is separate: <code>fbcon=rotate:N</code> (0 normal, 1 90°, 2 180°,
 3 270°).</p>
 <p>The login screen follows the same orientation. SDDM runs under Wayland

@@ -36,10 +36,10 @@
             const path_to_root = "";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "searchindex-42ed820b.js";
+            window.path_to_searchindex_js = "searchindex-b7482539.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-6e80d0ff.js"></script>
+        <script src="toc-510fc79f.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -287,80 +287,14 @@ pacman -S gnome gnome-extra gdm
 <p>On a tablet, display rotation, the on-screen keyboard and touch-friendly
 scaling are relevant. See <a href="tips.html">Tips and tricks</a>.</p>
 <h2 id="9-kernel-updates"><a class="header" href="#9-kernel-updates">9. Kernel updates</a></h2>
-<p><code>pipa-kernel-hooks</code> (installed with <code>device-xiaomi-pipa</code>) handles boot image
-updates when the kernel, initramfs, firmware, or cmdline changes.</p>
-<p>Every kernel installs into its own folder:</p>
+<p><code>pipa-kernel-hooks</code> updates <code>boot.img</code> and the optional teto menu when the
+kernel, initramfs, or cmdline changes.</p>
+<p>Each kernel has its own folder:</p>
 <pre><code>/boot/linux-pipa/
-  Image
-  Image.gz
-  initramfs.img
-  cmdline.txt
-  dtbs/qcom/sm8250-xiaomi-pipa.dtb
+/boot/linux-pipa-dev/
 </code></pre>
-<p>Only the pipa DTB is built and packaged; other vendor DTBs are skipped.</p>
-<h3 id="which-kernel-boots"><a class="header" href="#which-kernel-boots">Which kernel boots</a></h3>
-<p>With one kernel installed, updates apply to it with no prompt.</p>
-<p>With more than one kernel installed (for example <code>linux-pipa</code> and
-<code>linux-pipa-dev</code>), <code>flashkernel.sh</code> asks which kernel to flash and whether to
-set it as primary when run from a terminal. Setting primary records
-<code>kernel=&lt;name&gt;</code> in <code>/boot/.autoflash</code> and updates the <code>default</code> entry in
-<code>/boot/teto/teto.cfg</code>. Editing <code>.autoflash</code> directly sets the hook’s primary
-kernel; an existing <code>default</code> in <code>teto.cfg</code> is preserved so manual menu choices
-are not overwritten.</p>
-<p>Without a terminal, the hook keeps the current primary from <code>.autoflash</code>, then
-falls back to the running kernel and finally the first installed kernel. It
-never guesses a new primary.</p>
-<h3 id="bootautoflash"><a class="header" href="#bootautoflash"><code>/boot/.autoflash</code></a></h3>
-<p>The file is optional. Its format is one setting per line:</p>
-<pre><code>kernel=linux-pipa
-slot=a
-</code></pre>
-<div class="table-wrapper">
-<table>
-<thead>
-<tr><th>Setting</th><th>Behaviour</th></tr>
-</thead>
-<tbody>
-<tr><td><code>kernel=&lt;name&gt;</code></td><td>Primary kernel and default teto entry</td></tr>
-<tr><td><code>slot=a</code> / <code>slot=b</code></td><td>Auto-flash that boot slot on updates</td></tr>
-<tr><td>Empty file</td><td>Auto-flash the active slot (legacy behaviour)</td></tr>
-<tr><td><code>a</code> / <code>b</code> on a line</td><td>Auto-flash that slot (legacy behaviour)</td></tr>
-</tbody>
-</table>
-</div>
-<p>Legacy <code>.autoflash</code> files with a single <code>a</code>/<code>b</code> or a bare kernel name are
-migrated automatically to <code>kernel=&lt;name&gt;</code> / <code>slot=&lt;a|b&gt;</code> on the next hook run.</p>
-<p>A file containing only <code>kernel=&lt;name&gt;</code> sets the primary without enabling auto
-flashing. When auto flashing is off, updates still generate <code>/boot/boot.img</code>;
-run <code>sudo /usr/bin/flashkernel.sh</code> to flash it, or add <code>slot=a</code> (or <code>slot=b</code>)
-to <code>/boot/.autoflash</code>.</p>
-<h3 id="with-and-without-teto"><a class="header" href="#with-and-without-teto">With and without teto</a></h3>
-<ul>
-<li>With teto installed, <code>flashkernel.sh</code> keeps <code>/boot/teto/teto.cfg</code> in sync with
-the installed kernels. It preserves <code>timeout</code>, <code>pass_fbcon_rotate</code>,
-custom entries, and the title/description of managed entries, and only
-rewrites its own managed entries when they change. If a user entry already
-uses a managed id, it is left untouched instead of duplicated or replaced;
-managed entries are sanity-checked for exactly one entry per kernel and
-valid paths before the config is written.
-The default config boots the selected entry after <code>timeout 3</code> seconds;
-set <code>timeout 0</code> to wait for a key press instead.</li>
-<li>With <code>bootloader=teto</code> in <code>/proc/cmdline</code>, hooks never write <code>boot_a</code> or
-<code>boot_b</code>; teto reads the files from <code>/boot/&lt;kernel&gt;/</code> on the next boot.</li>
-<li>Without teto, hooks build and optionally flash <code>boot.img</code> as described above.
-Teto is optional: installing <code>pipa-kernel-hooks</code> alone uses the default
-<code>flashkernel.sh</code> path.</li>
-<li>If teto is installed but the current boot did not start through it, auto
-flashing refuses to overwrite <code>boot_b</code> so the bootloader is not destroyed.
-Boot through teto, or confirm interactively to overwrite <code>boot_b</code>.</li>
-</ul>
-<blockquote>
-<p><strong>Warning:</strong> Changing <code>cmdline.txt</code> under <code>/boot/&lt;kernel&gt;/</code> changes the
-command line only for that kernel. Edit the folder of the kernel you boot.</p>
-</blockquote>
-<p>On upgrade from the old flat layout, <code>flashkernel.sh</code> moves a modified
-<code>/boot/cmdline.txt</code> (or <code>/boot/cmdline.txt.pacsave</code>) into the installed kernel
-folders once, so display rotation and other cmdline edits survive.</p>
+<p>See <a href="boot.html">Kernel and boot configuration</a> for kernel selection,
+<code>.autoflash</code>, and the teto menu.</p>
 
                     </main>
 
@@ -370,7 +304,7 @@ folders once, so display rotation and other cmdline edits survive.</p>
                                 <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
                             </a>
 
-                            <a rel="next prefetch" href="packages.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                            <a rel="next prefetch" href="boot.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
                                 <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
                             </a>
 
@@ -384,7 +318,7 @@ folders once, so display rotation and other cmdline edits survive.</p>
                         <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
                     </a>
 
-                    <a rel="next prefetch" href="packages.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                    <a rel="next prefetch" href="boot.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
                         <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
                     </a>
             </nav>
