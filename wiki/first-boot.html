@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "searchindex-ce332228.js";
+            window.path_to_searchindex_js = "searchindex-42ed820b.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-6e80d0ff.js"></script>
@@ -328,6 +328,8 @@ slot=a
 </tbody>
 </table>
 </div>
+<p>Legacy <code>.autoflash</code> files with a single <code>a</code>/<code>b</code> or a bare kernel name are
+migrated automatically to <code>kernel=&lt;name&gt;</code> / <code>slot=&lt;a|b&gt;</code> on the next hook run.</p>
 <p>A file containing only <code>kernel=&lt;name&gt;</code> sets the primary without enabling auto
 flashing. When auto flashing is off, updates still generate <code>/boot/boot.img</code>;
 run <code>sudo /usr/bin/flashkernel.sh</code> to flash it, or add <code>slot=a</code> (or <code>slot=b</code>)
@@ -337,7 +339,10 @@ to <code>/boot/.autoflash</code>.</p>
 <li>With teto installed, <code>flashkernel.sh</code> keeps <code>/boot/teto/teto.cfg</code> in sync with
 the installed kernels. It preserves <code>timeout</code>, <code>pass_fbcon_rotate</code>,
 custom entries, and the title/description of managed entries, and only
-rewrites its own managed entries when they change.
+rewrites its own managed entries when they change. If a user entry already
+uses a managed id, it is left untouched instead of duplicated or replaced;
+managed entries are sanity-checked for exactly one entry per kernel and
+valid paths before the config is written.
 The default config boots the selected entry after <code>timeout 3</code> seconds;
 set <code>timeout 0</code> to wait for a key press instead.</li>
 <li>With <code>bootloader=teto</code> in <code>/proc/cmdline</code>, hooks never write <code>boot_a</code> or
