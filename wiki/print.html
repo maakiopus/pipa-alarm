@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "searchindex-0fd17600.js";
+            window.path_to_searchindex_js = "searchindex-19cf9552.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-4c2349ae.js"></script>
@@ -793,20 +793,19 @@ updates.</p>
 folders once.</p>
 </blockquote>
 <h2 id="choosing-a-kernel"><a class="header" href="#choosing-a-kernel">Choosing a kernel</a></h2>
-<p><strong>One kernel installed:</strong> updates apply to it with no prompt.</p>
-<p><strong>Several kernels installed:</strong> the hook explains why it is asking, lists
-each kernel with its version and <code>[current primary]</code> / <code>[running]</code> markers,
-and accepts a number, kernel name, or teto entry id.</p>
+<p><strong>One kernel installed:</strong> updates apply to it.</p>
+<p><strong>Several kernels installed:</strong> updates keep the kernel selected by
+<code>kernel=</code> in <code>/boot/.autoflash</code> and print a one-line reminder pointing there.</p>
+<p>To change the default, edit <code>/boot/.autoflash</code>:</p>
+<pre><code class="language-text">kernel=linux-pipa-dev
+</code></pre>
+<p>Then run <code>sudo /usr/bin/pipa-boot-update</code> to apply it immediately, or wait
+for the next kernel update.</p>
+<p>To select a kernel without editing the file manually:</p>
 <pre><code class="language-bash">sudo /usr/bin/pipa-boot-update --kernel linux-pipa-dev
 </code></pre>
-<p><code>--kernel</code> (or <code>-k</code>) skips the prompt and updates the default for the
-configured bootloader. Selecting a kernel interactively also makes it the
-default.</p>
-<blockquote>
-<p><strong>Note:</strong> A pacman hook without a terminal keeps the current primary and
-prints the installed kernels plus the <code>--kernel</code> / <code>teto-config-update</code>
-commands needed to change it. It does not guess a new default.</p>
-</blockquote>
+<p><code>--kernel</code> (or <code>-k</code>) updates the default for the configured bootloader and
+records it in <code>/boot/.autoflash</code>.</p>
 <h3 id="what-primary-means"><a class="header" href="#what-primary-means">What primary means</a></h3>
 <div class="table-wrapper">
 <table>
@@ -814,7 +813,7 @@ commands needed to change it. It does not guess a new default.</p>
 <tr><th>Target</th><th>Effect</th></tr>
 </thead>
 <tbody>
-<tr><td><code>/boot/.autoflash</code></td><td><code>kernel=&lt;name&gt;</code> is written</td></tr>
+<tr><td><code>/boot/.autoflash</code></td><td><code>kernel=&lt;name&gt;</code> selects the primary kernel</td></tr>
 <tr><td><code>/boot/teto/teto.cfg</code></td><td><code>default</code> follows the primary for managed kernel entries</td></tr>
 <tr><td><code>/boot/extlinux/extlinux.conf</code></td><td><code>DEFAULT</code> follows the primary</td></tr>
 <tr><td><code>/boot/boot.img</code></td><td>Built from that kernel (legacy non-teto boot)</td></tr>
@@ -856,9 +855,9 @@ are reported. A valid file without <code>kernel=</code> uses the running kernel,
 <code>linux-pipa</code>, then the first installed kernel.</p>
 <p>When validation fails, an interactive terminal can repair the file: the prompt
 lists only installed bootloaders (teto only with <code>teto-boot</code>, U-Boot only with
-<code>uboot-pipa</code> and a valid <code>/boot</code> FAT filesystem), asks for the primary kernel,
-and rewrites <code>/boot/.autoflash</code>. Without a terminal, the hook prints the
-errors and skips bootloader management without changing <code>.autoflash</code>, boot
+<code>uboot-pipa</code> and a valid <code>/boot</code> FAT filesystem), keeps the selected primary
+kernel, and rewrites <code>/boot/.autoflash</code>. Without a terminal, the hook prints
+the errors and skips bootloader management without changing <code>.autoflash</code>, boot
 configuration, or boot slots; package installation still completes.</p>
 <p>Legacy single-character or bare-kernel files are migrated to <code>key=value</code>
 format on the next hook run. The <code>bootloader=</code> setting is preserved when the
