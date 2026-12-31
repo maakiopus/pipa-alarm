@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "searchindex-b7482539.js";
+            window.path_to_searchindex_js = "searchindex-cdf720d4.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-510fc79f.js"></script>
@@ -193,10 +193,12 @@ and Linux with <code>fastboot set_active</code>. The optional teto boot menu is 
 if you want to choose an OS at every boot without switching slots.</p>
 <ul>
 <li>U-Boot as a secondary bootloader, providing UEFI and a boot menu (used by
-Nura/postmarketOS)</li>
+Nura/postmarketOS); the packaged <code>uboot-pipa</code> build is described in
+<a href="boot.html#u-boot">Kernel and boot configuration</a>.</li>
 <li>teto (<code>teto-boot</code>): recommended boot menu for Android and Linux. See
 <a href="#4-add-the-teto-boot-menu-recommended">Add the teto boot menu</a>.</li>
-<li>other bootloaders discussed in the pipa groups</li>
+<li>other bootloaders discussed in the pipa groups; create
+<code>/boot/.external-bootloader</code> to stop automatic bootloader management.</li>
 </ul>
 <blockquote>
 <p><strong>Warning:</strong> Repartitioning erases all data on the device. Back up first. If a

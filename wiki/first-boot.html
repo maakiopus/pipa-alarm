@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "searchindex-b7482539.js";
+            window.path_to_searchindex_js = "searchindex-cdf720d4.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-510fc79f.js"></script>
@@ -240,6 +240,10 @@ boot menu for choosing Android or Linux. Skip this step for single-boot installs
 <p>Install teto and the kernel hooks:</p>
 <pre><code class="language-bash">sudo pacman -S teto-boot pipa-kernel-hooks
 </code></pre>
+<p>The <code>teto-boot</code> installation asks whether to switch bootloader management
+to teto-boot. Accept to set <code>bootloader=teto</code> in <code>/boot/.autoflash</code> and
+generate <code>/boot/teto/teto.cfg</code>. To switch later, run
+<code>sudo pipa-boot-update --bootloader teto</code>.</p>
 </li>
 <li>
 <p>Check that the Linux files teto will load are present:</p>
@@ -269,7 +273,7 @@ corrupted the GPT; do not use it for this step.</p>
 </li>
 </ol>
 <p>After the first Linux boot through teto, <code>/proc/cmdline</code> contains
-<code>bootloader=teto</code>. Do not run <code>flashkernel.sh</code> after flashing teto but before
+<code>bootloader=teto</code>. Do not run <code>pipa-boot-update</code> after flashing teto but before
 that first reboot through its menu.</p>
 <h2 id="7-create-a-user"><a class="header" href="#7-create-a-user">7. Create a user</a></h2>
 <pre><code class="language-bash">useradd -m -G wheel,video,render,input,audio -s /bin/bash yourname
@@ -287,14 +291,15 @@ pacman -S gnome gnome-extra gdm
 <p>On a tablet, display rotation, the on-screen keyboard and touch-friendly
 scaling are relevant. See <a href="tips.html">Tips and tricks</a>.</p>
 <h2 id="9-kernel-updates"><a class="header" href="#9-kernel-updates">9. Kernel updates</a></h2>
-<p><code>pipa-kernel-hooks</code> updates <code>boot.img</code> and the optional teto menu when the
-kernel, initramfs, or cmdline changes.</p>
+<p><code>pipa-kernel-hooks</code> updates the configured bootloader when the kernel,
+initramfs, or cmdline changes. Select the bootloader in <code>/boot/.autoflash</code>,
+or create <code>/boot/.external-bootloader</code> to manage it manually.</p>
 <p>Each kernel has its own folder:</p>
 <pre><code>/boot/linux-pipa/
 /boot/linux-pipa-dev/
 </code></pre>
 <p>See <a href="boot.html">Kernel and boot configuration</a> for kernel selection,
-<code>.autoflash</code>, and the teto menu.</p>
+<code>.autoflash</code>, teto, U-Boot, and externally managed bootloaders.</p>
 
                     </main>
 

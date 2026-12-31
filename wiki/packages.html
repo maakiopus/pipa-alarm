@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "searchindex-b7482539.js";
+            window.path_to_searchindex_js = "searchindex-cdf720d4.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-510fc79f.js"></script>
@@ -223,9 +223,10 @@ Each kernel installs into <code>/boot/&lt;kernel&gt;/</code> with only the pipa 
 nuvolta, novatek, hexagonfs, slpi and venus</li>
 <li><code>device-xiaomi-pipa</code>: device configuration (ALSA UCM, wireplumber, udev
 rules, sensor services)</li>
-<li><code>pipa-kernel-hooks</code>: pacman hook and <code>flashkernel.sh</code>. See
+<li><code>pipa-kernel-hooks</code>: pacman hook and <code>pipa-boot-update</code> bootloader management. See
 <a href="boot.html">Kernel and boot configuration</a>.</li>
-<li><code>teto-boot</code>: optional teto boot menu for <code>boot_b</code></li>
+<li><code>teto-boot</code>: optional teto boot menu for <code>boot_b</code> and <code>teto-config-update</code> helper</li>
+<li><code>uboot-pipa</code>: optional U-Boot bootloader for <code>boot_b</code> and <code>uboot-flash-bootloader</code> helper</li>
 <li><code>mkbootimg-pipa</code>, <code>qbootctl</code>: boot image and slot utilities</li>
 <li><code>bootmac</code>: Wi-Fi and Bluetooth MAC address handling</li>
 <li><code>swclock-offset</code>: software clock, since pipa’s RTC is not writable</li>
