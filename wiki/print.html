@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "searchindex-cdf720d4.js";
+            window.path_to_searchindex_js = "searchindex-38722f74.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-510fc79f.js"></script>
@@ -1656,6 +1656,32 @@ case $1/$2 in
   post/*) echo "Waking up from $2..." ;;
 esac
 </code></pre>
+<h2 id="deep-suspend-to-idle"><a class="header" href="#deep-suspend-to-idle">Deep suspend-to-idle</a></h2>
+<p>The pipa kernel has an opt-in deep suspend-to-idle mode. It offlines secondary
+CPUs during suspend and lets the panel and touch controller enter their full
+suspend paths. Fast s2idle keeps the panel and touch powered for a faster
+resume.</p>
+<p>In 20-minute measurements with Wi-Fi and a USB-C Ethernet adapter connected,
+fast s2idle used 782 mW and deep s2idle used 515 mW, about 34% less.</p>
+<p>Enable deep mode for subsequent suspends:</p>
+<pre><code class="language-bash">echo 1 | sudo tee /sys/power/deep_s2idle
+</code></pre>
+<p>Return to fast s2idle:</p>
+<pre><code class="language-bash">echo 0 | sudo tee /sys/power/deep_s2idle
+</code></pre>
+<p>The setting defaults to <code>0</code> and resets to <code>0</code> at boot. Check the current value
+with:</p>
+<pre><code class="language-bash">cat /sys/power/deep_s2idle
+</code></pre>
+<p>Deep mode has a slower resume than fast s2idle. Test suspend and wake before
+relying on it overnight:</p>
+<pre><code class="language-bash">sudo rtcwake -m mem -s 10
+</code></pre>
+<blockquote>
+<p><strong>Note:</strong> The mode does not handle userspace sleep policy. Stop active sleep
+inhibitors before testing suspend, and switch PPS charging to fixed charging
+before long suspends if a policy daemon keeps PPS active.</p>
+</blockquote>
 <h2 id="widevine-for-firefox-and-chromium"><a class="header" href="#widevine-for-firefox-and-chromium">Widevine for Firefox and Chromium</a></h2>
 <p>Install the <code>widevine</code> package from this repository. It configures the CDM for
 Firefox and Chromium-based browsers. It does not work for Flatpak browsers.</p>
@@ -1771,6 +1797,7 @@ people below. If you find an error, it is probably mine, not theirs.</p>
 <li><a href="https://github.com/map220v">map220v</a></li>
 <li><a href="https://github.com/maverickjb">maverickjb</a></li>
 <li><a href="https://github.com/rmuxnet">rmuxnet</a></li>
+<li><a href="https://github.com/locoholy">locoholy</a></li>
 <li>nixxiz and nikroks from the pipa Telegram groups</li>
 <li>Bluebunny, Cvbnm90i, Damillora and Xelef2000 from the Nura wiki contributor list</li>
 <li>the <a href="https://postmarketos.org">postmarketOS team</a></li>
