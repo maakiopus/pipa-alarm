@@ -36,10 +36,10 @@
             const path_to_root = "";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "searchindex-c5ebd26c.js";
+            window.path_to_searchindex_js = "searchindex-0fd17600.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-510fc79f.js"></script>
+        <script src="toc-4c2349ae.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -183,12 +183,12 @@
                     <main>
                         <h1 id="tips-and-tricks"><a class="header" href="#tips-and-tricks">Tips and tricks</a></h1>
 <blockquote>
-<p><strong>Related articles:</strong> <a href="hardware.html">Hardware support</a>, <a href="troubleshooting.html">Troubleshooting</a>, <a href="packages.html">Package repository</a></p>
+<p><strong>Related articles:</strong> <a href="gaming.html">Gaming and x86 software</a>, <a href="hardware.html">Hardware support</a>, <a href="troubleshooting.html">Troubleshooting</a>, <a href="packages.html">Package repository</a></p>
 </blockquote>
 <h2 id="use-zram-instead-of-swapping-to-ufs"><a class="header" href="#use-zram-instead-of-swapping-to-ufs">Use zram instead of swapping to UFS</a></h2>
-<p>Compressed RAM swap is faster than the internal storage and avoids its write
-cycles. It is useful on a 6 or 8 GB device.</p>
-<p>On pipa-alarm (systemd), use <code>zram-generator</code>:</p>
+<p>Compressed RAM swap is faster than UFS and avoids storage writes. Useful on
+6 or 8 GB devices.</p>
+<p>Install <code>zram-generator</code>:</p>
 <pre><code class="language-bash">sudo pacman -S zram-generator
 </code></pre>
 <p><code>/etc/systemd/zram-generator.conf</code>:</p>
@@ -196,17 +196,16 @@ cycles. It is useful on a 6 or 8 GB device.</p>
 zram-size = ram / 2
 compression-algorithm = zstd
 </code></pre>
-<p>Then reload and start it:</p>
+<p>Apply and check:</p>
 <pre><code class="language-bash">sudo systemctl daemon-reload
 sudo systemctl start systemd-zram-setup@zram0.service
+zramctl
 </code></pre>
-<p>Check with <code>zramctl</code>.</p>
-<p>On ARMtix (OpenRC, runit, s6, dinit) the ARMtix guide uses <code>zramen</code> instead.
-See the
+<p>For ARMtix (OpenRC, runit, s6, dinit), use <code>zramen</code> from the
 <a href="https://github.com/Neo10e/armtix-xiaomi-pipa/blob/main/guide/tips-and-tricks.md">ARMtix guide</a>.</p>
 <h2 id="display-rotation-and-touch"><a class="header" href="#display-rotation-and-touch">Display rotation and touch</a></h2>
-<p>Landscape is the default. The orientation comes from the kernel command line
-in <code>/boot/&lt;kernel&gt;/cmdline.txt</code> (usually <code>/boot/linux-pipa/cmdline.txt</code>):</p>
+<p>Landscape is default. Set orientation in <code>/boot/&lt;kernel&gt;/cmdline.txt</code> (usually
+<code>/boot/linux-pipa/cmdline.txt</code>):</p>
 <pre><code>video=DSI-1:panel_orientation=right_side_up
 </code></pre>
 <div class="table-wrapper">
@@ -222,48 +221,43 @@ in <code>/boot/&lt;kernel&gt;/cmdline.txt</code> (usually <code>/boot/linux-pipa
 </tbody>
 </table>
 </div>
-<p>After editing, run <code>sudo pipa-boot-update</code> and reboot. With teto, that command
-does not flash a boot slot. See <a href="boot.html">Kernel and boot configuration</a>.</p>
-<p>The text console is separate: <code>fbcon=rotate:N</code> (0 normal, 1 90°, 2 180°,
+<p>After editing, run <code>sudo pipa-boot-update</code> and reboot. With teto this does not
+flash a boot slot. See <a href="boot.html">Kernel and boot configuration</a>.</p>
+<p>Console rotation is separate: <code>fbcon=rotate:N</code> (0 normal, 1 90°, 2 180°,
 3 270°).</p>
-<p>The login screen follows the same orientation. SDDM runs under Wayland
-(<code>/etc/sddm.conf.d/20-wayland.conf</code>), and its KWin output file
-(<code>/var/lib/sddm/.config/kwinoutputconfig.json</code>) pins the rotation and turns
-auto-rotate off.</p>
-<p>Want portrait? Set <code>panel_orientation=normal</code>, delete that KWin output file,
-and reboot.</p>
-<p>In Plasma, KWin may auto-rotate when a keyboard or mouse is connected. Turn
-off auto-rotate under System Settings, Display and Monitor to keep it fixed.</p>
+<p>SDDM follows the same orientation. <code>/etc/sddm.conf.d/20-wayland.conf</code> selects
+Wayland, and <code>/var/lib/sddm/.config/kwinoutputconfig.json</code> pins rotation and
+disables auto-rotate.</p>
+<p>For portrait, set <code>panel_orientation=normal</code>, delete the KWin output file, and
+reboot. In Plasma, turn off auto-rotate under <strong>System Settings → Display and
+Monitor</strong> when a keyboard or mouse is attached.</p>
 <h3 id="kde-plasma"><a class="header" href="#kde-plasma">KDE Plasma</a></h3>
-<p>Configure rotation for the login screen under Settings, Login Screen, Apply
-Plasma Settings.</p>
+<p>Configure login screen rotation under <strong>Settings → Login Screen → Apply Plasma
+Settings</strong>.</p>
 <p><a href="https://github.com/itsdestin/openswipe">OpenSwipe</a> adds swipe typing and word
-suggestions to Plasma’s on-screen keyboard. It needs Plasma 6.7 or newer and
-<code>plasma-keyboard</code>. The Arch package is x86_64 only, so on pipa build it from
-source, install the resulting <code>swipe-keyboard</code> package, then enable it inside
-the Plasma session:</p>
+suggestions to Plasma’s on-screen keyboard. It requires Plasma 6.7+ and
+<code>plasma-keyboard</code>. The Arch package is x86_64 only; build it from source on
+pipa, install <code>swipe-keyboard</code>, then run:</p>
 <pre><code class="language-bash">swipe-keyboard enable
 </code></pre>
 <h3 id="gnome"><a class="header" href="#gnome">GNOME</a></h3>
-<p>GNOME extensions useful on a tablet:</p>
+<p>Useful GNOME extensions:</p>
 <ul>
 <li><a href="https://github.com/shyzus/gnome-shell-extension-screen-autorotate">Screen Rotation</a>
 for automatic rotation or a manual toggle</li>
-<li><a href="https://github.com/Vishram1123/gjs-osk">GJS OSK</a> for a usable on-screen
-keyboard (remove it if the Enter key gets stuck)</li>
+<li><a href="https://github.com/Vishram1123/gjs-osk">GJS OSK</a> for an on-screen keyboard
+(remove it if the Enter key gets stuck)</li>
 <li><a href="https://github.com/mityax/gnome-extension-touchup">TouchUP</a> for touch-friendly
 shell elements</li>
 </ul>
 <h2 id="power-and-session-management"><a class="header" href="#power-and-session-management">Power and session management</a></h2>
-<p><code>loginctl</code> manages sessions and power without root:</p>
+<p><code>loginctl</code> manages power without root:</p>
 <pre><code class="language-bash">loginctl suspend
 loginctl reboot
 loginctl poweroff
 </code></pre>
-<p>To keep user services running after logout:</p>
-<pre><code class="language-bash">loginctl enable-linger $USER
-</code></pre>
-<p>Add the user to the <code>power</code> group if power commands are refused.</p>
+<p>Keep user services after logout with <code>loginctl enable-linger $USER</code>. Add the
+user to the <code>power</code> group if power commands are refused.</p>
 <h2 id="run-a-script-on-suspend"><a class="header" href="#run-a-script-on-suspend">Run a script on suspend</a></h2>
 <p>Place an executable script in <code>/usr/lib/systemd/system-sleep/</code>:</p>
 <pre><code class="language-sh">#!/bin/sh
@@ -273,85 +267,39 @@ case $1/$2 in
 esac
 </code></pre>
 <h2 id="deep-suspend-to-idle"><a class="header" href="#deep-suspend-to-idle">Deep suspend-to-idle</a></h2>
-<p>The pipa kernel has an opt-in deep suspend-to-idle mode. It offlines secondary
-CPUs during suspend and lets the panel and touch controller enter their full
-suspend paths. Fast s2idle keeps the panel and touch powered for a faster
-resume.</p>
-<p>In 20-minute measurements with Wi-Fi and a USB-C Ethernet adapter connected,
-fast s2idle used 782 mW and deep s2idle used 515 mW, about 34% less.</p>
-<p>Enable deep mode for subsequent suspends:</p>
-<pre><code class="language-bash">echo 1 | sudo tee /sys/power/deep_s2idle
+<p>The pipa kernel has an opt-in deep s2idle mode. It offlines secondary CPUs and
+lets the panel and touch controller enter full suspend paths. Fast s2idle keeps
+them powered for faster resume.</p>
+<p>In 20-minute measurements with Wi-Fi and USB-C Ethernet connected, fast s2idle
+used 782 mW and deep s2idle used 515 mW (34% lower).</p>
+<pre><code class="language-bash">echo 1 | sudo tee /sys/power/deep_s2idle   # enable deep s2idle
+echo 0 | sudo tee /sys/power/deep_s2idle   # return to fast s2idle
+cat /sys/power/deep_s2idle                 # current value
 </code></pre>
-<p>Return to fast s2idle:</p>
-<pre><code class="language-bash">echo 0 | sudo tee /sys/power/deep_s2idle
-</code></pre>
-<p>The setting defaults to <code>0</code> and resets to <code>0</code> at boot. Check the current value
-with:</p>
-<pre><code class="language-bash">cat /sys/power/deep_s2idle
-</code></pre>
-<p>Deep mode has a slower resume than fast s2idle. Test suspend and wake before
-relying on it overnight:</p>
-<pre><code class="language-bash">sudo rtcwake -m mem -s 10
-</code></pre>
+<p>The setting resets to <code>0</code> at boot. Deep resume is slower; test with
+<code>sudo rtcwake -m mem -s 10</code> before relying on it overnight.</p>
 <blockquote>
-<p><strong>Note:</strong> The mode does not handle userspace sleep policy. Stop active sleep
-inhibitors before testing suspend, and switch PPS charging to fixed charging
-before long suspends if a policy daemon keeps PPS active.</p>
+<p><strong>Note:</strong> Stop userspace sleep inhibitors first. If a policy daemon keeps PPS
+active, switch to fixed charging before long suspends.</p>
 </blockquote>
 <h2 id="widevine-for-firefox-and-chromium"><a class="header" href="#widevine-for-firefox-and-chromium">Widevine for Firefox and Chromium</a></h2>
-<p>Install the <code>widevine</code> package from this repository. It configures the CDM for
-Firefox and Chromium-based browsers. It does not work for Flatpak browsers.</p>
+<p>The <code>widevine</code> package configures the CDM for Firefox and Chromium. It does not
+work in Flatpak browsers.</p>
 <h2 id="dual-boot-slot-switching"><a class="header" href="#dual-boot-slot-switching">Dual-boot slot switching</a></h2>
 <ul>
 <li>Linux to Android: <code>sudo qbootctl -s a</code></li>
 <li>Android to Linux: <a href="https://github.com/capntrips/BootControl">Boot Control</a>
-app (root), or <code>fastboot set_active b</code> from another machine</li>
+(root), or <code>fastboot set_active b</code> from another machine</li>
 <li>Check: <code>sudo qbootctl -a</code></li>
 </ul>
 <blockquote>
-<p><strong>Warning:</strong> Switching slots with <code>qbootctl</code> has bricked devices. Verify the
-slot before confirming, and keep the stock ROM available.</p>
+<p><strong>Warning:</strong> <code>qbootctl</code> slot switching has bricked devices. Verify the slot
+before confirming, and keep the stock ROM available.</p>
 </blockquote>
-<h2 id="gaming-and-x86-software"><a class="header" href="#gaming-and-x86-software">Gaming and x86 software</a></h2>
-<p>Native ARM64 Steam, Proton, FEX, and Turnip are packaged in <code>pipa-alarm</code>:</p>
-<pre><code class="language-bash">sudo pacman -S steam proton-ge-dxvk2 proton-cachyos proton-arm fex-emu fex-rootfs
-</code></pre>
-<p>Optional:</p>
-<pre><code class="language-bash">sudo pacman -S steam-game-launch gamescope mangohud turnip-pipa
-</code></pre>
-<h3 id="steam-and-proton"><a class="header" href="#steam-and-proton">Steam and Proton</a></h3>
-<ul>
-<li><strong>First run</strong>: <code>steam</code> runs <code>steam-arm-install</code> to fetch Valve’s ARM64
-runtime/client into <code>~/.local/share/Steam/steamrtarm64</code> and bootstrap under
-Xvfb (takes a few minutes).</li>
-<li><strong>Display</strong>: <code>steam</code> requires X11/XWayland and auto-detects <code>/tmp/.X11-unix/X*</code>
-when <code>DISPLAY</code> is unset.</li>
-<li><strong>Proton</strong>: <code>proton-arm-prep.service</code> symlinks <code>proton-ge</code> and
-<code>proton-cachyos</code> into <code>~/.local/share/Steam/compatibilitytools.d/</code> (or run
-<code>proton-arm-prep</code> once). Enable per game under <strong>Properties → Compatibility</strong>.</li>
-<li><strong>CPU pinning</strong>: <code>steam</code> sources <code>/usr/lib/steam-arm/steam-env</code> to pin games
-to SM8250 big cores (<code>4,5,6,7</code>, mask <code>0xf0</code>).</li>
-</ul>
-<h3 id="fex-emulation"><a class="header" href="#fex-emulation">FEX emulation</a></h3>
-<p>Run standalone x86_64 binaries or an x86_64 shell via <code>squashfuse</code>:</p>
-<pre><code class="language-bash">FEX /bin/uname -a
-FEXBash
-</code></pre>
-<blockquote>
-<p><strong>Note:</strong> <code>proton-arm-guestos.service</code> (kernel <code>mount -t squashfs</code> for
-<code>/usr/share/guestos/fex-mesa</code>) currently fails on <code>linux-pipa</code> because
-<code>CONFIG_SQUASHFS_ZSTD</code> is disabled. Standalone <code>FEX</code> and <code>FEXBash</code> work.</p>
-</blockquote>
-<h3 id="per-game-launch-options"><a class="header" href="#per-game-launch-options">Per-game launch options</a></h3>
-<p>With <code>steam-game-launch</code>, set a game’s launch options to:</p>
-<pre><code>steam-arm-game-launch %command%
-</code></pre>
-<p>Reads <code>/etc/steam-arm/game-tweaks.json</code> and <code>/usr/share/proton-arm/fex-profiles.json</code>
-for FEX profiles (<code>default</code>, <code>fast</code>, <code>compatible</code>), Turnip overrides, and env vars.</p>
 <h2 id="further-reading"><a class="header" href="#further-reading">Further reading</a></h2>
 <p><a href="https://rr1111.github.io/pipa-linux-wiki">rr1111’s pipa-linux-wiki</a> covers
-more general pipa topics. The <a href="https://wiki.archlinux.org/">Arch Wiki</a> covers
-anything Arch-specific.</p>
+more pipa topics. The <a href="https://wiki.archlinux.org/">Arch Wiki</a> covers
+Arch-specific topics.</p>
 
                     </main>
 
@@ -361,7 +309,7 @@ anything Arch-specific.</p>
                                 <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
                             </a>
 
-                            <a rel="next prefetch" href="other-distros.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                            <a rel="next prefetch" href="gaming.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
                                 <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
                             </a>
 
@@ -375,7 +323,7 @@ anything Arch-specific.</p>
                         <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
                     </a>
 
-                    <a rel="next prefetch" href="other-distros.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                    <a rel="next prefetch" href="gaming.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
                         <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
                     </a>
             </nav>

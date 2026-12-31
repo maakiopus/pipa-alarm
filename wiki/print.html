@@ -37,10 +37,10 @@
             const path_to_root = "";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "searchindex-c5ebd26c.js";
+            window.path_to_searchindex_js = "searchindex-0fd17600.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-510fc79f.js"></script>
+        <script src="toc-4c2349ae.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -1117,8 +1117,8 @@ audio stack</li>
 <li><code>widevine</code>, <code>box64</code>, <code>mangohud</code>, <code>mangohud-git</code>, <code>llvm-mingw</code></li>
 <li><code>mesa-pipa</code>, <code>turnip-pipa</code>, <code>gamescope</code>: GPU drivers and SteamOS session compositor</li>
 <li><code>fex-emu</code>, <code>fex-rootfs</code>: FEX x86/x86-64 emulator and x86_64 Arch rootfs</li>
-<li><code>steam</code>, <code>steam-game-launch</code>: native ARM64 Steam client installer/launcher and
-per-game launch wrapper</li>
+<li><code>steam</code>, <code>steam-game-launch</code>: native ARM64 Steam client installer/launcher,
+per-game launch wrapper, and standalone <code>proton-run</code> / <code>x86-run</code> launchers</li>
 <li><code>proton-ge-dxvk2</code>, <code>proton-cachyos</code>, <code>proton-arm</code>: ARM64 Proton compatibility
 tools and ARM Proton plumbing (<code>proton-ge-dxvk2</code> uses DXVK 2.7.1 for Adreno 650)</li>
 </ul>
@@ -1567,12 +1567,12 @@ retry.</li>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="tips-and-tricks"><a class="header" href="#tips-and-tricks">Tips and tricks</a></h1>
 <blockquote>
-<p><strong>Related articles:</strong> <a href="#hardware-support">Hardware support</a>, <a href="#troubleshooting">Troubleshooting</a>, <a href="#package-repository">Package repository</a></p>
+<p><strong>Related articles:</strong> <a href="#gaming-and-x86-software">Gaming and x86 software</a>, <a href="#hardware-support">Hardware support</a>, <a href="#troubleshooting">Troubleshooting</a>, <a href="#package-repository">Package repository</a></p>
 </blockquote>
 <h2 id="use-zram-instead-of-swapping-to-ufs"><a class="header" href="#use-zram-instead-of-swapping-to-ufs">Use zram instead of swapping to UFS</a></h2>
-<p>Compressed RAM swap is faster than the internal storage and avoids its write
-cycles. It is useful on a 6 or 8 GB device.</p>
-<p>On pipa-alarm (systemd), use <code>zram-generator</code>:</p>
+<p>Compressed RAM swap is faster than UFS and avoids storage writes. Useful on
+6 or 8 GB devices.</p>
+<p>Install <code>zram-generator</code>:</p>
 <pre><code class="language-bash">sudo pacman -S zram-generator
 </code></pre>
 <p><code>/etc/systemd/zram-generator.conf</code>:</p>
@@ -1580,17 +1580,16 @@ cycles. It is useful on a 6 or 8 GB device.</p>
 zram-size = ram / 2
 compression-algorithm = zstd
 </code></pre>
-<p>Then reload and start it:</p>
+<p>Apply and check:</p>
 <pre><code class="language-bash">sudo systemctl daemon-reload
 sudo systemctl start systemd-zram-setup@zram0.service
+zramctl
 </code></pre>
-<p>Check with <code>zramctl</code>.</p>
-<p>On ARMtix (OpenRC, runit, s6, dinit) the ARMtix guide uses <code>zramen</code> instead.
-See the
+<p>For ARMtix (OpenRC, runit, s6, dinit), use <code>zramen</code> from the
 <a href="https://github.com/Neo10e/armtix-xiaomi-pipa/blob/main/guide/tips-and-tricks.md">ARMtix guide</a>.</p>
 <h2 id="display-rotation-and-touch"><a class="header" href="#display-rotation-and-touch">Display rotation and touch</a></h2>
-<p>Landscape is the default. The orientation comes from the kernel command line
-in <code>/boot/&lt;kernel&gt;/cmdline.txt</code> (usually <code>/boot/linux-pipa/cmdline.txt</code>):</p>
+<p>Landscape is default. Set orientation in <code>/boot/&lt;kernel&gt;/cmdline.txt</code> (usually
+<code>/boot/linux-pipa/cmdline.txt</code>):</p>
 <pre><code>video=DSI-1:panel_orientation=right_side_up
 </code></pre>
 <div class="table-wrapper">
@@ -1606,48 +1605,43 @@ in <code>/boot/&lt;kernel&gt;/cmdline.txt</code> (usually <code>/boot/linux-pipa
 </tbody>
 </table>
 </div>
-<p>After editing, run <code>sudo pipa-boot-update</code> and reboot. With teto, that command
-does not flash a boot slot. See <a href="#kernel-and-boot-configuration">Kernel and boot configuration</a>.</p>
-<p>The text console is separate: <code>fbcon=rotate:N</code> (0 normal, 1 90°, 2 180°,
+<p>After editing, run <code>sudo pipa-boot-update</code> and reboot. With teto this does not
+flash a boot slot. See <a href="#kernel-and-boot-configuration">Kernel and boot configuration</a>.</p>
+<p>Console rotation is separate: <code>fbcon=rotate:N</code> (0 normal, 1 90°, 2 180°,
 3 270°).</p>
-<p>The login screen follows the same orientation. SDDM runs under Wayland
-(<code>/etc/sddm.conf.d/20-wayland.conf</code>), and its KWin output file
-(<code>/var/lib/sddm/.config/kwinoutputconfig.json</code>) pins the rotation and turns
-auto-rotate off.</p>
-<p>Want portrait? Set <code>panel_orientation=normal</code>, delete that KWin output file,
-and reboot.</p>
-<p>In Plasma, KWin may auto-rotate when a keyboard or mouse is connected. Turn
-off auto-rotate under System Settings, Display and Monitor to keep it fixed.</p>
+<p>SDDM follows the same orientation. <code>/etc/sddm.conf.d/20-wayland.conf</code> selects
+Wayland, and <code>/var/lib/sddm/.config/kwinoutputconfig.json</code> pins rotation and
+disables auto-rotate.</p>
+<p>For portrait, set <code>panel_orientation=normal</code>, delete the KWin output file, and
+reboot. In Plasma, turn off auto-rotate under <strong>System Settings → Display and
+Monitor</strong> when a keyboard or mouse is attached.</p>
 <h3 id="kde-plasma"><a class="header" href="#kde-plasma">KDE Plasma</a></h3>
-<p>Configure rotation for the login screen under Settings, Login Screen, Apply
-Plasma Settings.</p>
+<p>Configure login screen rotation under <strong>Settings → Login Screen → Apply Plasma
+Settings</strong>.</p>
 <p><a href="https://github.com/itsdestin/openswipe">OpenSwipe</a> adds swipe typing and word
-suggestions to Plasma’s on-screen keyboard. It needs Plasma 6.7 or newer and
-<code>plasma-keyboard</code>. The Arch package is x86_64 only, so on pipa build it from
-source, install the resulting <code>swipe-keyboard</code> package, then enable it inside
-the Plasma session:</p>
+suggestions to Plasma’s on-screen keyboard. It requires Plasma 6.7+ and
+<code>plasma-keyboard</code>. The Arch package is x86_64 only; build it from source on
+pipa, install <code>swipe-keyboard</code>, then run:</p>
 <pre><code class="language-bash">swipe-keyboard enable
 </code></pre>
 <h3 id="gnome"><a class="header" href="#gnome">GNOME</a></h3>
-<p>GNOME extensions useful on a tablet:</p>
+<p>Useful GNOME extensions:</p>
 <ul>
 <li><a href="https://github.com/shyzus/gnome-shell-extension-screen-autorotate">Screen Rotation</a>
 for automatic rotation or a manual toggle</li>
-<li><a href="https://github.com/Vishram1123/gjs-osk">GJS OSK</a> for a usable on-screen
-keyboard (remove it if the Enter key gets stuck)</li>
+<li><a href="https://github.com/Vishram1123/gjs-osk">GJS OSK</a> for an on-screen keyboard
+(remove it if the Enter key gets stuck)</li>
 <li><a href="https://github.com/mityax/gnome-extension-touchup">TouchUP</a> for touch-friendly
 shell elements</li>
 </ul>
 <h2 id="power-and-session-management"><a class="header" href="#power-and-session-management">Power and session management</a></h2>
-<p><code>loginctl</code> manages sessions and power without root:</p>
+<p><code>loginctl</code> manages power without root:</p>
 <pre><code class="language-bash">loginctl suspend
 loginctl reboot
 loginctl poweroff
 </code></pre>
-<p>To keep user services running after logout:</p>
-<pre><code class="language-bash">loginctl enable-linger $USER
-</code></pre>
-<p>Add the user to the <code>power</code> group if power commands are refused.</p>
+<p>Keep user services after logout with <code>loginctl enable-linger $USER</code>. Add the
+user to the <code>power</code> group if power commands are refused.</p>
 <h2 id="run-a-script-on-suspend"><a class="header" href="#run-a-script-on-suspend">Run a script on suspend</a></h2>
 <p>Place an executable script in <code>/usr/lib/systemd/system-sleep/</code>:</p>
 <pre><code class="language-sh">#!/bin/sh
@@ -1657,85 +1651,161 @@ case $1/$2 in
 esac
 </code></pre>
 <h2 id="deep-suspend-to-idle"><a class="header" href="#deep-suspend-to-idle">Deep suspend-to-idle</a></h2>
-<p>The pipa kernel has an opt-in deep suspend-to-idle mode. It offlines secondary
-CPUs during suspend and lets the panel and touch controller enter their full
-suspend paths. Fast s2idle keeps the panel and touch powered for a faster
-resume.</p>
-<p>In 20-minute measurements with Wi-Fi and a USB-C Ethernet adapter connected,
-fast s2idle used 782 mW and deep s2idle used 515 mW, about 34% less.</p>
-<p>Enable deep mode for subsequent suspends:</p>
-<pre><code class="language-bash">echo 1 | sudo tee /sys/power/deep_s2idle
+<p>The pipa kernel has an opt-in deep s2idle mode. It offlines secondary CPUs and
+lets the panel and touch controller enter full suspend paths. Fast s2idle keeps
+them powered for faster resume.</p>
+<p>In 20-minute measurements with Wi-Fi and USB-C Ethernet connected, fast s2idle
+used 782 mW and deep s2idle used 515 mW (34% lower).</p>
+<pre><code class="language-bash">echo 1 | sudo tee /sys/power/deep_s2idle   # enable deep s2idle
+echo 0 | sudo tee /sys/power/deep_s2idle   # return to fast s2idle
+cat /sys/power/deep_s2idle                 # current value
 </code></pre>
-<p>Return to fast s2idle:</p>
-<pre><code class="language-bash">echo 0 | sudo tee /sys/power/deep_s2idle
-</code></pre>
-<p>The setting defaults to <code>0</code> and resets to <code>0</code> at boot. Check the current value
-with:</p>
-<pre><code class="language-bash">cat /sys/power/deep_s2idle
-</code></pre>
-<p>Deep mode has a slower resume than fast s2idle. Test suspend and wake before
-relying on it overnight:</p>
-<pre><code class="language-bash">sudo rtcwake -m mem -s 10
-</code></pre>
+<p>The setting resets to <code>0</code> at boot. Deep resume is slower; test with
+<code>sudo rtcwake -m mem -s 10</code> before relying on it overnight.</p>
 <blockquote>
-<p><strong>Note:</strong> The mode does not handle userspace sleep policy. Stop active sleep
-inhibitors before testing suspend, and switch PPS charging to fixed charging
-before long suspends if a policy daemon keeps PPS active.</p>
+<p><strong>Note:</strong> Stop userspace sleep inhibitors first. If a policy daemon keeps PPS
+active, switch to fixed charging before long suspends.</p>
 </blockquote>
 <h2 id="widevine-for-firefox-and-chromium"><a class="header" href="#widevine-for-firefox-and-chromium">Widevine for Firefox and Chromium</a></h2>
-<p>Install the <code>widevine</code> package from this repository. It configures the CDM for
-Firefox and Chromium-based browsers. It does not work for Flatpak browsers.</p>
+<p>The <code>widevine</code> package configures the CDM for Firefox and Chromium. It does not
+work in Flatpak browsers.</p>
 <h2 id="dual-boot-slot-switching"><a class="header" href="#dual-boot-slot-switching">Dual-boot slot switching</a></h2>
 <ul>
 <li>Linux to Android: <code>sudo qbootctl -s a</code></li>
 <li>Android to Linux: <a href="https://github.com/capntrips/BootControl">Boot Control</a>
-app (root), or <code>fastboot set_active b</code> from another machine</li>
+(root), or <code>fastboot set_active b</code> from another machine</li>
 <li>Check: <code>sudo qbootctl -a</code></li>
 </ul>
 <blockquote>
-<p><strong>Warning:</strong> Switching slots with <code>qbootctl</code> has bricked devices. Verify the
-slot before confirming, and keep the stock ROM available.</p>
+<p><strong>Warning:</strong> <code>qbootctl</code> slot switching has bricked devices. Verify the slot
+before confirming, and keep the stock ROM available.</p>
 </blockquote>
-<h2 id="gaming-and-x86-software"><a class="header" href="#gaming-and-x86-software">Gaming and x86 software</a></h2>
-<p>Native ARM64 Steam, Proton, FEX, and Turnip are packaged in <code>pipa-alarm</code>:</p>
-<pre><code class="language-bash">sudo pacman -S steam proton-ge-dxvk2 proton-cachyos proton-arm fex-emu fex-rootfs
-</code></pre>
-<p>Optional:</p>
-<pre><code class="language-bash">sudo pacman -S steam-game-launch gamescope mangohud turnip-pipa
-</code></pre>
-<h3 id="steam-and-proton"><a class="header" href="#steam-and-proton">Steam and Proton</a></h3>
-<ul>
-<li><strong>First run</strong>: <code>steam</code> runs <code>steam-arm-install</code> to fetch Valve’s ARM64
-runtime/client into <code>~/.local/share/Steam/steamrtarm64</code> and bootstrap under
-Xvfb (takes a few minutes).</li>
-<li><strong>Display</strong>: <code>steam</code> requires X11/XWayland and auto-detects <code>/tmp/.X11-unix/X*</code>
-when <code>DISPLAY</code> is unset.</li>
-<li><strong>Proton</strong>: <code>proton-arm-prep.service</code> symlinks <code>proton-ge</code> and
-<code>proton-cachyos</code> into <code>~/.local/share/Steam/compatibilitytools.d/</code> (or run
-<code>proton-arm-prep</code> once). Enable per game under <strong>Properties → Compatibility</strong>.</li>
-<li><strong>CPU pinning</strong>: <code>steam</code> sources <code>/usr/lib/steam-arm/steam-env</code> to pin games
-to SM8250 big cores (<code>4,5,6,7</code>, mask <code>0xf0</code>).</li>
-</ul>
-<h3 id="fex-emulation"><a class="header" href="#fex-emulation">FEX emulation</a></h3>
-<p>Run standalone x86_64 binaries or an x86_64 shell via <code>squashfuse</code>:</p>
-<pre><code class="language-bash">FEX /bin/uname -a
-FEXBash
-</code></pre>
-<blockquote>
-<p><strong>Note:</strong> <code>proton-arm-guestos.service</code> (kernel <code>mount -t squashfs</code> for
-<code>/usr/share/guestos/fex-mesa</code>) currently fails on <code>linux-pipa</code> because
-<code>CONFIG_SQUASHFS_ZSTD</code> is disabled. Standalone <code>FEX</code> and <code>FEXBash</code> work.</p>
-</blockquote>
-<h3 id="per-game-launch-options"><a class="header" href="#per-game-launch-options">Per-game launch options</a></h3>
-<p>With <code>steam-game-launch</code>, set a game’s launch options to:</p>
-<pre><code>steam-arm-game-launch %command%
-</code></pre>
-<p>Reads <code>/etc/steam-arm/game-tweaks.json</code> and <code>/usr/share/proton-arm/fex-profiles.json</code>
-for FEX profiles (<code>default</code>, <code>fast</code>, <code>compatible</code>), Turnip overrides, and env vars.</p>
 <h2 id="further-reading"><a class="header" href="#further-reading">Further reading</a></h2>
 <p><a href="https://rr1111.github.io/pipa-linux-wiki">rr1111’s pipa-linux-wiki</a> covers
-more general pipa topics. The <a href="https://wiki.archlinux.org/">Arch Wiki</a> covers
-anything Arch-specific.</p>
+more pipa topics. The <a href="https://wiki.archlinux.org/">Arch Wiki</a> covers
+Arch-specific topics.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="gaming-and-x86-software"><a class="header" href="#gaming-and-x86-software">Gaming and x86 software</a></h1>
+<blockquote>
+<p><strong>Related articles:</strong> <a href="#tips-and-tricks">Tips and tricks</a>, <a href="#hardware-support">Hardware support</a>, <a href="#package-repository">Package repository</a></p>
+</blockquote>
+<h2 id="installation-2"><a class="header" href="#installation-2">Installation</a></h2>
+<pre><code class="language-bash">sudo pacman -S steam proton-ge-dxvk2 proton-cachyos proton-arm fex-emu fex-rootfs box64 \
+  steam-game-launch gamescope mangohud turnip-pipa
+</code></pre>
+<h2 id="running-windows-applications"><a class="header" href="#running-windows-applications">Running Windows applications</a></h2>
+<p>Open a terminal in the game directory and run the executable:</p>
+<pre><code class="language-bash">cd ~/Games/Example
+proton-run ./game.exe
+</code></pre>
+<p>Enable gamescope and MangoHud:</p>
+<pre><code class="language-bash">proton-run --gamescope --mangohud ./game.exe
+</code></pre>
+<p>Use Steam’s Proton or a named prefix:</p>
+<pre><code class="language-bash">proton-run --proton proton11 --prefix example ./game.exe
+</code></pre>
+<p><code>proton-run</code> uses <code>proton-cachyos</code> with <code>PROTON_DXVK_SAREK=1</code> by default. The prefix is created in <code>$HOME/.local/share/steam-arm/prefixes/&lt;name&gt;</code>.</p>
+<h2 id="running-linux-x86-applications"><a class="header" href="#running-linux-x86-applications">Running Linux x86 applications</a></h2>
+<p>Run a Linux x86/x86_64 binary with FEX:</p>
+<pre><code class="language-bash">x86-run ./program
+</code></pre>
+<p>Add gamescope and MangoHud:</p>
+<pre><code class="language-bash">x86-run --gamescope --mangohud ./program
+</code></pre>
+<p>Use box64 instead of FEX:</p>
+<pre><code class="language-bash">x86-run --runner box64 ./program
+</code></pre>
+<h2 id="gamescope-and-mangohud"><a class="header" href="#gamescope-and-mangohud">Gamescope and MangoHud</a></h2>
+<p>Both helpers accept <code>--gamescope</code> and <code>--mangohud</code>. Without mode flags in a terminal, they show a menu of installed combinations. <code>--help</code> lists every option; <code>--dry-run</code> prints the command.</p>
+<p>Gamescope defaults to <code>--backend wayland</code> at 1280x720 and 60 Hz. Change it with <code>--resolution WxH</code> and <code>--refresh HZ</code>.</p>
+<p>If no MangoHud configuration is set, both helpers use <code>/usr/share/steam-game-launch/MangoHud.conf</code>: top-left, <code>font_scale=1.8</code>, position and preset keybinds disabled.</p>
+<h2 id="steam"><a class="header" href="#steam">Steam</a></h2>
+<ol>
+<li>
+<p>Run <code>steam</code> once. It downloads the ARM64 client and runtime into <code>~/.local/share/Steam/steamrtarm64</code> under Xvfb; this takes several minutes.</p>
+</li>
+<li>
+<p>Select <code>proton-cachyos</code> or <code>Proton 11.0 (ARM64)</code> per game under <strong>Properties → Compatibility</strong>.</p>
+</li>
+<li>
+<p>Add <code>steam-arm-game-launch %command%</code> under launch options.</p>
+</li>
+<li>
+<p>For <code>proton-cachyos</code> with gamescope, use:</p>
+<pre><code class="language-text">PROTON_DXVK_SAREK=1 steam-arm-game-launch gamescope --backend wayland -W 1280 -H 720 -r 60 -- %command%
+</code></pre>
+</li>
+</ol>
+<p>Steam requires X11/XWayland and detects <code>/tmp/.X11-unix/X*</code> when <code>DISPLAY</code> is unset. <code>proton-arm-prep.service</code> links system compatibility tools into Steam.</p>
+<p><code>steam-arm-game-launch</code> applies FEX profiles (<code>default</code>, <code>fast</code>, <code>compatible</code>) from <code>/usr/share/proton-arm/fex-profiles.json</code>, game tweaks from <code>/etc/steam-arm/game-tweaks.json</code>, Turnip overrides, and CPU topology. <code>steam</code> sources <code>/usr/lib/steam-arm/steam-env</code>: SM8250 big cores <code>4,5,6,7</code>, affinity <code>0xf0</code>, topology <code>4:4,5,6,7</code>.</p>
+<h2 id="compatibility"><a class="header" href="#compatibility">Compatibility</a></h2>
+<p>Turnip on Adreno 650 reports <code>storageBuffer8BitAccess=false</code> and <code>descriptorIndexing=true</code>. DXVK 3 requires <code>storageBuffer8BitAccess</code>, so DXVK 3 titles fail to create a Direct3D 11 device.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Component</th><th>Notes</th></tr>
+</thead>
+<tbody>
+<tr><td><code>proton-cachyos</code></td><td>Needs <code>PROTON_DXVK_SAREK=1</code>. Its automatic check tests <code>descriptorIndexing</code>, so it does not select DXVK-Sarek on this GPU.</td></tr>
+<tr><td>Proton 11.0 (ARM64)</td><td>Works on Adreno 650 with bundled DXVK 2.7.1.</td></tr>
+<tr><td><code>proton-ge-dxvk2</code></td><td>GE-Proton with Valve Proton 11’s DXVK 2.7.1 and <code>d7vk</code> removed; replaces <code>proton-ge</code>.</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="launching-without-wrappers"><a class="header" href="#launching-without-wrappers">Launching without wrappers</a></h2>
+<h3 id="launching-manually-with-proton"><a class="header" href="#launching-manually-with-proton">Launching manually with Proton</a></h3>
+<pre><code class="language-bash">mkdir -p "$HOME/.local/share/steam-arm/prefixes/example"
+export STEAM_COMPAT_CLIENT_INSTALL_PATH="$HOME/.local/share/Steam"
+export STEAM_COMPAT_DATA_PATH="$HOME/.local/share/steam-arm/prefixes/example"
+cd "$HOME/Documents/example"
+PROTON_DXVK_SAREK=1 gamescope --backend wayland -W 1280 -H 720 -r 60 -- \
+  /usr/share/steam/compatibilitytools.d/proton-cachyos/proton run ./executable.exe
+</code></pre>
+<p><code>proton-run --dry-run</code> prints the helper equivalent.</p>
+<h3 id="direct-fex-and-box64"><a class="header" href="#direct-fex-and-box64">Direct FEX and box64</a></h3>
+<pre><code class="language-bash">FEX /path/to/amd64-binary
+box64 /path/to/amd64-binary
+</code></pre>
+<p><code>FEX</code> uses <code>fex-rootfs</code> and <code>fex-emu</code>; <code>proton-arm-guestos.service</code> mounts the rootfs at <code>/usr/share/guestos/fex-mesa</code> for Steam’s FEX compatibility tool. <code>FEXBash</code> opens an x86_64 shell. <code>box64</code> uses host libraries.</p>
+<h3 id="binfmt"><a class="header" href="#binfmt">Binfmt</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Package</th><th>Rules</th></tr>
+</thead>
+<tbody>
+<tr><td><code>fex-emu</code></td><td><code>/usr/lib/binfmt.d/FEX-x86.conf</code>, <code>/usr/lib/binfmt.d/FEX-x86_64.conf</code></td></tr>
+<tr><td><code>box64</code></td><td><code>/etc/binfmt.d/box64.conf</code>, <code>/etc/binfmt.d/box32.conf</code></td></tr>
+</tbody>
+</table>
+</div>
+<p>With both installed, box64 handles direct amd64 ELF execution first. Explicit <code>FEX</code> and <code>box64</code> commands always use the named emulator.</p>
+<p>To use FEX for direct execution:</p>
+<ol>
+<li>
+<p>Disable the box64 rules and restart <code>systemd-binfmt</code>:</p>
+<pre><code class="language-bash">sudo mv /etc/binfmt.d/box64.conf /etc/binfmt.d/box64.conf.disabled
+sudo mv /etc/binfmt.d/box32.conf /etc/binfmt.d/box32.conf.disabled
+sudo systemctl restart systemd-binfmt
+</code></pre>
+</li>
+<li>
+<p>Check <code>ls /proc/sys/fs/binfmt_misc</code>: <code>FEX-x86_64</code> and <code>FEX-x86</code> should be present, with <code>box64</code> absent. No reboot is required. A <code>box64</code> upgrade can restore its rules; repeat the steps if needed.</p>
+</li>
+<li>
+<p>Restore box64 with:</p>
+<pre><code class="language-bash">sudo mv /etc/binfmt.d/box64.conf.disabled /etc/binfmt.d/box64.conf
+sudo mv /etc/binfmt.d/box32.conf.disabled /etc/binfmt.d/box32.conf
+sudo systemctl restart systemd-binfmt
+</code></pre>
+</li>
+</ol>
+<h2 id="see-also-1"><a class="header" href="#see-also-1">See also</a></h2>
+<ul>
+<li><a href="#tips-and-tricks">Tips and tricks</a></li>
+<li><a href="#hardware-support">Hardware support</a></li>
+<li><a href="https://rr1111.github.io/pipa-linux-wiki">rr1111’s pipa-linux-wiki</a></li>
+</ul>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="other-distributions"><a class="header" href="#other-distributions">Other distributions</a></h1>
 <blockquote>
