@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "searchindex-38722f74.js";
+            window.path_to_searchindex_js = "searchindex-c5ebd26c.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-510fc79f.js"></script>
@@ -1119,8 +1119,8 @@ audio stack</li>
 <li><code>fex-emu</code>, <code>fex-rootfs</code>: FEX x86/x86-64 emulator and x86_64 Arch rootfs</li>
 <li><code>steam</code>, <code>steam-game-launch</code>: native ARM64 Steam client installer/launcher and
 per-game launch wrapper</li>
-<li><code>proton-ge</code>, <code>proton-cachyos</code>, <code>proton-arm</code>: ARM64 Proton compatibility tools
-and ARM Proton plumbing</li>
+<li><code>proton-ge-dxvk2</code>, <code>proton-cachyos</code>, <code>proton-arm</code>: ARM64 Proton compatibility
+tools and ARM Proton plumbing (<code>proton-ge-dxvk2</code> uses DXVK 2.7.1 for Adreno 650)</li>
 </ul>
 <p>For missing or outdated packages, open an issue on
 <a href="https://github.com/maakiopus/PKGBUILDs-pipa">PKGBUILDs-pipa</a> or send a pull request to
@@ -1698,7 +1698,7 @@ slot before confirming, and keep the stock ROM available.</p>
 </blockquote>
 <h2 id="gaming-and-x86-software"><a class="header" href="#gaming-and-x86-software">Gaming and x86 software</a></h2>
 <p>Native ARM64 Steam, Proton, FEX, and Turnip are packaged in <code>pipa-alarm</code>:</p>
-<pre><code class="language-bash">sudo pacman -S steam proton-ge proton-cachyos proton-arm fex-emu fex-rootfs
+<pre><code class="language-bash">sudo pacman -S steam proton-ge-dxvk2 proton-cachyos proton-arm fex-emu fex-rootfs
 </code></pre>
 <p>Optional:</p>
 <pre><code class="language-bash">sudo pacman -S steam-game-launch gamescope mangohud turnip-pipa
